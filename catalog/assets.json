@@ -31,6 +31,13 @@
       "description": "Transforme un brief utilisateur en projet local complet puis exécute les contrôles de qualité."
     },
     {
+      "id": "publish-project-to-github",
+      "type": "skill",
+      "path": "skills/publish-project-to-github",
+      "status": "tested",
+      "description": "Prépare un projet contrôlé puis crée et pousse un nouveau dépôt GitHub privé après confirmation."
+    },
+    {
       "id": "legacy-snippets",
       "type": "archive",
       "path": "_archive/legacy-2026-08-28/snippets",

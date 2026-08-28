@@ -8,6 +8,8 @@ Chaque site généré contient ses propres `AGENTS.md` et règle Cursor. Il rest
 
 Pour créer un nouveau site depuis un brief, Codex peut invoquer automatiquement la skill `create-site-from-brief`. Dans Cursor, utiliser `/create-site-from-brief`; la commande applique le même workflow canonique stocké sous `skills/create-site-from-brief/`.
 
+Pour publier un projet, Codex peut invoquer `publish-project-to-github`; Cursor expose `/publish-to-github`. Les deux utilisent le même garde-fou déterministe et demandent une confirmation avant toute création distante.
+
 ## Bon contexte
 
 - Ouvrir le dossier du site, pas tout le Desktop.

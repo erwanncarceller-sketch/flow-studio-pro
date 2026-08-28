@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { spawnSync } from "node:child_process";
+import { readdirSync } from "node:fs";
 import path from "node:path";
 import { factoryRoot } from "./lib/factory-core.mjs";
 
@@ -20,7 +21,12 @@ for (const [label, script] of checks) {
 }
 
 console.log("\n[tests]");
-const tests = spawnSync(process.execPath, ["--test", path.join(factoryRoot, "tooling/tests/factory.test.mjs")], {
+const testDirectory = path.join(factoryRoot, "tooling/tests");
+const testFiles = readdirSync(testDirectory)
+  .filter((file) => file.endsWith(".test.mjs"))
+  .sort()
+  .map((file) => path.join(testDirectory, file));
+const tests = spawnSync(process.execPath, ["--test", ...testFiles], {
   cwd: factoryRoot,
   encoding: "utf8",
   stdio: "inherit"

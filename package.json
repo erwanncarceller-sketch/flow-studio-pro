@@ -10,6 +10,8 @@
   "scripts": {
     "site:create": "node tooling/factory.mjs create",
     "site:list": "node tooling/factory.mjs list",
+    "github:guard": "node tooling/github-publish.mjs guard",
+    "github:check": "node tooling/github-publish.mjs check",
     "doctor": "node tooling/doctor.mjs",
     "catalog:check": "node tooling/catalog-check.mjs",
     "security:check": "node tooling/security-check.mjs",

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Publier un projet sur GitHub"
+  short_description: "Crée un dépôt GitHub privé après contrôles"
+  default_prompt: "Utilise $publish-project-to-github pour publier ce projet dans un nouveau dépôt GitHub privé."
+policy:
+  allow_implicit_invocation: true

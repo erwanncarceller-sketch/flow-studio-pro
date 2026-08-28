@@ -23,6 +23,7 @@ FlowStudioPro est une usine à sites : templates, presets, outils de création e
 5. Choisir le changement le plus simple qui couvre réellement le besoin.
 
 Lorsqu’un utilisateur fournit un brief et demande de créer un site, appliquer la skill `create-site-from-brief`.
+Lorsqu’il demande de créer ou pousser un dépôt GitHub, appliquer `publish-project-to-github` et confirmer juste avant l’action distante.
 
 ## Frontière maître / projet
 

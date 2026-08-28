@@ -1,0 +1,8 @@
+---
+description: Publie un projet local dans un nouveau dépôt GitHub privé lorsque l’utilisateur demande une sauvegarde ou publication GitHub
+alwaysApply: false
+---
+
+Applique `skills/publish-project-to-github/SKILL.md` et `skills/publish-project-to-github/references/workflow.md`.
+
+Exécute les contrôles locaux et prépare le commit, puis demande une confirmation explicite portant sur le nom exact avant de créer la ressource distante. Dépôt privé uniquement. Ne remplace jamais un remote existant, ne force jamais un push et ne déploie pas le site.

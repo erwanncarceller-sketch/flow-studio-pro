@@ -24,6 +24,8 @@ pnpm check
 pnpm dev
 ```
 
+Pour prévisualiser le build validé sans surveillance de fichiers, utiliser `pnpm preview` après `pnpm check`.
+
 ## Créer directement depuis un brief
 
 Dans Codex, colle le brief et demande simplement :
@@ -35,6 +37,18 @@ Crée un site complet à partir de ce brief avec FlowStudioPro, vérifie-le et m
 La skill `create-site-from-brief` peut se déclencher automatiquement. Elle choisit le preset, crée le projet, remplit le contenu et le branding, installe les dépendances et exécute les contrôles. Elle ne pose des questions que lorsqu’un choix manquant modifierait réellement le résultat.
 
 Dans Cursor, utiliser `/create-site-from-brief` puis coller le brief.
+
+## Sauvegarder un projet sur GitHub
+
+Après validation locale, demander dans Codex :
+
+```text
+Publie ce projet dans un nouveau dépôt GitHub privé.
+```
+
+La skill `publish-project-to-github` vérifie qualité, secrets, commit et remote, puis demande une confirmation juste avant la création. Dans Cursor, utiliser `/publish-to-github`.
+
+GitHub CLI doit être connecté une fois avec `gh auth login`. Aucun dépôt public, remplacement de remote ou déploiement n’est effectué par ce workflow. Voir `docs/GITHUB.md`.
 
 ## Presets
 

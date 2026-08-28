@@ -48,9 +48,10 @@ pnpm check
 ```
 
 - Corriger les défauts détectés et relancer les contrôles, avec au maximum trois cycles complets avant de signaler le blocage.
-- Si un aperçu local est disponible, lancer le serveur de développement et vérifier au minimum une largeur mobile, une largeur bureau et la navigation clavier.
+- Si un aperçu local est disponible, lancer le serveur de développement et vérifier au minimum une largeur mobile, une largeur bureau et la navigation clavier. Si la surveillance de fichiers du système empêche `pnpm dev` de démarrer, utiliser le build déjà validé avec `pnpm preview`.
 - Ne pas déployer, acheter, connecter un compte, envoyer de message ou créer une ressource distante sans demande explicite.
+- Après une remise locale réussie, proposer une seule fois la création d’un dépôt GitHub privé. Si l’utilisateur accepte, appliquer la skill `publish-project-to-github`; sinon s’arrêter sans insister.
 
 ## Remise
 
-Indiquer : emplacement du projet, preset, décisions prises, hypothèses à confirmer, contrôles exécutés, résultat de l’aperçu et commande pour reprendre. Ne pas présenter comme terminé ce qui n’a pas été vérifié.
+Indiquer : emplacement du projet, preset, décisions prises, hypothèses à confirmer, contrôles exécutés, résultat de l’aperçu, état GitHub et commande pour reprendre. Ne pas présenter comme terminé ce qui n’a pas été vérifié.
