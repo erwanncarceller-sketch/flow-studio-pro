@@ -1,0 +1,8 @@
+---
+description: Socle commun de l’usine FlowStudioPro
+alwaysApply: true
+---
+
+`AGENTS.md` est la source canonique des règles de ce dépôt. Applique-la avant toute modification.
+
+N’indexe, ne lis et ne propose jamais le contenu de `_private/` ou `_archive/` sauf demande explicite. Avant de livrer un changement, exécute les contrôles pertinents décrits dans `AGENTS.md` et indique ceux qui n’ont pas pu être exécutés.

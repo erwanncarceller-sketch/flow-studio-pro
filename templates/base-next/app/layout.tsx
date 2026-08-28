@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { SITE } from "@/content/site";
+import "./globals.css";
+
+const indexable = process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: SITE.name,
+    template: `%s | ${SITE.name}`
+  },
+  description: SITE.description,
+  robots: {
+    index: indexable,
+    follow: indexable
+  }
+};
+
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  return (
+    <html lang="fr">
+      <body>{children}</body>
+    </html>
+  );
+}

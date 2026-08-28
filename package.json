@@ -1,0 +1,19 @@
+{
+  "name": "flow-site-factory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "site:create": "node tooling/factory.mjs create",
+    "site:list": "node tooling/factory.mjs list",
+    "doctor": "node tooling/doctor.mjs",
+    "catalog:check": "node tooling/catalog-check.mjs",
+    "security:check": "node tooling/security-check.mjs",
+    "test": "node --test tooling/tests/*.test.mjs",
+    "check": "node tooling/check.mjs"
+  }
+}

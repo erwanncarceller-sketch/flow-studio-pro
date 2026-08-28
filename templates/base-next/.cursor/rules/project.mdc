@@ -1,0 +1,6 @@
+---
+description: Règles permanentes du projet __PROJECT_NAME__
+alwaysApply: true
+---
+
+Lis et applique `AGENTS.md`, source canonique. Préserve les changements existants, garde l’indexation désactivée avant publication et exécute `pnpm check` avant livraison.

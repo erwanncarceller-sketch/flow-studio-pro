@@ -1,0 +1,38 @@
+# Private and historical material: never version or index
+_private/
+_archive/
+
+# Dependencies and package-manager state
+node_modules/
+.pnpm-store/
+.pnp
+.pnp.*
+
+# Framework and quality output
+.next/
+out/
+build/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Local secrets (document placeholders only)
+.env
+.env.*
+!.env.example
+
+# Local tools
+.vercel/
+.codex/
+.claude/settings.local.json
+
+# Logs, caches and operating-system files
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+.cache/
+.DS_Store
+**/.DS_Store

@@ -1,0 +1,15 @@
+_private/
+_archive/
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+.git/
+.env
+.env.*
+!.env.example
+*.pdf
+*.zip
+*.tar.gz

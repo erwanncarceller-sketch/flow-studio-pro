@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FlowStudioPro asset catalog",
+  "type": "object",
+  "required": ["schemaVersion", "assets"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "path", "status", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "type": { "enum": ["template", "preset", "pattern", "integration", "archive"] },
+          "path": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$" },
+          "status": { "enum": ["experimental", "tested", "stable", "quarantined"] },
+          "description": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

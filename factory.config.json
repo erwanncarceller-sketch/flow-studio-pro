@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "defaultPreset": "marketing",
+  "defaultProjectsDirectory": "../Sites",
+  "initializeGit": true,
+  "packageManager": "pnpm",
+  "minimumNodeMajor": 22,
+  "presets": ["minimal", "marketing", "portfolio"]
+}

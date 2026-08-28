@@ -1,0 +1,24 @@
+{
+  "$schemaVersion": 1,
+  "project": {
+    "name": "__PROJECT_NAME__",
+    "slug": "__PROJECT_SLUG__"
+  },
+  "colors": {
+    "background": "#f5f2eb",
+    "surface": "#ffffff",
+    "text": "#171717",
+    "muted": "#66645f",
+    "primary": "#215c4c",
+    "primaryContrast": "#ffffff",
+    "border": "#d9d5cc"
+  },
+  "typography": {
+    "sans": "Arial, Helvetica, sans-serif",
+    "display": "Georgia, 'Times New Roman', serif"
+  },
+  "shape": {
+    "radiusSmall": "0.5rem",
+    "radiusLarge": "1.25rem"
+  }
+}
