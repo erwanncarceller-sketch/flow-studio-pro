@@ -13,6 +13,7 @@
     "doctor": "node tooling/doctor.mjs",
     "catalog:check": "node tooling/catalog-check.mjs",
     "security:check": "node tooling/security-check.mjs",
+    "template:audit": "pnpm --dir templates/base-next audit --prod --audit-level high",
     "test": "node --test tooling/tests/*.test.mjs",
     "check": "node tooling/check.mjs"
   }

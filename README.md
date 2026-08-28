@@ -46,6 +46,7 @@ La commande refuse un nom invalide et n’écrase jamais un dossier existant.
 pnpm run doctor      # vérifie l’environnement local
 pnpm site:list       # affiche les presets
 pnpm security:check  # recherche des secrets sans afficher leur valeur
+pnpm template:audit  # vérifie les vulnérabilités connues du template
 pnpm catalog:check   # vérifie le catalogue
 pnpm test            # teste la génération
 pnpm check           # exécute tous les contrôles
@@ -62,3 +63,7 @@ pnpm check           # exécute tous les contrôles
 - `_archive/` : ancien système et expérimentations, jamais versionnés ni indexés.
 
 Lire `docs/WORKFLOW.md` avant de promouvoir un ancien composant dans le noyau stable.
+
+## Compatibilité entretenue
+
+Les versions du template sont exactes et verrouillées. Au 28 août 2026, l’audit des dépendances ne signale aucune vulnérabilité connue. ESLint reste temporairement sur la dernière version 9 compatible : les plugins utilisés par Next.js 16.3.3 échouent encore avec ESLint 10. Ce point doit être retesté lors de la prochaine mise à jour de Next.js.
