@@ -24,6 +24,13 @@
       "description": "Page portfolio avec sélection de projets et prise de contact."
     },
     {
+      "id": "create-site-from-brief",
+      "type": "skill",
+      "path": "skills/create-site-from-brief",
+      "status": "tested",
+      "description": "Transforme un brief utilisateur en projet local complet puis exécute les contrôles de qualité."
+    },
+    {
       "id": "legacy-snippets",
       "type": "archive",
       "path": "_archive/legacy-2026-08-28/snippets",

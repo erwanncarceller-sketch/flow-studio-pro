@@ -24,6 +24,18 @@ pnpm check
 pnpm dev
 ```
 
+## Créer directement depuis un brief
+
+Dans Codex, colle le brief et demande simplement :
+
+```text
+Crée un site complet à partir de ce brief avec FlowStudioPro, vérifie-le et montre-moi l’aperçu local. Ne déploie rien.
+```
+
+La skill `create-site-from-brief` peut se déclencher automatiquement. Elle choisit le preset, crée le projet, remplit le contenu et le branding, installe les dépendances et exécute les contrôles. Elle ne pose des questions que lorsqu’un choix manquant modifierait réellement le résultat.
+
+Dans Cursor, utiliser `/create-site-from-brief` puis coller le brief.
+
 ## Presets
 
 | Preset | Usage | Contenu |

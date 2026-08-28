@@ -13,7 +13,7 @@
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-          "type": { "enum": ["template", "preset", "pattern", "integration", "archive"] },
+          "type": { "enum": ["template", "preset", "pattern", "integration", "skill", "archive"] },
           "path": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$" },
           "status": { "enum": ["experimental", "tested", "stable", "quarantined"] },
           "description": { "type": "string", "minLength": 10 }

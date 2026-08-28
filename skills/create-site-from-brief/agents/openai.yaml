@@ -1,0 +1,6 @@
+interface:
+  display_name: "Créer un site depuis un brief"
+  short_description: "Transforme un brief client en site local vérifié"
+  default_prompt: "Utilise $create-site-from-brief pour transformer ce brief client en site local complet et vérifié."
+policy:
+  allow_implicit_invocation: true

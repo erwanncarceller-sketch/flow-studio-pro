@@ -14,6 +14,12 @@ coverage/
 .codex/
 .claude/settings.local.json
 
+# Private source material
+private/
+docs/private/
+*.private.md
+*.private.txt
+
 *.log
 .DS_Store
 **/.DS_Store

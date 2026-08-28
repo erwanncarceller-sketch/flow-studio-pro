@@ -7,3 +7,7 @@ coverage/
 .git/
 *.pdf
 *.zip
+private/
+docs/private/
+*.private.md
+*.private.txt

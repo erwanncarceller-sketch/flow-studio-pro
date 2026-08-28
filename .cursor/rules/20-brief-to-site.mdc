@@ -1,0 +1,8 @@
+---
+description: Crée un site FlowStudioPro complet lorsque l’utilisateur fournit un brief, des notes ou un cahier des charges
+alwaysApply: false
+---
+
+Applique `skills/create-site-from-brief/SKILL.md` et son workflow `skills/create-site-from-brief/references/workflow.md`.
+
+Avance sur la base d’hypothèses prudentes lorsqu’une information non bloquante manque. Exécute la création, l’installation et les contrôles localement. Ne copie pas le brief brut dans le maître, n’utilise pas les actifs en quarantaine et ne déploie rien sans accord explicite.

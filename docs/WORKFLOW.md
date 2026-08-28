@@ -2,11 +2,13 @@
 
 ## 1. Créer
 
-1. Choisir le preset le plus proche du besoin.
-2. Générer le projet avec `pnpm site:create`.
+1. Pour un brief complet, utiliser la skill `create-site-from-brief` dans Codex ou `/create-site-from-brief` dans Cursor.
+2. Sinon, choisir le preset le plus proche et générer le projet avec `pnpm site:create`.
 3. Ouvrir le projet généré dans Cursor ou Codex.
 4. Compléter `PROJECT.md`, `branding.json` et `content/site.ts`.
 5. Installer les dépendances, puis exécuter `pnpm check`.
+
+Le brief brut ne doit pas être copié dans le maître. La skill produit une fiche `PROJECT.md` assainie et conserve les incertitudes comme points à confirmer.
 
 ## 2. Construire
 

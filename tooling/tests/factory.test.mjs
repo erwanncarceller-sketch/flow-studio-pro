@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { createProject, validateSlug } from "../lib/factory-core.mjs";
+import { createProject, factoryRoot, validateSlug } from "../lib/factory-core.mjs";
 
 test("valide les slugs sûrs", () => {
   assert.doesNotThrow(() => validateSlug("cabinet-martin"));
@@ -54,4 +54,16 @@ test("génère le preset portfolio", async () => {
   } finally {
     await rm(temporaryRoot, { recursive: true, force: true });
   }
+});
+
+test("protège les briefs privés et expose le workflow aux agents", async () => {
+  const skill = await readFile(path.join(factoryRoot, "skills/create-site-from-brief/SKILL.md"), "utf8");
+  const cursorCommand = await readFile(path.join(factoryRoot, ".cursor/commands/create-site-from-brief.md"), "utf8");
+  const projectIgnore = await readFile(path.join(factoryRoot, "templates/base-next/.gitignore"), "utf8");
+
+  assert.match(skill, /Transforme un brief client/);
+  assert.doesNotMatch(skill, /\[TODO/);
+  assert.match(cursorCommand, /Ne déploie rien/);
+  assert.match(projectIgnore, /\*\.private\.md/);
+  assert.match(projectIgnore, /docs\/private\//);
 });

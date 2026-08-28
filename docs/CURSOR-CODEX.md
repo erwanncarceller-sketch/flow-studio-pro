@@ -6,6 +6,8 @@
 
 Chaque site généré contient ses propres `AGENTS.md` et règle Cursor. Il reste donc autonome même si FlowStudioPro n’est pas ouvert dans le même espace de travail.
 
+Pour créer un nouveau site depuis un brief, Codex peut invoquer automatiquement la skill `create-site-from-brief`. Dans Cursor, utiliser `/create-site-from-brief`; la commande applique le même workflow canonique stocké sous `skills/create-site-from-brief/`.
+
 ## Bon contexte
 
 - Ouvrir le dossier du site, pas tout le Desktop.

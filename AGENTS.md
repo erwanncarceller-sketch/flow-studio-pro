@@ -11,6 +11,7 @@ FlowStudioPro est une usine à sites : templates, presets, outils de création e
 - `docs/WORKFLOW.md` : cycle de création et promotion.
 - `docs/QUALITY.md` : définition de la qualité.
 - `docs/SECURITY.md` : règles de confidentialité et sécurité.
+- `skills/` : workflows réutilisables pour les agents.
 - README local : contrat de l’actif concerné.
 
 ## Avant toute modification
@@ -20,6 +21,8 @@ FlowStudioPro est une usine à sites : templates, presets, outils de création e
 3. Chercher un actif existant dans le catalogue.
 4. Lire seulement les instructions locales applicables.
 5. Choisir le changement le plus simple qui couvre réellement le besoin.
+
+Lorsqu’un utilisateur fournit un brief et demande de créer un site, appliquer la skill `create-site-from-brief`.
 
 ## Frontière maître / projet
 

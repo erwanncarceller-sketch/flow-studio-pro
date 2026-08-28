@@ -4,7 +4,7 @@ import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { factoryRoot } from "./lib/factory-core.mjs";
 
-const allowedTypes = new Set(["template", "preset", "pattern", "integration", "archive"]);
+const allowedTypes = new Set(["template", "preset", "pattern", "integration", "skill", "archive"]);
 const allowedStatuses = new Set(["experimental", "tested", "stable", "quarantined"]);
 
 async function main() {
