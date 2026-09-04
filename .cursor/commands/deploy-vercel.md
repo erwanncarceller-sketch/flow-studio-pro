@@ -1,0 +1,1 @@
+Utilise `skills/deploy-project-to-vercel/SKILL.md` pour préparer ce projet et le déployer vers sa cible Vercel exacte. Exécute le contrôle de publication, vérifie le compte, le projet, le commit et l’environnement. Ne lis ni n’affiche aucun jeton et ne change aucune protection ou intégration sans mon accord explicite.

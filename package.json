@@ -10,13 +10,25 @@
   "scripts": {
     "site:create": "node tooling/factory.mjs create",
     "site:list": "node tooling/factory.mjs list",
+    "showroom": "node tooling/showroom.mjs",
+    "pattern:list": "node tooling/patterns.mjs list",
+    "pattern:inspect": "node tooling/patterns.mjs inspect",
+    "learning:capture": "node tooling/learning.mjs capture",
+    "learning:list": "node tooling/learning.mjs list",
+    "learning:report": "node tooling/learning.mjs report",
+    "learning:archive": "node tooling/learning.mjs archive",
+    "learning:promote": "node tooling/learning.mjs promote",
     "github:guard": "node tooling/github-publish.mjs guard",
     "github:check": "node tooling/github-publish.mjs check",
     "doctor": "node tooling/doctor.mjs",
     "catalog:check": "node tooling/catalog-check.mjs",
     "security:check": "node tooling/security-check.mjs",
+    "skills:check": "node tooling/skill-check.mjs",
     "template:audit": "pnpm --dir templates/base-next audit --prod --audit-level high",
     "test": "node --test tooling/tests/*.test.mjs",
     "check": "node tooling/check.mjs"
+  },
+  "dependencies": {
+    "three": "^0.185.1"
   }
 }

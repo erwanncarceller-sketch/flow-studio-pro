@@ -5,5 +5,5 @@
   "initializeGit": true,
   "packageManager": "pnpm",
   "minimumNodeMajor": 22,
-  "presets": ["minimal", "marketing", "portfolio"]
+  "presets": ["minimal", "marketing", "portfolio", "studio"]
 }

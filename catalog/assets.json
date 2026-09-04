@@ -7,7 +7,7 @@
       "type": "template",
       "path": "templates/base-next",
       "status": "stable",
-      "description": "Socle Next.js minimal, sécurisé par défaut et sans intégration optionnelle."
+      "description": "Socle Next.js minimal, sécurisé par défaut, avec pages légales obligatoires et sans intégration optionnelle."
     },
     {
       "id": "preset-marketing",
@@ -24,6 +24,27 @@
       "description": "Page portfolio avec sélection de projets et prise de contact."
     },
     {
+      "id": "preset-studio",
+      "type": "preset",
+      "path": "presets/studio",
+      "status": "tested",
+      "description": "Structure complète pour agence ou studio avec expertises, projets, méthode et contact."
+    },
+    {
+      "id": "visual-showroom",
+      "type": "pattern",
+      "path": "showroom",
+      "status": "stable",
+      "description": "Showroom local interactif permettant de parcourir, filtrer et comparer les patterns visuels disponibles."
+    },
+    {
+      "id": "visual-pattern-library",
+      "type": "pattern",
+      "path": "patterns",
+      "status": "stable",
+      "description": "Styles et comportements génériques des navigations, boutons, mouvements et galeries du showroom."
+    },
+    {
       "id": "create-site-from-brief",
       "type": "skill",
       "path": "skills/create-site-from-brief",
@@ -36,6 +57,27 @@
       "path": "skills/publish-project-to-github",
       "status": "tested",
       "description": "Prépare un projet contrôlé puis crée et pousse un nouveau dépôt GitHub privé après confirmation."
+    },
+    {
+      "id": "audit-existing-site",
+      "type": "skill",
+      "path": "skills/audit-existing-site",
+      "status": "tested",
+      "description": "Audite puis améliore un site existant sur les axes UX, UI, contenu, mobile, accessibilité, performance et conformité."
+    },
+    {
+      "id": "deploy-project-to-vercel",
+      "type": "skill",
+      "path": "skills/deploy-project-to-vercel",
+      "status": "tested",
+      "description": "Prépare et déploie un projet contrôlé vers le projet Vercel explicitement identifié sans exposer de jeton."
+    },
+    {
+      "id": "review-factory-learning",
+      "type": "skill",
+      "path": "skills/review-factory-learning",
+      "status": "tested",
+      "description": "Revoit les apprentissages locaux anonymisés et propose leur promotion prudente en règle, test, outil ou template."
     },
     {
       "id": "legacy-snippets",

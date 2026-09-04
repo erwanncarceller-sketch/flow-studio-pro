@@ -1,0 +1,6 @@
+interface:
+  display_name: "Auditer un site existant"
+  short_description: "Revoit UX, UI, mobile, qualité et conformité"
+  default_prompt: "Utilise $audit-existing-site pour auditer ce site existant et corriger les problèmes que je t’ai signalés."
+policy:
+  allow_implicit_invocation: true

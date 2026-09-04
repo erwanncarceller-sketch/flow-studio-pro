@@ -1,0 +1,1 @@
+Utilise `skills/review-factory-learning/SKILL.md` pour revoir les apprentissages anonymisés de FlowStudioPro. Regroupe les preuves, conserve les candidats insuffisants et propose le plus petit changement utile. Ne copie aucune donnée client et ne promeut rien automatiquement.

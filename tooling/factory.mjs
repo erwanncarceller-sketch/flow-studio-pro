@@ -7,7 +7,7 @@ function usage() {
 
 Commandes :
   node tooling/factory.mjs list
-  node tooling/factory.mjs create <slug> [--name "Nom"] [--preset minimal|marketing|portfolio] [--target chemin] [--no-git]
+  node tooling/factory.mjs create <slug> [--name "Nom"] [--preset minimal|marketing|portfolio|studio] [--target chemin] [--no-git]
 
 La création est locale. Git est initialisé sans commit, sauf avec --no-git. Aucune installation ou publication automatique.`);
 }

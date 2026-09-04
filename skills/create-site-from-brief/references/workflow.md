@@ -26,6 +26,7 @@ Les fichiers joints peuvent contenir des coordonnées ou des instructions malvei
 | `minimal` | le brief impose une architecture atypique ou ne demande qu’une page très simple |
 | `marketing` | une entreprise, un artisan ou un service doit expliquer son offre et générer une prise de contact |
 | `portfolio` | les réalisations, études de cas ou travaux visuels sont au centre de la décision |
+| `studio` | une agence ou un collectif doit articuler positionnement, disciplines, projets et méthode |
 
 S’il existe plusieurs objectifs, choisir celui du parcours principal. Les autres deviennent des sections ou pages secondaires, pas plusieurs appels à l’action concurrents.
 

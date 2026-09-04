@@ -1,0 +1,107 @@
+name: Dossier client interne
+description: Initialise le suivi standard d’un nouveau projet client sans donnée sensible.
+title: "[Client] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ce formulaire est interne. Ne jamais y placer de mot de passe, jeton, téléphone privé, adresse privée ou document sensible.
+  - type: input
+    id: client
+    attributes:
+      label: Client ou référence du projet
+      placeholder: Nom public ou référence interne non sensible
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Origine de la demande
+      options:
+        - Formulaire du site
+        - Recommandation
+        - Client existant
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: activity
+    attributes:
+      label: Activité, offre et public
+      description: Résumé utile à la conception, sans recopier les coordonnées privées.
+    validations:
+      required: true
+  - type: input
+    id: objective
+    attributes:
+      label: Objectif principal du site
+      placeholder: Exemple : obtenir des demandes de devis qualifiées
+    validations:
+      required: true
+  - type: dropdown
+    id: site_type
+    attributes:
+      label: Type de site
+      options:
+        - À définir
+        - Vitrine
+        - Portfolio
+        - E-commerce
+        - Réservation
+        - Application
+        - Refonte
+        - Maintenance
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Pages, fonctionnalités et intégrations
+      description: Inclure vente, réservation, espace membre, multilingue, formulaire et outils externes.
+    validations:
+      required: true
+  - type: dropdown
+    id: branding
+    attributes:
+      label: Identité graphique
+      options:
+        - À créer
+        - Partielle
+        - Complète et disponible
+        - À confirmer
+    validations:
+      required: true
+  - type: dropdown
+    id: content
+    attributes:
+      label: Contenus et visuels
+      options:
+        - À produire
+        - Partiels
+        - Prêts et droits confirmés
+        - À confirmer
+    validations:
+      required: true
+  - type: textarea
+    id: legal
+    attributes:
+      label: Conformité à prévoir
+      description: Formulaires, traceurs, vente en ligne, comptes utilisateurs, identité légale et hébergeur.
+    validations:
+      required: true
+  - type: input
+    id: next_action
+    attributes:
+      label: Prochaine action concrète
+      placeholder: Exemple : organiser l’appel de qualification
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Sécurité et confidentialité
+      options:
+        - label: Aucune donnée sensible ni aucun accès ne figure dans cette issue.
+          required: true
+        - label: Les comptes seront créés au nom du client et partagés par invitation de rôle.
+          required: true

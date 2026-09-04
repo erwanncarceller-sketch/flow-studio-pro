@@ -54,9 +54,10 @@ GitHub CLI doit être connecté une fois avec `gh auth login`. Aucun dépôt pub
 
 | Preset | Usage | Contenu |
 |---|---|---|
-| `minimal` | page simple ou point de départ libre | structure Next.js, tokens, métadonnées et contrôles |
-| `marketing` | TPE, artisan, service | hero, bénéfices, appel à l’action |
-| `portfolio` | indépendant, studio, créatif | introduction, sélection de projets, contact |
+| `minimal` | page simple ou point de départ libre | structure Next.js, tokens, métadonnées, socle légal et contrôles |
+| `marketing` | TPE, artisan, service | hero, bénéfices, appel à l’action et socle légal |
+| `portfolio` | indépendant, studio, créatif | introduction, sélection de projets, contact et socle légal |
+| `studio` | agence, architecture, design, collectif | positionnement, expertises, projets, méthode, contact et socle légal |
 
 Exemple avec emplacement explicite :
 
@@ -71,7 +72,13 @@ La commande refuse un nom invalide et n’écrase jamais un dossier existant.
 ```bash
 pnpm run doctor      # vérifie l’environnement local
 pnpm site:list       # affiche les presets
+pnpm showroom        # sert la bibliothèque visuelle sur http://localhost:4111
+pnpm pattern:list    # liste les comportements réutilisables
+pnpm pattern:inspect button-magnetic # affiche le contrat d’un pattern
+pnpm learning:list  # affiche les apprentissages locaux à revoir
+pnpm learning:report # regroupe les preuves et signale les leçons prêtes à revoir
 pnpm security:check  # recherche des secrets sans afficher leur valeur
+pnpm skills:check    # valide les skills et leur interface
 pnpm template:audit  # vérifie les vulnérabilités connues du template
 pnpm catalog:check   # vérifie le catalogue
 pnpm test            # teste la génération
@@ -82,13 +89,26 @@ pnpm check           # exécute tous les contrôles
 
 - `templates/base-next/` : socle minimal copié dans chaque projet.
 - `presets/` : surcouches métier légères.
+- `showroom/` : bibliothèque visuelle interactive des composants et effets disponibles.
+- `patterns/` : styles et comportements génériques utilisés par le showroom et réutilisables dans les projets.
 - `catalog/` : inventaire machine-readable.
 - `tooling/` : création et validations sans dépendance externe.
 - `docs/` : workflow, qualité, sécurité et usage des agents.
+- `skills/` : workflows de création, audit, apprentissage et publication.
 - `_private/` : anciens dossiers clients, jamais versionnés ni indexés.
 - `_archive/` : ancien système et expérimentations, jamais versionnés ni indexés.
 
-Lire `docs/WORKFLOW.md` avant de promouvoir un ancien composant dans le noyau stable.
+Lire `docs/WORKFLOW.md` avant de promouvoir un ancien composant dans le noyau stable, `docs/LEARNING.md` avant de capitaliser un apprentissage et `docs/LEGAL.md` avant toute publication.
+
+Chaque projet conserve aussi son état et sa prochaine action dans `PROJECT.md`. Avec une autorisation explicite et les droits GitHub adaptés, plusieurs dépôts peuvent ensuite être regroupés dans un GitHub Project partagé ; voir `docs/PROJECT-TRACKING.md`.
+
+## Apprentissage continu
+
+Les workflows peuvent déposer automatiquement un apprentissage générique dans `_private/learning-inbox/`. Cette boîte locale n’est jamais versionnée. Chaque capture porte une clé de leçon et une clé de contexte génériques, ce qui permet de vérifier qu’au moins deux contextes distincts soutiennent une promotion. Utiliser `pnpm learning:report` pour voir les candidats, puis demander : « Revois les apprentissages FlowStudioPro et propose les promotions utiles. » Une promotion explicite archive les captures et écrit une preuve anonymisée dans `catalog/promotions.json`.
+
+## Bibliothèque visuelle
+
+Lancer `pnpm showroom`, puis ouvrir <http://127.0.0.1:4111>. La page regroupe les navigations, boutons, mouvements et galeries avec filtres par catégorie et statut. `catalog/patterns.json` est la source unique : 23 patterns `stable` et 11 `tested`. `pnpm pattern:inspect <id>` rend le contrat de réutilisation directement exploitable. Un actif `quarantined` peut être montré ou étudié, mais ne doit jamais être copié automatiquement dans un site de production.
 
 ## Compatibilité entretenue
 

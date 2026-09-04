@@ -1,0 +1,6 @@
+interface:
+  display_name: "Capitaliser les apprentissages"
+  short_description: "Transforme des preuves en actifs réutilisables"
+  default_prompt: "Utilise $review-factory-learning pour revoir les apprentissages FlowStudioPro et proposer les promotions utiles."
+policy:
+  allow_implicit_invocation: true

@@ -5,8 +5,10 @@
 1. Pour un brief complet, utiliser la skill `create-site-from-brief` dans Codex ou `/create-site-from-brief` dans Cursor.
 2. Sinon, choisir le preset le plus proche et générer le projet avec `pnpm site:create`.
 3. Ouvrir le projet généré dans Cursor ou Codex.
-4. Compléter `PROJECT.md`, `branding.json` et `content/site.ts`.
+4. Compléter `PROJECT.md`, `branding.json`, `content/site.ts` et `content/legal.ts`.
 5. Installer les dépendances, puis exécuter `pnpm check`.
+
+Avant d’inventer une navigation, un bouton, une animation ou une galerie, consulter `catalog/patterns.json`, le showroom local et, si besoin, `pnpm pattern:inspect <id>`. Réutiliser le comportement d’un pattern adapté, puis remapper son apparence vers les tokens du projet. Un pattern `quarantined` reste une référence et ne peut pas être copié automatiquement.
 
 Le brief brut ne doit pas être copié dans le maître. La skill produit une fiche `PROJECT.md` assainie et conserve les incertitudes comme points à confirmer.
 
@@ -28,7 +30,8 @@ Avant toute revue :
 4. navigation clavier et focus ;
 5. mobile et bureau ;
 6. contenu, liens et métadonnées ;
-7. scan de secrets.
+7. mentions légales, confidentialité et inventaire réel des traceurs ;
+8. scan de secrets.
 
 ## 4. Capitaliser
 
@@ -42,6 +45,16 @@ Pour passer à `tested`, il faut un contrat fidèle, un exemple autonome, des d�
 
 Les anciens snippets se trouvent dans `_archive/legacy-2026-08-28/snippets`. Ils sont tous considérés `quarantined` tant qu’ils n’ont pas suivi ce cycle.
 
+Un workflow peut enregistrer automatiquement une leçon générique dans `_private/learning-inbox/`. Cette capture reste locale, ne doit contenir aucun nom, contenu, URL, chemin ou coordonnée client, et n’autorise aucune modification du noyau. La revue et la promotion suivent `docs/LEARNING.md`.
+
 ## 5. Livrer
 
-Le déploiement reste une action explicite, séparée de la création. Avant publication, confirmer le domaine, l’indexation, les variables d’environnement, les traitements de données, les pages légales et les procédures de retour arrière.
+Le déploiement reste une action explicite, séparée de la création. Avant publication, confirmer le domaine, l’indexation, les variables d’environnement, les traitements de données, les pages légales, l’absence de valeurs « À compléter », la décision relative aux cookies et les procédures de retour arrière.
+
+## 6. Suivre l’avancement
+
+Chaque projet conserve son état, sa prochaine action, ses points à confirmer et ses contrôles dans `PROJECT.md`. Après validation locale, un projet GitHub partagé peut regrouper plusieurs dépôts lorsque l’utilisateur l’autorise et que le compte dispose des droits nécessaires. Le suivi local reste obligatoire et aucune donnée client ne remonte dans le maître.
+
+Voir `docs/PROJECT-TRACKING.md` pour le format et le cycle recommandés.
+
+Pour un projet client, appliquer aussi les étapes de qualification, cadrage, conformité, accès, recette et suivi décrites dans `docs/CLIENT-WORKFLOW.md`.

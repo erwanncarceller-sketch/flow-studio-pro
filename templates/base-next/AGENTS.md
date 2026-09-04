@@ -19,6 +19,8 @@ Construire un site clair, rapide, accessible et maintenable. `PROJECT.md`, `bran
 - HTML sémantique, focus visible, clavier complet et réduction des animations.
 - Jamais de secret dans Git ; placeholders uniquement dans `.env.example`.
 - L’indexation reste désactivée jusqu’à validation explicite de la publication.
+- Le pied de page, les mentions légales et la politique de confidentialité sont obligatoires ; compléter `content/legal.ts` avant publication.
+- Ne pas ajouter de bannière cookies par défaut : auditer les traceurs réels et recueillir le consentement uniquement lorsque la réglementation l’exige.
 
 ## Vérification
 

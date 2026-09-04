@@ -1,0 +1,6 @@
+interface:
+  display_name: "Déployer un projet sur Vercel"
+  short_description: "Contrôle puis déploie vers la cible Vercel"
+  default_prompt: "Utilise $deploy-project-to-vercel pour vérifier puis déployer ce projet sur sa cible Vercel."
+policy:
+  allow_implicit_invocation: true

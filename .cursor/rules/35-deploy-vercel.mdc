@@ -1,0 +1,6 @@
+---
+description: Déploie un projet vers Vercel lorsque l’utilisateur demande explicitement une publication ou un redéploiement
+alwaysApply: false
+---
+
+Applique `skills/deploy-project-to-vercel/SKILL.md` et son workflow. Vérifie la cible, le commit et le contrôle de publication. N’affiche jamais de jeton et ne modifie pas une protection, un domaine, une intégration ou un autre projet sans demande explicite.

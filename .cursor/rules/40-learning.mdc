@@ -1,0 +1,6 @@
+---
+description: Capitalise les apprentissages génériques démontrés sans copier les données ou préférences d’un client
+alwaysApply: false
+---
+
+Applique `skills/review-factory-learning/SKILL.md` et `docs/LEARNING.md`. Une capture peut être automatique dans `_private/learning-inbox/`, mais sa promotion reste volontaire, anonymisée, appuyée par deux contextes et testée.

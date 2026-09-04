@@ -19,6 +19,7 @@ const textExtensions = new Set([
   ".yaml",
   ".yml"
 ]);
+const generatedTemplateEntries = new Set(["node_modules", ".next", "coverage", "next-env.d.ts", "tsconfig.tsbuildinfo"]);
 
 export async function loadConfig() {
   const raw = await readFile(path.join(factoryRoot, "factory.config.json"), "utf8");
@@ -88,7 +89,13 @@ export async function createProject({ slug, name, preset, target, initializeGit 
 
   const baseTemplate = path.join(factoryRoot, "templates/base-next");
   await mkdir(path.dirname(destination), { recursive: true });
-  await cp(baseTemplate, destination, { recursive: true, errorOnExist: true });
+  await cp(baseTemplate, destination, {
+    recursive: true,
+    errorOnExist: true,
+    filter(source) {
+      return !generatedTemplateEntries.has(path.basename(source));
+    },
+  });
 
   if (selectedPreset !== "minimal") {
     const overlay = path.join(factoryRoot, "presets", selectedPreset);

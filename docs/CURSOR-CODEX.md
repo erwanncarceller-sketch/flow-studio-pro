@@ -10,6 +10,12 @@ Pour créer un nouveau site depuis un brief, Codex peut invoquer automatiquement
 
 Pour publier un projet, Codex peut invoquer `publish-project-to-github`; Cursor expose `/publish-to-github`. Les deux utilisent le même garde-fou déterministe et demandent une confirmation avant toute création distante.
 
+Pour reprendre un site existant, utiliser `audit-existing-site` ou `/audit-existing-site`. Pour un déploiement demandé, utiliser `deploy-project-to-vercel` ou `/deploy-vercel`. Pour capitaliser les leçons anonymisées du studio, utiliser `review-factory-learning` ou `/review-learning`.
+
+Le showroom local se lance avec `pnpm showroom`. Les agents lisent `catalog/patterns.json` avant de reconstruire une navigation, un bouton, une animation ou une galerie déjà disponible.
+
+Les responsabilités de direction, UX, interface, frontend, qualité, livraison et capitalisation sont décrites dans `docs/AGENT-ROLES.md`. Ce sont des passes de travail cohérentes ; elles n’autorisent pas la création automatique de tâches ou d’actions distantes.
+
 ## Bon contexte
 
 - Ouvrir le dossier du site, pas tout le Desktop.

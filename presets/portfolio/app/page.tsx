@@ -45,8 +45,6 @@ export default function HomePage() {
           <a className="button" href={`mailto:${SITE.email}`}>Écrire à {SITE.name}</a>
         </section>
       </main>
-
-      <footer className="site-footer shell">© {new Date().getFullYear()} {SITE.name}</footer>
     </>
   );
 }

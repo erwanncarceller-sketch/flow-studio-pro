@@ -7,11 +7,17 @@ FlowStudioPro est une usine à sites : templates, presets, outils de création e
 ## Sources de vérité
 
 - `catalog/assets.json` : actifs disponibles et niveau de maturité.
+- `catalog/patterns.json` : inventaire détaillé des patterns visibles dans le showroom.
 - `factory.config.json` : presets et valeurs par défaut.
 - `docs/WORKFLOW.md` : cycle de création et promotion.
 - `docs/QUALITY.md` : définition de la qualité.
 - `docs/SECURITY.md` : règles de confidentialité et sécurité.
+- `docs/LEGAL.md` : socle légal obligatoire et revue avant publication.
+- `docs/CLIENT-WORKFLOW.md` : déroulé standard de traitement d’un client.
+- `docs/LEARNING.md` : capture locale, validation et promotion des apprentissages.
+- `docs/AGENT-ROLES.md` : responsabilités des passes de conception, qualité et livraison.
 - `skills/` : workflows réutilisables pour les agents.
+- `showroom/` et `patterns/` : aperçu local et implémentations génériques réutilisables.
 - README local : contrat de l’actif concerné.
 
 ## Avant toute modification
@@ -24,6 +30,7 @@ FlowStudioPro est une usine à sites : templates, presets, outils de création e
 
 Lorsqu’un utilisateur fournit un brief et demande de créer un site, appliquer la skill `create-site-from-brief`.
 Lorsqu’il demande de créer ou pousser un dépôt GitHub, appliquer `publish-project-to-github` et confirmer juste avant l’action distante.
+Pour chaque projet client, maintenir `PROJECT.md` et le suivi GitHub autorisé selon `docs/CLIENT-WORKFLOW.md`, avec une prochaine action explicite et sans donnée sensible.
 
 ## Frontière maître / projet
 
@@ -85,6 +92,7 @@ Ne jamais annoncer un contrôle réussi s’il n’a pas été exécuté. Expliq
 ## Apprentissage
 
 - Capturer un apprentissage avec contexte, cause, règle, limites et preuve.
+- Une capture automatique va uniquement dans `_private/learning-inbox/`, sans identité, contenu, URL, chemin ou coordonnée client.
 - Le valider dans un second contexte avant généralisation.
 - Une fois promu en règle, test, template ou outil, l’archiver hors de la mémoire active.
 

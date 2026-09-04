@@ -1,0 +1,1 @@
+Audite ce site existant avec `skills/audit-existing-site/SKILL.md` et sa checklist. Appuie chaque constat sur le code ou l’expérience observée, puis applique seulement les changements que je demande. Vérifie mobile, bureau, clavier, réduction des mouvements, qualité, données et pages légales.

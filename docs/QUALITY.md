@@ -10,6 +10,9 @@ Un site est prêt pour revue lorsque :
 - tous les parcours sont utilisables au clavier ;
 - les états focus, chargement, vide, erreur et succès nécessaires existent ;
 - les textes, liens, titres, métadonnées et images sont vérifiés ;
+- le pied de page donne accès aux mentions légales et à la politique de confidentialité sur toutes les pages ;
+- `content/legal.ts` ne contient plus aucune mention « À compléter » avant publication ;
+- les traitements de données, prestataires et traceurs réellement présents correspondent aux informations publiées ;
 - les animations respectent la réduction des mouvements ;
 - l’indexation reste désactivée tant que la publication n’est pas validée.
 
@@ -30,6 +33,14 @@ Les scores Lighthouse sont des mesures de diagnostic, pas une garantie contractu
 - Focus visible, ordre logique et aucune zone clavier piégée.
 - Contraste vérifié avec les vraies couleurs de marque.
 - Texte alternatif utile seulement pour les images informatives.
+
+## Socle légal et vie privée
+
+- Les mentions légales identifient l’éditeur, son statut et son adresse, les identifiants professionnels applicables, la direction de la publication, un moyen de contact et l’hébergeur.
+- La politique de confidentialité décrit le responsable, les finalités, bases juridiques, catégories de données, destinataires, durées, droits et moyen de réclamation.
+- L’absence de bannière cookies est une décision documentée : elle n’est admise que si aucun traceur soumis au consentement n’est utilisé.
+- Toute nouvelle intégration (mesure d’audience, média distant, carte, publicité, formulaire ou CRM) déclenche une nouvelle revue des traitements, des traceurs et des textes légaux.
+- Le modèle fournit une structure et des champs à confirmer ; il ne constitue pas un avis juridique et ne garantit pas à lui seul la conformité d’un projet.
 
 ## Revue
 

@@ -1,0 +1,73 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import test from "node:test";
+import { factoryRoot } from "../lib/factory-core.mjs";
+
+test("le showroom expose les catégories et tous les patterns", async () => {
+  const html = await readFile(path.join(factoryRoot, "showroom/index.html"), "utf8");
+  const catalog = JSON.parse(await readFile(path.join(factoryRoot, "catalog/patterns.json"), "utf8"));
+
+  for (const anchor of ["navigation", "buttons", "motion", "galleries", "catalog"]) {
+    assert.match(html, new RegExp(`id="${anchor}"`));
+  }
+  for (const pattern of catalog.patterns) {
+    assert.match(html, new RegExp(`data-pattern="${pattern.id}"`));
+  }
+  assert.equal(catalog.patterns.length, 34);
+  const minimums = { navigation: 9, button: 7, motion: 10, gallery: 8 };
+  for (const [category, minimum] of Object.entries(minimums)) {
+    assert.ok(catalog.patterns.filter((pattern) => pattern.category === category).length >= minimum);
+  }
+  assert.equal(catalog.patterns.find((pattern) => pattern.id === "immersive-architecture-gallery")?.status, "tested");
+  assert.equal(catalog.patterns.some((pattern) => pattern.status === "experimental"), false);
+  const htmlPatternIds = [...html.matchAll(/data-pattern="([a-z0-9-]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(htmlPatternIds.sort(), catalog.patterns.map((pattern) => pattern.id).sort());
+  assert.doesNotMatch(html, /Voar|Legrain|Remy|Rémy/i);
+});
+
+test("le showroom prévoit filtres et synchronisation catalogue", async () => {
+  const html = await readFile(path.join(factoryRoot, "showroom/index.html"), "utf8");
+  const app = await readFile(path.join(factoryRoot, "showroom/app.js"), "utf8");
+
+  assert.match(html, /data-showroom-toolbar/);
+  assert.match(html, /data-filter-category/);
+  assert.match(html, /data-stable-count/);
+  assert.match(app, /applyPatternMeta/);
+  assert.match(app, /initFilters/);
+  assert.match(await readFile(path.join(factoryRoot, "patterns/museum-webgl.js"), "utf8"), /MuseumWebGL/);
+  assert.match(await readFile(path.join(factoryRoot, "tooling/showroom.mjs"), "utf8"), /vendor\/three\.core\.js/);
+});
+
+test("la bibliothèque prévoit clavier et réduction des mouvements", async () => {
+  const css = await readFile(path.join(factoryRoot, "patterns/pattern-library.css"), "utf8");
+  const script = await readFile(path.join(factoryRoot, "patterns/pattern-library.js"), "utf8");
+  const server = await readFile(path.join(factoryRoot, "tooling/showroom.mjs"), "utf8");
+
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(script, /IntersectionObserver/);
+  assert.match(script, /requestAnimationFrame/);
+  assert.match(script, /fspMuseumMode/);
+  assert.match(script, /canUseWebGL/);
+  assert.match(script, /data-fsp-museum-upload/);
+  assert.match(script, /data-fsp-museum-scroll/);
+  assert.match(script, /data-fsp-compare/);
+  assert.match(script, /ArrowUp/);
+  assert.match(script, /pointermove/);
+  assert.match(script, /window\.FlowStudioPatterns/);
+  assert.match(server, /allowedRoots/);
+  assert.doesNotMatch(script, /https?:\/\//);
+});
+
+test("un pattern expose un contrat consultable sans injection automatique", () => {
+  const result = spawnSync(process.execPath, ["tooling/patterns.mjs", "inspect", "button-magnetic"], {
+    cwd: factoryRoot,
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /attraction magnétique/);
+  assert.match(result.stdout, /Mouvement réduit/);
+  assert.match(result.stdout, /Réutilisation/);
+});

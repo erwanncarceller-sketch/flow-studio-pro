@@ -16,4 +16,16 @@ jobs:
         with:
           node-version: 22
       - run: corepack enable
+      - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm --dir templates/base-next install --frozen-lockfile
+      - run: pnpm --dir templates/base-next check
+      - name: Vérifier les presets générés
+        run: |
+          target_root="$(mktemp -d)"
+          for preset in minimal marketing portfolio studio; do
+            target="$target_root/$preset"
+            pnpm site:create "ci-$preset" --name "CI $preset" --preset "$preset" --target "$target" --no-git
+            pnpm --dir "$target" install --frozen-lockfile
+            pnpm --dir "$target" check
+          done

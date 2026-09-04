@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Showroom — FlowStudioPro</title>
+    <meta name="description" content="Bibliothèque locale des navigations, boutons, mouvements et galeries de FlowStudioPro.">
+    <link rel="stylesheet" href="../patterns/pattern-library.css">
+    <link rel="stylesheet" href="./showroom.css">
+    <script defer src="../patterns/pattern-library.js"></script>
+    <script defer src="./app.js"></script>
+    <script type="module" src="../patterns/museum-webgl.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="showroom-header">
+      <a class="showroom-brand" href="#top"><strong>FlowStudioPro</strong><span>Showroom</span></a>
+      <nav aria-label="Sections du showroom">
+        <a href="#navigation">Navigation</a>
+        <a href="#buttons">Boutons</a>
+        <a href="#motion">Animations</a>
+        <a href="#galleries">Galeries</a>
+        <a href="#universes">Univers</a>
+        <a href="#catalog">Catalogue</a>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <section class="showroom-hero shell" id="top">
+        <div>
+          <p class="eyebrow">Bibliothèque visuelle locale</p>
+          <h1>Voir avant de construire.</h1>
+        </div>
+        <div class="hero-note">
+          <p>Chaque recette possède un statut, un contrat de réutilisation et un comportement en mouvement réduit. L’identité des anciens projets n’est jamais copiée.</p>
+          <div class="inventory" aria-label="Inventaire du showroom">
+            <article><strong data-pattern-count>34</strong><span>patterns documentés</span></article>
+            <article><strong data-stable-count>23</strong><span>prêts pour production</span></article>
+            <article><strong data-tested-count>11</strong><span>à valider en contexte</span></article>
+          </div>
+        </div>
+      </section>
+
+      <div class="showroom-toolbar shell" data-showroom-toolbar>
+        <div class="toolbar-row">
+          <p class="toolbar-label">Catégorie</p>
+          <div class="filter-group" role="group" aria-label="Filtrer par catégorie">
+            <button type="button" class="filter-chip is-active" data-filter-category="all" aria-pressed="true">Tout</button>
+            <button type="button" class="filter-chip" data-filter-category="navigation" aria-pressed="false">Navigation</button>
+            <button type="button" class="filter-chip" data-filter-category="button" aria-pressed="false">Boutons</button>
+            <button type="button" class="filter-chip" data-filter-category="motion" aria-pressed="false">Animations</button>
+            <button type="button" class="filter-chip" data-filter-category="gallery" aria-pressed="false">Galeries</button>
+          </div>
+        </div>
+        <div class="toolbar-row">
+          <p class="toolbar-label">Statut</p>
+          <div class="filter-group" role="group" aria-label="Filtrer par statut">
+            <button type="button" class="filter-chip is-active" data-filter-status="all" aria-pressed="true">Tout</button>
+            <button type="button" class="filter-chip" data-filter-status="stable" aria-pressed="false">Stable</button>
+            <button type="button" class="filter-chip" data-filter-status="tested" aria-pressed="false">Testé</button>
+          </div>
+        </div>
+        <p class="filter-summary" data-filter-summary>34 patterns visibles</p>
+      </div>
+
+      <section class="universe-section shell" id="universes" aria-labelledby="universes-title">
+        <div class="section-title universe-intro">
+          <div><p class="eyebrow">Directions artistiques</p><h2 id="universes-title">Choisir un univers, pas un effet.</h2></div>
+          <p>Chaque proposition rassemble une barre, un menu, des boutons et une ambiance. Les éléments sont pensés ensemble pour garder une vraie identité.</p>
+        </div>
+        <div class="universe-grid">
+          <article class="universe-card universe-card--cartoon">
+            <header><p class="eyebrow">Univers 01 · Illustration</p><h3>Cartoon atelier</h3><span>Top bar + menu + actions</span></header>
+            <div class="universe-stage">
+              <div class="cartoon-sun" aria-hidden="true"></div><div class="cartoon-cloud" aria-hidden="true"></div>
+              <nav class="universe-cartoon-nav" aria-label="Exemple Cartoon atelier"><strong>BOOM!</strong><a href="#universes">Projets</a><a href="#universes">À propos</a><button type="button" data-universe-menu="cartoon" aria-expanded="false">Menu <i>✦</i></button></nav><div class="universe-menu-panel universe-menu-panel--cartoon" data-universe-panel="cartoon"><a href="#universes">Croquis</a><a href="#universes">Objets</a><a href="#universes">Contact</a></div>
+              <div class="cartoon-copy"><b>Une idée<br><em>prend vie.</em></b><a href="#universes">Entrer dans l’atelier <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+          <article class="universe-card universe-card--glass">
+            <header><p class="eyebrow">Univers 02 · Atmosphère</p><h3>Verre liquide</h3><span>Flottant, calme, lumineux</span></header>
+            <div class="universe-stage" data-liquid-surface>
+              <div class="glass-ambient" aria-hidden="true"></div><div class="glass-caustic glass-caustic--one" aria-hidden="true"></div><div class="glass-caustic glass-caustic--two" aria-hidden="true"></div><div class="glass-orb glass-orb--one" aria-hidden="true"></div><div class="glass-orb glass-orb--two" aria-hidden="true"></div>
+              <nav class="universe-glass-nav" aria-label="Exemple Verre liquide"><strong>FORMA / 26</strong><div><a href="#universes">Work</a><a href="#universes">Studio</a><a href="#universes">Contact</a></div><button type="button" data-universe-menu="glass" aria-expanded="false" aria-label="Ouvrir le menu">☰</button></nav><div class="universe-menu-panel universe-menu-panel--glass" data-universe-panel="glass"><a href="#universes">Archive</a><a href="#universes">Matières</a><a href="#universes">Parler au studio</a></div>
+              <div class="glass-copy"><small>Architecture sensible</small><b>La lumière<br>comme matière.</b><a href="#universes">Découvrir <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+          <article class="universe-card universe-card--mono">
+            <header><p class="eyebrow">Univers 03 · Système</p><h3>Signal brut</h3><span>Graphique, net, assumé</span></header>
+            <div class="universe-stage">
+              <nav class="universe-mono-nav" aria-label="Exemple Signal brut"><strong>STUDIO_01</strong><div><a href="#universes">Index</a><a href="#universes">Projets</a></div><button type="button" data-universe-menu="mono" aria-expanded="false">+ Menu</button></nav><div class="universe-menu-panel universe-menu-panel--mono" data-universe-panel="mono"><a href="#universes">[ ARCHIVE ]</a><a href="#universes">[ PROCESS ]</a><a href="#universes">[ CONTACT ]</a></div>
+              <div class="mono-grid" aria-hidden="true"></div><div class="mono-copy"><small>01 / Direction</small><b>Form follows<br><i>feeling.</i></b><a href="#universes">Voir les travaux <span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+          <article class="universe-card universe-card--terminal">
+            <header><p class="eyebrow">Univers 04 · Digital</p><h3>Console vivante</h3><span>Commandes, signal, navigation rapide</span></header>
+            <div class="universe-stage">
+              <nav class="universe-terminal-nav" aria-label="Exemple Terminal spatial"><strong>NODE_07</strong><a href="#universes">[WORK]</a><a href="#universes">[ABOUT]</a><button type="button" data-universe-menu="terminal" aria-expanded="false">[MENU]</button></nav><div class="universe-menu-panel universe-menu-panel--terminal" data-universe-panel="terminal"><a href="#universes">[ PROJECTS ]</a><a href="#universes">[ SIGNAL ]</a><a href="#universes">[ PING US ]</a></div>
+              <div class="terminal-stars" aria-hidden="true"></div><div class="terminal-copy"><small>STATUS: ONLINE / 2026</small><b>Build<br><i>the unknown.</i></b><a href="#universes">[ ENTER PROJECT ] <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <p class="showroom-empty shell" data-showroom-empty hidden>Aucun pattern ne correspond à ces filtres.</p>
+
+      <section class="showroom-section shell" id="navigation">
+        <div class="section-title">
+          <div><p class="eyebrow">01 · Navigation</p><h2>Entrer dans le site.</h2></div>
+          <p>Neuf systèmes distincts, du repère institutionnel au dispositif immersif. On choisit selon le parcours, jamais selon une mode.</p>
+        </div>
+
+        <div class="pattern-grid">
+          <article class="pattern-card" data-pattern="navigation-editorial">
+            <div class="pattern-meta"><div><p class="eyebrow">Navigation 01</p><h3>Barre éditoriale</h3><p>Claire, robuste et adaptée aux sites où la hiérarchie doit rester immédiate.</p></div><span class="status stable">Stable</span></div>
+            <div class="pattern-demo">
+              <div class="fsp-demo-surface fsp-nav-stage">
+                <div class="fsp-nav-editorial"><strong>Atelier Noma</strong><nav aria-label="Exemple éditorial"><a href="#navigation">Projets</a><a href="#navigation">Studio</a><a href="#navigation">Contact</a></nav></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-pattern="navigation-liquid-glass">
+            <div class="pattern-meta"><div><p class="eyebrow">Navigation 02</p><h3>Liquid glass</h3><p>Une barre semi-transparente qui reste lisible au-dessus d’une photo ou d’une vidéo.</p></div><span class="status stable">Stable</span></div>
+            <div class="pattern-demo dark">
+              <div class="fsp-demo-surface fsp-nav-stage fsp-nav-stage--liquid" data-liquid-surface>
+                <div class="fsp-liquid-ambient" aria-hidden="true"></div><div class="fsp-liquid-caustic" aria-hidden="true"></div>
+                <div class="fsp-nav-glass"><strong>North / Field</strong><nav aria-label="Exemple verre"><a href="#navigation">Work</a><a href="#navigation">About</a><a href="#navigation">Contact</a></nav></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-pattern="navigation-morphing-wordmark">
+            <div class="pattern-meta"><div><p class="eyebrow">Navigation 03</p><h3>Identité contractile</h3><p>Le nom complet se replie vers son monogramme au scroll, sans déplacer la page.</p></div><span class="status stable">Stable</span></div>
+            <div class="pattern-demo dark">
+              <div class="fsp-demo-surface fsp-nav-stage">
+                <div class="fsp-nav-morph" id="morph-navigation">
+                  <span class="fsp-morph-wordmark"><span class="fsp-morph-full">LUMEN STUDIO</span><span class="fsp-morph-short">LS</span></span>
+                  <nav aria-label="Exemple identité"><a href="#navigation">Architecture</a><a href="#navigation">Design</a><a href="#navigation">Contact</a></nav>
+                </div>
+              </div>
+              <div class="demo-actions"><button class="demo-control" type="button" data-fsp-morph-toggle="#morph-navigation" aria-pressed="false">Simuler le scroll</button></div>
+            </div>
+          </article>
+
+          <div class="pattern-grid three">
+            <article class="pattern-card" data-pattern="navigation-side-rail">
+              <div class="pattern-meta"><div><p class="eyebrow">Navigation 04</p><h3>Rail latéral</h3><p>Un index vertical compact qui se déploie au survol ou au clavier.</p></div><span class="status stable">Stable</span></div>
+              <div class="pattern-demo dark"><div class="fsp-side-stage"><nav class="fsp-side-rail" aria-label="Exemple de rail latéral"><a href="#navigation"><b>01</b><span>Projets</span></a><a href="#navigation"><b>02</b><span>Studio</span></a><a href="#navigation"><b>03</b><span>Contact</span></a></nav><p>Survoler<br>le rail</p></div></div>
+            </article>
+
+            <article class="pattern-card" data-pattern="navigation-fullscreen-overlay">
+              <div class="pattern-meta"><div><p class="eyebrow">Navigation 05</p><h3>Menu plein cadre</h3><p>Une entrée éditoriale qui couvre le contenu sans perdre le contexte.</p></div><span class="status stable">Stable</span></div>
+              <div class="pattern-demo dark"><div class="fsp-overlay-stage"><button class="fsp-menu-trigger" type="button" data-fsp-overlay-toggle="#overlay-navigation" aria-expanded="false">Menu <span>＋</span></button><div class="fsp-overlay-menu" id="overlay-navigation" aria-hidden="true"><nav aria-label="Exemple plein cadre"><a href="#navigation"><small>01</small>Architecture</a><a href="#navigation"><small>02</small>Design</a><a href="#navigation"><small>03</small>Studio</a></nav></div></div></div>
+            </article>
+
+            <article class="pattern-card" data-pattern="navigation-floating-dock">
+              <div class="pattern-meta"><div><p class="eyebrow">Navigation 06</p><h3>Dock magnétique</h3><p>Un dock tactile dont les destinations prennent de l’échelle à l’approche.</p></div><span class="status stable">Stable</span></div>
+              <div class="pattern-demo"><div class="fsp-dock-stage"><nav class="fsp-floating-dock" aria-label="Exemple de dock"><a href="#navigation" aria-label="Accueil"><span>⌂</span></a><a href="#navigation" aria-label="Projets"><span>◇</span></a><a href="#navigation" aria-label="Recherche"><span>⌕</span></a><a href="#navigation" aria-label="Contact"><span>↗</span></a></nav></div></div>
+            </article>
+          </div>
+
+          <div class="pattern-grid three">
+            <article class="pattern-card" data-pattern="navigation-preview-index">
+              <div class="pattern-meta"><div><p class="eyebrow">Navigation 07</p><h3>Index à aperçu</h3><p>Chaque destination révèle sa couleur, son image et son numéro au survol.</p></div><span class="status tested">Testé</span></div>
+              <div class="fsp-preview-index"><nav aria-label="Index de projets avec aperçu"><a href="#navigation" style="--preview:#b87755"><small>01</small><span>Architecture</span><i>Volume</i></a><a href="#navigation" style="--preview:#536d69"><small>02</small><span>Design</span><i>Matière</i></a><a href="#navigation" style="--preview:#656184"><small>03</small><span>Studio</span><i>Méthode</i></a></nav></div>
+            </article>
+            <article class="pattern-card" data-pattern="navigation-progress-spine">
+              <div class="pattern-meta"><div><p class="eyebrow">Navigation 08</p><h3>Colonne de progression</h3><p>Une épine verticale indique la section traversée et réagit au scroll global.</p></div><span class="status tested">Testé</span></div>
+              <div class="fsp-spine-stage"><nav class="fsp-progress-spine" data-fsp-progress-spine aria-label="Exemple de progression"><i></i><a href="#navigation"><b>01</b><span>Ouverture</span></a><a href="#buttons"><b>02</b><span>Actions</span></a><a href="#motion"><b>03</b><span>Mouvement</span></a><a href="#galleries"><b>04</b><span>Œuvres</span></a></nav></div>
+            </article>
+            <article class="pattern-card" data-pattern="navigation-corner-frame">
+              <div class="pattern-meta"><div><p class="eyebrow">Navigation 09</p><h3>Cadre aux quatre coins</h3><p>L’identité et les accès habitent les bords pour laisser le visuel respirer.</p></div><span class="status stable">Stable</span></div>
+              <div class="fsp-corner-nav" aria-label="Navigation aux quatre coins"><a href="#top">NØ / 24</a><a href="#navigation">Index ↗</a><a href="#galleries">Selected work</a><a href="#catalog">Contact</a><strong>ESPACE<br>LIBRE</strong></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="showroom-section shell" id="buttons">
+        <div class="section-title">
+          <div><p class="eyebrow">02 · Boutons</p><h2>Donner une direction.</h2></div>
+          <p>Chaque bouton garde une zone confortable, un focus visible et un mouvement qui ne masque jamais son libellé.</p>
+        </div>
+        <article class="pattern-card" data-pattern="buttons-core">
+          <div class="pattern-meta"><div><p class="eyebrow">Système complet</p><h3>Cinq niveaux d’action</h3><p>Pleine, contour, balayage, verre et lien directionnel.</p></div><span class="status stable">Stable</span></div>
+          <div class="button-stage">
+            <div class="fsp-button-row">
+              <a class="fsp-button" href="#buttons">Découvrir le projet</a>
+              <a class="fsp-button fsp-button-outline" href="#buttons">Voir la méthode</a>
+              <a class="fsp-button fsp-button-sweep" href="#buttons">Ouvrir le studio</a>
+              <a class="fsp-button fsp-button-glass" href="#buttons">Explorer</a>
+              <a class="fsp-button fsp-button-arrow" href="#buttons">Tous les projets</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="pattern-grid three pattern-followup">
+          <article class="pattern-card" data-pattern="button-magnetic">
+            <div class="pattern-meta"><div><p class="eyebrow">Bouton 02</p><h3>Attraction magnétique</h3><p>Le bouton suit légèrement le pointeur puis revient à sa place.</p></div><span class="status stable">Stable</span></div>
+            <div class="micro-stage dark-stage"><a class="fsp-magnetic-button" data-fsp-magnetic href="#buttons"><span>Voir le projet</span><i>↗</i></a></div>
+          </article>
+          <article class="pattern-card" data-pattern="button-orbit">
+            <div class="pattern-meta"><div><p class="eyebrow">Bouton 03</p><h3>Orbite directionnelle</h3><p>Un repère lumineux tourne autour de l’action au survol.</p></div><span class="status stable">Stable</span></div>
+            <div class="micro-stage"><a class="fsp-orbit-button" href="#buttons"><span>Explorer</span><i aria-hidden="true"></i></a></div>
+          </article>
+          <article class="pattern-card" data-pattern="button-bracket-link">
+            <div class="pattern-meta"><div><p class="eyebrow">Bouton 04</p><h3>Lien entre crochets</h3><p>Une action typographique sobre qui se resserre autour du libellé.</p></div><span class="status stable">Stable</span></div>
+            <div class="micro-stage warm-stage"><a class="fsp-bracket-link" href="#buttons"><span>Ouvrir le studio</span></a></div>
+          </article>
+        </div>
+
+        <div class="pattern-grid three pattern-followup">
+          <article class="pattern-card" data-pattern="button-liquid-fill">
+            <div class="pattern-meta"><div><p class="eyebrow">Bouton 05</p><h3>Remplissage liquide</h3><p>Une masse colorée monte dans l’action depuis le point d’entrée.</p></div><span class="status stable">Stable</span></div>
+            <div class="micro-stage blue-stage"><a class="fsp-liquid-button" href="#buttons"><span>Découvrir</span><i></i></a></div>
+          </article>
+          <article class="pattern-card" data-pattern="button-split-gate">
+            <div class="pattern-meta"><div><p class="eyebrow">Bouton 06</p><h3>Porte en deux vantaux</h3><p>Deux panneaux s’écartent pour dévoiler la destination.</p></div><span class="status stable">Stable</span></div>
+            <div class="micro-stage dark-stage"><a class="fsp-split-button" href="#buttons"><span>Entrer</span><i>Voir le projet ↗</i></a></div>
+          </article>
+          <article class="pattern-card" data-pattern="button-project-peek">
+            <div class="pattern-meta"><div><p class="eyebrow">Bouton 07</p><h3>Aperçu de projet</h3><p>Le lien soulève une miniature avant même l’ouverture du projet.</p></div><span class="status tested">Testé</span></div>
+            <div class="micro-stage warm-stage"><a class="fsp-peek-button" href="#buttons"><span>Maison du lac</span><i><b>Projet 12</b></i><em>↗</em></a></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="showroom-section shell" id="motion">
+        <div class="section-title">
+          <div><p class="eyebrow">03 · Animations</p><h2>Le mouvement a une raison.</h2></div>
+          <p>Il révèle une échelle, une direction ou un changement de cadre. Il ne retarde jamais la navigation.</p>
+        </div>
+
+        <div class="motion-stack">
+          <div class="pattern-grid two">
+            <article class="pattern-card" data-pattern="scroll-reveal">
+              <div class="pattern-meta"><div><h3>Révélation au scroll</h3><p>Une entrée calme pour les titres et contenus structurants.</p></div><span class="status stable">Stable</span></div>
+              <div class="reveal-stage"><div class="reveal-block" data-fsp-reveal><p class="eyebrow">Apparition</p><strong>La matière devient espace.</strong></div></div>
+            </article>
+
+            <article class="pattern-card" data-pattern="split-wordmark">
+              <div class="pattern-meta"><div><h3>Mot en deux tranches</h3><p>Le mot reste entier : seules ses moitiés visuelles glissent en sens opposé.</p></div><span class="status stable">Stable</span></div>
+              <div class="split-stage"><div class="fsp-split-word" tabindex="0" aria-label="Construire"><span class="fsp-split-top" aria-hidden="true">Construire</span><span class="fsp-split-bottom" aria-hidden="true">Construire</span></div></div>
+            </article>
+          </div>
+
+          <article class="pattern-card" data-pattern="cinematic-scroll-frame">
+            <div class="pattern-meta"><div><h3>Cadre cinématique qui se resserre</h3><p>Le plein écran devient un objet dans la page. Déplace le curseur pour simuler le scroll.</p></div><span class="status tested">Testé</span></div>
+            <div class="pattern-demo">
+              <div class="fsp-cinematic fsp-demo-surface">
+                <div class="fsp-cinematic-frame"><div class="fsp-cinematic-copy"><p class="eyebrow">Film d’ouverture</p><strong>Habiter le paysage.</strong></div></div>
+              </div>
+              <label class="fsp-control"><span>Plein écran</span><input type="range" min="0" max="100" value="0" data-fsp-frame-control aria-label="Progression du cadre cinématique"><span>En retrait</span></label>
+            </div>
+          </article>
+
+          <article class="pattern-card" data-pattern="opposed-photo-wall">
+            <div class="pattern-meta"><div><h3>Murs d’images opposés</h3><p>Quatre lignes continues qui répondent au scroll sans laisser de trou.</p></div><span class="status tested">Testé</span></div>
+            <div class="fsp-photo-wall" aria-label="Démonstration de mur d’images">
+              <div class="fsp-photo-row"><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span></div>
+              <div class="fsp-photo-row"><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span></div>
+              <div class="fsp-photo-row"><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span></div>
+              <div class="fsp-photo-row"><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span><span class="fsp-photo-tile"></span></div>
+            </div>
+          </article>
+
+          <div class="pattern-grid three">
+            <article class="pattern-card" data-pattern="cursor-spotlight">
+              <div class="pattern-meta"><div><h3>Projecteur au pointeur</h3><p>La lumière révèle une matière selon la position de la souris.</p></div><span class="status tested">Testé</span></div>
+              <div class="fsp-spotlight" data-fsp-spotlight tabindex="0"><span>Déplacer la lumière</span><strong>OBSCUR / CLAIR</strong></div>
+            </article>
+            <article class="pattern-card" data-pattern="kinetic-marquee">
+              <div class="pattern-meta"><div><h3>Ruban cinétique</h3><p>Le texte se déplace, ralentit au survol et s’arrête au focus.</p></div><span class="status stable">Stable</span></div>
+              <div class="fsp-marquee" tabindex="0" aria-label="Ruban de disciplines"><div><span>Architecture</span><i>✦</i><span>Construction</span><i>✦</i><span>Design</span><i>✦</i><span>Architecture</span><i>✦</i><span>Construction</span><i>✦</i><span>Design</span><i>✦</i></div></div>
+            </article>
+            <article class="pattern-card" data-pattern="perspective-tilt">
+              <div class="pattern-meta"><div><h3>Carte en profondeur</h3><p>Le visuel s’oriente vers le pointeur avec une profondeur mesurée.</p></div><span class="status tested">Testé</span></div>
+              <div class="fsp-tilt-stage"><div class="fsp-tilt-card" data-fsp-tilt tabindex="0"><span>Projet 08</span><strong>Maison<br>du relief</strong><i>Voir ↗</i></div></div>
+            </article>
+          </div>
+
+          <div class="pattern-grid three">
+            <article class="pattern-card" data-pattern="curtain-media-reveal">
+              <div class="pattern-meta"><div><h3>Rideaux de matière</h3><p>Deux volets découvrent le visuel quand la carte entre dans le champ.</p></div><span class="status stable">Stable</span></div>
+              <div class="fsp-curtain" data-fsp-scroll-active tabindex="0"><div><span>Avant</span><strong>APRÈS</strong></div><i></i><i></i></div>
+            </article>
+            <article class="pattern-card" data-pattern="kinetic-section-counter">
+              <div class="pattern-meta"><div><h3>Compteur de chapitre</h3><p>Le numéro se déroule verticalement à chaque passage de section.</p></div><span class="status tested">Testé</span></div>
+              <div class="fsp-counter" data-fsp-counter tabindex="0"><div><span>01</span><span>02</span><span>03</span><span>04</span></div><p>Survoler pour avancer</p></div>
+            </article>
+            <article class="pattern-card" data-pattern="cursor-repulsion-grid">
+              <div class="pattern-meta"><div><h3>Grille élastique</h3><p>Les modules s’écartent autour du pointeur puis reprennent leur place.</p></div><span class="status tested">Testé</span></div>
+              <div class="fsp-repulse-grid" data-fsp-repulse tabindex="0" aria-label="Grille réactive"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="showroom-section shell" id="galleries">
+        <div class="section-title">
+          <div><p class="eyebrow">04 · Galeries</p><h2>Faire parler les projets.</h2></div>
+          <p>Une galerie simple pour parcourir, une expérience immersive pour raconter. Les deux n’ont pas le même coût ni le même niveau de maturité.</p>
+        </div>
+
+        <div class="pattern-grid">
+          <article class="pattern-card" data-pattern="horizontal-snap-gallery">
+            <div class="pattern-meta"><div><h3>Galerie horizontale tactile</h3><p>Défilement naturel, snap et cartes suffisamment larges pour rester lisibles sur téléphone.</p></div><span class="status stable">Stable</span></div>
+            <div class="pattern-demo"><div class="fsp-snap-gallery" tabindex="0" aria-label="Exemple de projets défilants"><article class="fsp-snap-card"><strong>Projet 01</strong></article><article class="fsp-snap-card"><strong>Projet 02</strong></article><article class="fsp-snap-card"><strong>Projet 03</strong></article><article class="fsp-snap-card"><strong>Projet 04</strong></article></div></div>
+          </article>
+
+          <article class="pattern-card museum-card" data-pattern="immersive-architecture-gallery">
+            <div class="pattern-meta"><div><h3>Visite 3D jouable</h3><p>Salle WebGL immersive : avancez au scroll, aux flèches ou en WASD, éclairez les œuvres au pointeur et remplacez-les localement.</p></div><span class="status tested">Testé</span></div>
+            <div class="fsp-museum-scroll" data-fsp-museum-scroll>
+              <div class="fsp-museum-sticky">
+                <div class="fsp-museum" data-fsp-museum tabindex="0" aria-label="Visite 3D WebGL au scroll, utiliser aussi les flèches ou WASD">
+                  <canvas class="fsp-museum-canvas" data-fsp-museum-canvas aria-hidden="true"></canvas>
+                  <div class="fsp-museum-fallback" aria-hidden="true">
+                  <div class="fsp-museum-light" aria-hidden="true"></div>
+                  <div class="fsp-museum-threshold" aria-hidden="true"><i></i><i></i></div>
+                  <div class="fsp-museum-world" aria-hidden="true">
+                    <div class="fsp-museum-floor"></div><div class="fsp-museum-ceiling"></div><div class="fsp-museum-back"></div>
+                    <div class="fsp-museum-frame right depth-1"><div class="fsp-museum-art">Volume 01</div></div>
+                    <div class="fsp-museum-frame left depth-2"><div class="fsp-museum-art">Matière 02</div></div>
+                    <div class="fsp-museum-frame right depth-3"><div class="fsp-museum-art">Lumière 03</div></div>
+                    <div class="fsp-museum-frame left depth-4"><div class="fsp-museum-art">Usage 04</div></div>
+                    <div class="fsp-museum-frame right depth-5"><div class="fsp-museum-art">Espace 05</div></div>
+                  </div>
+                  </div>
+                  <div class="fsp-museum-hud"><div><span class="eyebrow">Visite guidée · <b data-fsp-museum-index>01</b>/05</span><strong data-fsp-museum-title>Volume</strong><small data-fsp-museum-position>Position 00 m</small></div><span>Scroller pour avancer</span></div>
+                </div>
+                <div class="museum-controls"><button type="button" data-fsp-museum-move="back">↓ Reculer</button><button type="button" data-fsp-museum-move="left">← Gauche</button><button type="button" data-fsp-museum-move="forward">↑ Avancer</button><button type="button" data-fsp-museum-move="right">Droite →</button><button type="button" data-fsp-museum-reset>Réinitialiser</button><label>Ajouter vos images<input type="file" accept="image/*" multiple data-fsp-museum-upload></label></div>
+              </div>
+            </div>
+            <div class="museum-warning"><span>Démo locale WebGL sans envoi serveur. Les images choisies restent uniquement dans votre navigateur. Fallback CSS si WebGL indisponible.</span><span class="status tested">WebGL</span></div>
+          </article>
+
+          <div class="pattern-grid three">
+            <article class="pattern-card" data-pattern="illuminated-exhibition-wall">
+              <div class="pattern-meta"><div><h3>Mur d’exposition éclairé</h3><p>Des cadres remplaçables sous un éclairage qui suit le visiteur.</p></div><span class="status stable">Stable</span></div>
+              <div class="fsp-lit-wall" data-fsp-lit-wall tabindex="0"><div class="fsp-wall-lamp"></div><div class="fsp-wall-grid"><figure><div class="fsp-wall-art">01</div><figcaption>Étude de matière</figcaption></figure><figure><div class="fsp-wall-art">02</div><figcaption>Volume habité</figcaption></figure><figure><div class="fsp-wall-art">03</div><figcaption>Lumière naturelle</figcaption></figure></div><label>Remplacer les œuvres<input type="file" accept="image/*" multiple data-fsp-wall-upload></label></div>
+            </article>
+            <article class="pattern-card" data-pattern="gallery-focus-strip">
+              <div class="pattern-meta"><div><h3>Galerie à focale variable</h3><p>La carte approchée s’ouvre pendant que les voisines libèrent l’espace.</p></div><span class="status stable">Stable</span></div>
+              <div class="fsp-focus-strip" aria-label="Galerie à focale variable"><article tabindex="0"><span>01</span><strong>Terre</strong></article><article tabindex="0"><span>02</span><strong>Verre</strong></article><article tabindex="0"><span>03</span><strong>Bois</strong></article><article tabindex="0"><span>04</span><strong>Acier</strong></article></div>
+            </article>
+            <article class="pattern-card" data-pattern="editorial-mosaic-gallery">
+              <div class="pattern-meta"><div><h3>Mosaïque éditoriale</h3><p>Une composition dense dont chaque projet révèle sa légende au survol.</p></div><span class="status stable">Stable</span></div>
+              <div class="fsp-mosaic" aria-label="Mosaïque de projets"><a href="#galleries"><span>01</span><strong>Pavillon</strong></a><a href="#galleries"><span>02</span><strong>Atelier</strong></a><a href="#galleries"><span>03</span><strong>Maison</strong></a><a href="#galleries"><span>04</span><strong>Objet</strong></a><a href="#galleries"><span>05</span><strong>Scène</strong></a></div>
+            </article>
+          </div>
+
+          <div class="pattern-grid three">
+            <article class="pattern-card" data-pattern="stacked-project-deck">
+              <div class="pattern-meta"><div><h3>Deck de projets empilés</h3><p>Les cartes se décalent comme un jeu et la première s’ouvre au survol.</p></div><span class="status stable">Stable</span></div>
+              <div class="fsp-card-deck" tabindex="0" aria-label="Deck de projets"><article><span>01</span><strong>Maison patio</strong></article><article><span>02</span><strong>Pavillon nord</strong></article><article><span>03</span><strong>Atelier verre</strong></article></div>
+            </article>
+            <article class="pattern-card" data-pattern="cinema-filmstrip-gallery">
+              <div class="pattern-meta"><div><h3>Pellicule cinématique</h3><p>Une bande continue ralentit lorsque le visiteur cherche un projet.</p></div><span class="status tested">Testé</span></div>
+              <div class="fsp-filmstrip" tabindex="0" aria-label="Pellicule de projets"><div><figure><i></i><span>01 · Patio</span></figure><figure><i></i><span>02 · Horizon</span></figure><figure><i></i><span>03 · Matière</span></figure><figure><i></i><span>04 · Lumière</span></figure><figure aria-hidden="true"><i></i><span>01 · Patio</span></figure><figure aria-hidden="true"><i></i><span>02 · Horizon</span></figure><figure aria-hidden="true"><i></i><span>03 · Matière</span></figure><figure aria-hidden="true"><i></i><span>04 · Lumière</span></figure></div></div>
+            </article>
+            <article class="pattern-card" data-pattern="before-after-gallery">
+              <div class="pattern-meta"><div><h3>Comparateur avant / après</h3><p>Un geste révèle le projet construit au-dessus de son état initial.</p></div><span class="status stable">Stable</span></div>
+              <div class="fsp-before-after" style="--compare:50%"><div class="fsp-before"><span>Avant</span></div><div class="fsp-after"><span>Après</span></div><i></i><label><span>Comparer le projet</span><input type="range" min="0" max="100" value="50" data-fsp-compare></label></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="showroom-section shell" id="catalog">
+        <div class="section-title"><div><p class="eyebrow">05 · Pour l’IA</p><h2>Choisir avant d’inventer.</h2></div><p>Le catalogue ci-dessous est lu depuis la même source JSON que les agents utilisent.</p></div>
+        <div class="machine-panel">
+          <div><p class="eyebrow">Règle de sélection</p><h3>Le plus petit pattern qui couvre vraiment le besoin.</h3><ol><li>Identifier la catégorie et le parcours.</li><li>Préférer stable, puis tested.</li><li>Adapter les tokens à la marque.</li><li>Vérifier mobile, clavier et mouvement réduit.</li><li>Ne jamais copier automatiquement un actif en quarantaine.</li></ol></div>
+          <div><p class="eyebrow">catalog/patterns.json</p><div class="catalog-list" data-pattern-catalog><p>Chargement du catalogue…</p></div></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="showroom-footer shell"><span>FlowStudioPro · bibliothèque locale</span><span>Aucune donnée client · aucun service externe</span></footer>
+  </body>
+</html>

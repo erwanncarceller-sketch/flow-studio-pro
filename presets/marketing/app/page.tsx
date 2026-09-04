@@ -1,4 +1,4 @@
-import { SITE } from "@/content/site";
+import { ProjectInquiryForm } from "@/app/components/project-inquiry-form";
 
 const benefits = [
   {
@@ -56,11 +56,9 @@ export default function HomePage() {
         <section className="cta shell" id="contact" aria-labelledby="contact-title">
           <p className="eyebrow">Prochaine étape</p>
           <h2 id="contact-title">Transformez cet appel à l’action en invitation précise.</h2>
-          <a className="button" href={`mailto:${SITE.email}`}>Écrire à {SITE.name}</a>
+          <ProjectInquiryForm />
         </section>
       </main>
-
-      <footer className="site-footer shell">© {new Date().getFullYear()} {SITE.name}</footer>
     </>
   );
 }

@@ -10,6 +10,10 @@ const allowedStatuses = new Set(["experimental", "tested", "stable", "quarantine
 async function main() {
   const catalogPath = path.join(factoryRoot, "catalog/assets.json");
   const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
+  const patternsPath = path.join(factoryRoot, "catalog/patterns.json");
+  const patternsCatalog = JSON.parse(await readFile(patternsPath, "utf8"));
+  const promotionsPath = path.join(factoryRoot, "catalog/promotions.json");
+  const promotionsCatalog = JSON.parse(await readFile(promotionsPath, "utf8"));
   const errors = [];
   const ids = new Set();
 
@@ -35,12 +39,55 @@ async function main() {
     }
   }
 
+  const patternCategories = new Set(["navigation", "button", "motion", "gallery"]);
+  const patternIds = new Set();
+  if (patternsCatalog.schemaVersion !== 1 || !Array.isArray(patternsCatalog.patterns)) {
+    errors.push("structure du catalogue de patterns invalide");
+  } else {
+    for (const pattern of patternsCatalog.patterns) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pattern.id ?? "")) errors.push(`pattern id invalide : ${pattern.id ?? "absent"}`);
+      if (patternIds.has(pattern.id)) errors.push(`pattern dupliqué : ${pattern.id}`);
+      patternIds.add(pattern.id);
+      if (!patternCategories.has(pattern.category)) errors.push(`catégorie invalide pour ${pattern.id}`);
+      if (!allowedStatuses.has(pattern.status)) errors.push(`statut invalide pour ${pattern.id}`);
+      if (typeof pattern.title !== "string" || pattern.title.length < 5) errors.push(`titre insuffisant pour ${pattern.id}`);
+      if (typeof pattern.description !== "string" || pattern.description.length < 20) errors.push(`description insuffisante pour ${pattern.id}`);
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pattern.showroomAnchor ?? "")) errors.push(`ancre invalide pour ${pattern.id}`);
+      if (typeof pattern.selector !== "string" || pattern.selector.length < 3) errors.push(`sélecteur absent pour ${pattern.id}`);
+      if (!Array.isArray(pattern.dependencies)) errors.push(`dépendances invalides pour ${pattern.id}`);
+      if (typeof pattern.reducedMotion !== "string" || pattern.reducedMotion.length < 10) errors.push(`fallback mouvement absent pour ${pattern.id}`);
+    }
+  }
+
+  const promotableIds = new Set([
+    ...catalog.assets.map((asset) => asset.id),
+    ...(patternsCatalog.patterns ?? []).map((pattern) => pattern.id),
+  ]);
+  const promotionIds = new Set();
+  if (promotionsCatalog.schemaVersion !== 1 || !Array.isArray(promotionsCatalog.records)) {
+    errors.push("structure du registre de promotions invalide");
+  } else {
+    for (const record of promotionsCatalog.records) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*-\d{14,}$/.test(record.id ?? "")) errors.push(`promotion id invalide : ${record.id ?? "absent"}`);
+      if (promotionIds.has(record.id)) errors.push(`promotion dupliquée : ${record.id}`);
+      promotionIds.add(record.id);
+      if (!promotableIds.has(record.assetId)) errors.push(`actif promu absent : ${record.assetId ?? "absent"}`);
+      if (!new Set(["tested", "stable"]).has(record.targetStatus)) errors.push(`statut de promotion invalide : ${record.id}`);
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.learningKey ?? "")) errors.push(`leçon de promotion invalide : ${record.id}`);
+      if (!Array.isArray(record.contextKeys) || record.contextKeys.length < 2 || new Set(record.contextKeys).size !== record.contextKeys.length || record.contextKeys.some((key) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key))) {
+        errors.push(`contextes de promotion invalides : ${record.id}`);
+      }
+      if (!Array.isArray(record.checks) || record.checks.length === 0 || record.checks.some((check) => typeof check !== "string" || check.length < 4)) errors.push(`contrôles de promotion invalides : ${record.id}`);
+      if (typeof record.promotedAt !== "string" || Number.isNaN(Date.parse(record.promotedAt))) errors.push(`date de promotion invalide : ${record.id}`);
+    }
+  }
+
   if (errors.length > 0) {
     for (const error of errors) console.error(`- ${error}`);
     throw new Error(`${errors.length} erreur(s) dans le catalogue.`);
   }
 
-  console.log(`Catalogue valide : ${catalog.assets.length} actifs.`);
+  console.log(`Catalogue valide : ${catalog.assets.length} actifs, ${patternsCatalog.patterns.length} patterns et ${promotionsCatalog.records.length} promotions.`);
 }
 
 main().catch((error) => {

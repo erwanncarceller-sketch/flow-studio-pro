@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 test("le projet reste noindex par défaut", async () => {
@@ -13,7 +13,38 @@ test("les métadonnées utilisent la configuration du site", async () => {
   assert.match(layout, /indexable/);
 });
 
+test("le socle légal est présent sur toutes les pages", async () => {
+  const layout = await readFile("app/layout.tsx", "utf8");
+  const footer = await readFile("app/components/site-footer.tsx", "utf8");
+  const legalNotice = await readFile("app/mentions-legales/page.tsx", "utf8");
+  const privacy = await readFile("app/confidentialite/page.tsx", "utf8");
+  const legalContent = await readFile("content/legal.ts", "utf8");
+
+  assert.match(layout, /<SiteFooter \/>/);
+  assert.match(footer, /\/mentions-legales/);
+  assert.match(footer, /\/confidentialite/);
+  assert.match(legalNotice, /Direction de la publication/);
+  assert.match(legalNotice, /Hébergement/);
+  assert.match(privacy, /Cookies et traceurs/);
+  assert.match(legalContent, /usesConsentRequiredTrackers: false/);
+});
+
+test("un contrôle de publication bloque les valeurs provisoires", async () => {
+  const packageJson = JSON.parse(await readFile("package.json", "utf8"));
+  const releaseCheck = await readFile("scripts/release-check.mjs", "utf8");
+
+  assert.match(packageJson.scripts["release:check"], /release-check\.mjs/);
+  assert.match(releaseCheck, /À compléter/);
+  assert.match(releaseCheck, /contact@example/);
+});
+
 test("aucun jeton de génération ne subsiste", async () => {
+  try {
+    await access(".factory.json");
+  } catch {
+    return;
+  }
+
   const files = ["package.json", "README.md", "PROJECT.md", "content/site.ts", "app/page.tsx"];
   const unresolvedToken = /__[A-Z0-9_]+__/;
   for (const file of files) {

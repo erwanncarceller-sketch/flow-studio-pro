@@ -7,6 +7,7 @@ import { factoryRoot } from "./lib/factory-core.mjs";
 
 const checks = [
   ["catalogue", "tooling/catalog-check.mjs"],
+  ["skills", "tooling/skill-check.mjs"],
   ["sécurité", "tooling/security-check.mjs"]
 ];
 
