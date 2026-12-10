@@ -23,3 +23,7 @@ docs/private/
 *.log
 .DS_Store
 **/.DS_Store
+
+# Private keys and certificates
+*.pem
+*.key

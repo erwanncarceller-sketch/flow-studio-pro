@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 
-import { buildCreateArgs, inspectRepository, publishBlockers, runGitHubPublish, validateRepositoryName } from "./lib/github-publish-core.mjs";
+import { buildCreateArgs, guardBlockers, inspectRepository, publicationModes, publishBlockers, runGitHubPublish, validateRepositoryName } from "./lib/github-publish-core.mjs";
 
 function usage() {
   console.log(`Publication GitHub privée
 
 Commandes :
-  node tooling/github-publish.mjs guard --project <chemin>
+  node tooling/github-publish.mjs guard --project <chemin> [--mode private|public]
   node tooling/github-publish.mjs check --project <chemin>
   node tooling/github-publish.mjs plan --project <chemin> --repo <nom>
   node tooling/github-publish.mjs publish --project <chemin> --repo <nom> --confirm-private
 
-guard vérifie les fichiers suivis pendant la préparation.
+guard vérifie les fichiers suivis et leur contenu (secrets) ; --mode public bloque aussi les marqueurs « À compléter ».
 check exige un dépôt propre, commité et sans remote origin.
 plan affiche la commande privée prévue sans contacter GitHub.
 publish crée uniquement un dépôt GitHub privé.`);
@@ -20,7 +20,7 @@ publish crée uniquement un dépôt GitHub privé.`);
 function parseArguments(args) {
   const values = {};
   const flags = new Set();
-  const allowedValues = new Set(["--project", "--repo"]);
+  const allowedValues = new Set(["--project", "--repo", "--mode"]);
   const allowedFlags = new Set(["--confirm-private"]);
 
   for (let index = 0; index < args.length; index += 1) {
@@ -47,8 +47,14 @@ function printReport(report) {
   console.log(`Commit présent : ${report.hasCommit ? "oui" : "non"}`);
   console.log(`Remote origin : ${report.origin ? "présent" : "absent"}`);
 
+  console.log(`Mode de contrôle : ${report.mode}`);
+
   for (const finding of report.forbidden) {
     console.error(`- ${finding.file} [${finding.reason}]`);
+  }
+  // Seuls fichier, ligne et règle sont affichés, jamais la valeur détectée.
+  for (const finding of [...report.secrets, ...report.placeholders]) {
+    console.error(`- ${finding.file}:${finding.line} [${finding.rule}]`);
   }
 }
 
@@ -64,10 +70,15 @@ async function main() {
   const projectPath = values["--project"];
   if (!projectPath) throw new Error("Le chemin du projet est requis.");
 
-  const report = await inspectRepository(projectPath);
+  const mode = values["--mode"] ?? "private";
+  if (!publicationModes.has(mode)) throw new Error(`Mode inconnu : ${mode}. Utiliser private ou public.`);
+  if (command === "publish" && mode !== "private") throw new Error("publish crée uniquement un dépôt privé : --mode public n’est accepté que par guard.");
+
+  const report = await inspectRepository(projectPath, { mode });
   printReport(report);
 
-  if (report.forbidden.length > 0) throw new Error("Publication refusée : fichiers privés ou secrets suivis par Git.");
+  const guard = guardBlockers(report);
+  if (guard.length > 0) throw new Error(`Publication refusée : ${guard.join("; ")}.`);
   if (command === "guard") {
     console.log("Garde-fou GitHub réussi.");
     return;

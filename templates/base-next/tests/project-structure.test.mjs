@@ -32,10 +32,12 @@ test("le socle légal est présent sur toutes les pages", async () => {
 test("un contrôle de publication bloque les valeurs provisoires", async () => {
   const packageJson = JSON.parse(await readFile("package.json", "utf8"));
   const releaseCheck = await readFile("scripts/release-check.mjs", "utf8");
+  const rules = await readFile("scripts/secret-rules.mjs", "utf8");
 
   assert.match(packageJson.scripts["release:check"], /release-check\.mjs/);
-  assert.match(releaseCheck, /À compléter/);
-  assert.match(releaseCheck, /contact@example/);
+  assert.match(releaseCheck, /placeholderPatterns/);
+  assert.match(rules, /À compléter/);
+  assert.match(rules, /contact@example/);
 });
 
 test("aucun jeton de génération ne subsiste", async () => {

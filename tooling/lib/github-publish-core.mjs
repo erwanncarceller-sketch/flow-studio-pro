@@ -1,6 +1,7 @@
 import { realpath, stat } from "node:fs/promises";
 import path from "node:path";
 import { runCommand } from "./run-command.mjs";
+import { placeholderPatterns, scanFiles } from "./secret-rules.mjs";
 
 function run(command, args, cwd, { allowFailure = false, inherit = false } = {}) {
   const result = runCommand(command, args, { cwd, inherit });
@@ -47,7 +48,24 @@ export function findForbiddenTrackedFiles(files) {
   return findings;
 }
 
-export async function inspectRepository(projectPath) {
+export const publicationModes = new Set(["private", "public"]);
+const placeholderFiles = ["content/site.ts", "content/legal.ts"];
+
+// Mode « private » : bloque sur les secrets. Mode « public » : bloque aussi sur les marqueurs provisoires.
+export async function scanTrackedContent(gitRoot, trackedFiles, mode = "private") {
+  if (!publicationModes.has(mode)) throw new Error(`Mode de publication inconnu : ${mode}`);
+  const absolute = trackedFiles.map((file) => path.join(gitRoot, file));
+  const secrets = await scanFiles(gitRoot, absolute);
+  const placeholders = [];
+  if (mode === "public") {
+    const candidates = trackedFiles.filter((file) => placeholderFiles.includes(file.replaceAll("\\", "/")));
+    const rules = placeholderPatterns.map((pattern) => ["placeholder", pattern]);
+    placeholders.push(...await scanFiles(gitRoot, candidates.map((file) => path.join(gitRoot, file)), rules));
+  }
+  return { secrets, placeholders };
+}
+
+export async function inspectRepository(projectPath, { mode = "private" } = {}) {
   const requestedProject = path.resolve(projectPath);
   const metadata = await stat(requestedProject).catch(() => null);
   if (!metadata?.isDirectory()) throw new Error(`Projet introuvable : ${requestedProject}`);
@@ -66,8 +84,12 @@ export async function inspectRepository(projectPath) {
   const head = run("git", ["rev-parse", "--verify", "HEAD"], gitRoot, { allowFailure: true });
   const origin = run("git", ["remote", "get-url", "origin"], gitRoot, { allowFailure: true });
   const branch = run("git", ["branch", "--show-current"], gitRoot, { allowFailure: true });
+  const { secrets, placeholders } = await scanTrackedContent(gitRoot, trackedFiles, mode);
 
   return {
+    mode,
+    placeholders,
+    secrets,
     branch: branch.status === 0 ? branch.stdout.trim() : "",
     dirtyCount,
     forbidden: findForbiddenTrackedFiles(trackedFiles),
@@ -78,9 +100,16 @@ export async function inspectRepository(projectPath) {
   };
 }
 
-export function publishBlockers(report) {
+export function guardBlockers(report) {
   const blockers = [];
   if (report.forbidden.length > 0) blockers.push(`${report.forbidden.length} fichier(s) interdit(s) suivi(s)`);
+  if ((report.secrets ?? []).length > 0) blockers.push(`${report.secrets.length} secret(s) potentiel(s) dans les fichiers suivis`);
+  if ((report.placeholders ?? []).length > 0) blockers.push(`${report.placeholders.length} marqueur(s) provisoire(s) avant publication publique`);
+  return blockers;
+}
+
+export function publishBlockers(report) {
+  const blockers = guardBlockers(report);
   if (!report.hasCommit) blockers.push("aucun commit présent");
   if (report.dirtyCount > 0) blockers.push(`${report.dirtyCount} changement(s) non commités`);
   if (report.origin) blockers.push("un remote origin existe déjà");

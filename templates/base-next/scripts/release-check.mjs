@@ -1,19 +1,12 @@
 import { readFile } from "node:fs/promises";
+import { placeholderPatterns } from "./secret-rules.mjs";
 
 const requiredFiles = ["content/site.ts", "content/legal.ts"];
-const forbidden = [
-  /À compléter/i,
-  /À confirmer/i,
-  /contact@example\.com/i,
-  /replace_me/i,
-  /your_[a-z_]+/i,
-];
-
 const findings = [];
 
 for (const file of requiredFiles) {
   const content = await readFile(file, "utf8");
-  for (const pattern of forbidden) {
+  for (const pattern of placeholderPatterns) {
     if (pattern.test(content)) findings.push(`${file} contient encore une valeur provisoire (${pattern.source}).`);
   }
 }

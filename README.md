@@ -132,4 +132,4 @@ Lancer `pnpm showroom`, puis ouvrir <http://127.0.0.1:4111>. La page regroupe le
 
 ## Compatibilité entretenue
 
-Les versions du template sont exactes et verrouillées. Au 28 août 2026, l’audit des dépendances ne signale aucune vulnérabilité connue. ESLint reste temporairement sur la dernière version 9 compatible : les plugins utilisés par Next.js 16.3.3 échouent encore avec ESLint 10. Ce point doit être retesté lors de la prochaine mise à jour de Next.js.
+Les versions du template sont exactes et verrouillées. `pnpm template:audit` est exécuté en CI. Next.js est passé de 16.3.3 à 16.5.1 (et `source-map-js` mis à jour dans le lockfile) car l’audit signalait des vulnérabilités critiques et hautes corrigées à partir de 16.4.1 ; après mise à jour, l’audit ne signale aucune vulnérabilité de niveau haut. ESLint reste temporairement sur la dernière version 9 : les plugins utilisés par Next.js 16.3.3 échouaient avec ESLint 10. Ce point doit être retesté lors de la prochaine mise à jour de Next.js.

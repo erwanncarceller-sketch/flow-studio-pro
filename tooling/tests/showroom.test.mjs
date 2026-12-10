@@ -61,6 +61,28 @@ test("la bibliothèque prévoit clavier et réduction des mouvements", async () 
   assert.doesNotMatch(script, /https?:\/\//);
 });
 
+test("une URL mal formée renvoie 400 sans arrêter le serveur", async () => {
+  const { createShowroomServer, resolveRequest } = await import("../showroom.mjs");
+  assert.equal(resolveRequest("/%E0%A4%A").status, 400);
+  assert.equal(resolveRequest("/../package.json").status, 403);
+  const server = createShowroomServer();
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  try {
+    const { port } = server.address();
+    const bad = await fetch(`http://127.0.0.1:${port}/%E0%A4%A`);
+    assert.equal(bad.status, 400);
+    const home = await fetch(`http://127.0.0.1:${port}/`);
+    assert.equal(home.status, 200);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test("le showroom n’injecte aucune valeur du catalogue en HTML", async () => {
+  const app = await readFile(path.join(factoryRoot, "showroom/app.js"), "utf8");
+  assert.doesNotMatch(app, /innerHTML|insertAdjacentHTML|outerHTML/);
+});
+
 test("un pattern expose un contrat consultable sans injection automatique", () => {
   const result = spawnSync(process.execPath, ["tooling/patterns.mjs", "inspect", "button-magnetic"], {
     cwd: factoryRoot,

@@ -12,17 +12,18 @@ const STATUS_LABELS = {
   quarantined: "Quarantaine",
 };
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
+function element(tag, { className, text, attributes = {} } = {}, children = []) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = String(text);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, String(value));
+  node.append(...children);
+  return node;
 }
 
 function statusBadge(status) {
   const label = STATUS_LABELS[status] ?? status;
-  return `<span class="status ${escapeHtml(status)}">${escapeHtml(label)}</span>`;
+  return element("span", { className: `status ${status}`, text: label });
 }
 
 function applyPatternMeta(patterns) {
@@ -54,15 +55,14 @@ function updateInventory(patterns) {
 function renderCatalog(patterns) {
   const catalog = document.querySelector("[data-pattern-catalog]");
   if (!catalog) return;
-  catalog.innerHTML = patterns.map((pattern) => `
-    <article class="catalog-row">
-      <div>
-        <strong><a href="#${escapeHtml(pattern.showroomAnchor)}">${escapeHtml(pattern.title)}</a></strong>
-        <small>${escapeHtml(CATEGORY_LABELS[pattern.category] ?? pattern.category)} · ${escapeHtml(pattern.id)}</small>
-      </div>
-      ${statusBadge(pattern.status)}
-    </article>
-  `).join("");
+  // Construction DOM avec textContent : aucune valeur du catalogue n’est interprétée comme HTML.
+  catalog.replaceChildren(...patterns.map((pattern) => element("article", { className: "catalog-row" }, [
+    element("div", {}, [
+      element("strong", {}, [element("a", { text: pattern.title, attributes: { href: `#${pattern.showroomAnchor}` } })]),
+      element("small", { text: `${CATEGORY_LABELS[pattern.category] ?? pattern.category} · ${pattern.id}` }),
+    ]),
+    statusBadge(pattern.status),
+  ])));
 }
 
 function getActiveFilters(root) {
