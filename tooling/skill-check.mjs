@@ -19,7 +19,7 @@ for (const entry of entries.filter((item) => item.isDirectory())) {
     errors.push(`${entry.name} : SKILL.md ou agents/openai.yaml absent`);
     continue;
   }
-  if (!skill.startsWith("---\n")) errors.push(`${entry.name} : frontmatter absent`);
+  if (!/^---\r?\n/.test(skill)) errors.push(`${entry.name} : frontmatter absent`);
   if (!skill.includes(`name: ${entry.name}`)) errors.push(`${entry.name} : name incohérent`);
   if (!/^description: .{30,}$/m.test(skill)) errors.push(`${entry.name} : description insuffisante`);
   if (/\[TODO|TODO:|example skill/i.test(skill)) errors.push(`${entry.name} : marqueur de scaffold restant`);

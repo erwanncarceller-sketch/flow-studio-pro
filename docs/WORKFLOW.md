@@ -43,7 +43,7 @@ projet local → candidat → experimental → tested → stable
 
 Pour passer à `tested`, il faut un contrat fidèle, un exemple autonome, des dépendances explicites et les tests adaptés. Pour passer à `stable`, il faut au moins deux contextes distincts réussis et aucune donnée métier ou marque codée en dur.
 
-Les anciens snippets se trouvent dans `_archive/legacy-2026-08-28/snippets`. Ils sont tous considérés `quarantined` tant qu’ils n’ont pas suivi ce cycle.
+Les anciens snippets, s’ils existent sur la machine locale dans `_archive/` (ignoré par Git, donc absent d’un clone), ne figurent pas au catalogue. Ils sont considérés `quarantined` tant qu’ils n’ont pas suivi ce cycle.
 
 Un workflow peut enregistrer automatiquement une leçon générique dans `_private/learning-inbox/`. Cette capture reste locale, ne doit contenir aucun nom, contenu, URL, chemin ou coordonnée client, et n’autorise aucune modification du noyau. La revue et la promotion suivent `docs/LEARNING.md`.
 

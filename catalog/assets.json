@@ -78,13 +78,6 @@
       "path": "skills/review-factory-learning",
       "status": "tested",
       "description": "Revoit les apprentissages locaux anonymisés et propose leur promotion prudente en règle, test, outil ou template."
-    },
-    {
-      "id": "legacy-snippets",
-      "type": "archive",
-      "path": "_archive/legacy-2026-08-28/snippets",
-      "status": "quarantined",
-      "description": "Anciens composants conservés comme références ; audit individuel obligatoire avant promotion."
     }
   ]
 }
