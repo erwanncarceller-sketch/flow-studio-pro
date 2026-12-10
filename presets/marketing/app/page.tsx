@@ -1,4 +1,5 @@
 import { ProjectInquiryForm } from "@/app/components/project-inquiry-form";
+import { SITE } from "@/content/site";
 
 const benefits = [
   {

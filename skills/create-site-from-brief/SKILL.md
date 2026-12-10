@@ -26,11 +26,14 @@ Créer un projet autonome et local dans l’usine FlowStudioPro, suffisamment ab
 
 ## Construire
 
-1. Exécuter depuis l’usine :
+1. Traduire le brief en fichier JSON conforme à `brief.schema.json` (exemple : `docs/brief.example.json`), placé hors de l’usine ou dans un dossier ignoré, sans donnée privée. Vérifier le résultat sans rien écrire, puis créer depuis l’usine :
 
    ```bash
-   pnpm site:create <slug> --name "<nom>" --preset <preset>
+   pnpm site:create --brief <brief.json> --dry-run
+   pnpm site:create --brief <brief.json>
    ```
+
+   Sans brief structuré, la commande historique reste valable : `pnpm site:create <slug> --name "<nom>" --preset <preset>`. Les options explicites (`--name`, `--preset`, `--theme`) priment sur le brief. Un brief invalide est refusé avec le nom de chaque champ fautif : corriger le brief plutôt que contourner la validation.
 
 2. Ne jamais écraser une destination existante. Si elle existe, inspecter puis demander une direction.
 3. Compléter dans le nouveau projet : `PROJECT.md`, `branding.json`, `content/site.ts`, métadonnées et pages du preset.

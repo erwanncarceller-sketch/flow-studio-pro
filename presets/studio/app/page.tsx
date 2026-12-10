@@ -1,4 +1,5 @@
 import { ProjectInquiryForm } from "@/app/components/project-inquiry-form";
+import { SITE } from "@/content/site";
 
 const disciplines = [
   { title: "Stratégie", text: "Clarifiez ici le problème traité, le public et le parti pris du studio." },

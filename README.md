@@ -41,7 +41,18 @@ pnpm dev
 
 Pour prévisualiser le build validé sans surveillance de fichiers, utiliser `pnpm preview` après `pnpm check`.
 
-## Créer directement depuis un brief
+## Créer depuis un brief structuré
+
+Un brief JSON décrit le nom, le type de site, la langue, le thème, les pages demandées, la description et le contact. Son contrat est `brief.schema.json` ; un exemple se trouve dans `docs/brief.example.json`.
+
+```bash
+pnpm site:create --brief docs/brief.example.json --dry-run   # affiche fichiers et valeurs, n’écrit rien
+pnpm site:create --brief docs/brief.example.json             # crée le projet
+```
+
+Le slug est déduit du nom si le brief ne le fournit pas. Les options explicites (`--name`, `--preset`, `--theme`, `--target`) priment sur le brief. Les valeurs absentes restent marquées « À compléter » ou `contact@example.com`, ce que `pnpm release:check` bloque avant publication. Types de site acceptés : `page-simple` (preset `minimal`), `vitrine` (`marketing`), `portfolio` et `agence` (`studio`). Le fichier `.factory.json` du projet enregistre la version de l’usine, l’empreinte du gabarit et l’empreinte de chaque fichier généré.
+
+## Créer directement depuis un brief rédigé
 
 Dans Codex, colle le brief et demande simplement :
 

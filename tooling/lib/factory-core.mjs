@@ -1,4 +1,5 @@
-import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runCommand } from "./run-command.mjs";
@@ -21,9 +22,32 @@ const textExtensions = new Set([
 ]);
 const generatedTemplateEntries = new Set(["node_modules", ".next", "coverage", "next-env.d.ts", "tsconfig.tsbuildinfo"]);
 
+// Valeurs par défaut des jetons de contenu : elles reproduisent le gabarit historique
+// pour une création sans brief.
+export const defaultContentTokens = {
+  __SITE_DESCRIPTION__: "Une description claire et spécifique à remplacer avant publication.",
+  __SITE_EMAIL__: "contact@example.com",
+  __SITE_LOCALE__: "fr_FR"
+};
+
 export async function loadConfig() {
   const raw = await readFile(path.join(factoryRoot, "factory.config.json"), "utf8");
   return JSON.parse(raw);
+}
+
+export async function factoryVersion() {
+  const manifest = JSON.parse(await readFile(path.join(factoryRoot, "package.json"), "utf8"));
+  return manifest.version;
+}
+
+export async function listThemes() {
+  const directory = path.join(factoryRoot, "themes");
+  if (!(await pathExists(directory))) return ["default"];
+  const entries = await readdir(directory, { withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".json") && !entry.name.endsWith(".schema.json"))
+    .map((entry) => entry.name.slice(0, -".json".length))
+    .sort();
 }
 
 export function validateSlug(slug) {
@@ -42,42 +66,82 @@ async function pathExists(target) {
   }
 }
 
-async function replaceTokens(directory, replacements) {
-  const entries = await readdir(directory, { withFileTypes: true });
-
-  for (const entry of entries) {
-    const entryPath = path.join(directory, entry.name);
-
-    if (entry.isDirectory()) {
-      await replaceTokens(entryPath, replacements);
-      continue;
-    }
-
-    if (!entry.isFile() || !textExtensions.has(path.extname(entry.name))) continue;
-
-    const original = await readFile(entryPath, "utf8");
-    let updated = original;
-
-    for (const [token, value] of Object.entries(replacements)) {
-      updated = updated.replaceAll(token, value);
-    }
-
-    if (updated !== original) await writeFile(entryPath, updated, "utf8");
+// Liste récursive des fichiers d’un dossier, en chemins relatifs POSIX triés.
+export async function listFiles(directory, prefix = "") {
+  const files = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (generatedTemplateEntries.has(entry.name)) continue;
+    const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) files.push(...await listFiles(path.join(directory, entry.name), relative));
+    else if (entry.isFile()) files.push(relative);
   }
+  return files.sort();
 }
 
-export async function createProject({ slug, name, preset, target, initializeGit }) {
-  validateSlug(slug);
+export function sha256(content) {
+  return createHash("sha256").update(content).digest("hex");
+}
 
+async function fingerprint(directory) {
+  const hash = createHash("sha256");
+  for (const file of await listFiles(directory)) {
+    hash.update(file).update("\0").update(await readFile(path.join(directory, file))).update("\0");
+  }
+  return hash.digest("hex");
+}
+
+function applyTokens(relativePath, content, tokens) {
+  if (!textExtensions.has(path.extname(relativePath))) return content;
+  let text = content.toString("utf8");
+  for (const [token, value] of Object.entries(tokens)) text = text.replaceAll(token, value);
+  return Buffer.from(text, "utf8");
+}
+
+// Calcule le contenu final de chaque fichier en mémoire, sans rien écrire.
+async function renderFiles({ preset, tokens }) {
+  const baseTemplate = path.join(factoryRoot, "templates/base-next");
+  const sources = new Map();
+  for (const file of await listFiles(baseTemplate)) sources.set(file, path.join(baseTemplate, file));
+
+  if (preset !== "minimal") {
+    const overlay = path.join(factoryRoot, "presets", preset);
+    if (!(await pathExists(overlay))) throw new Error(`Overlay manquant : ${preset}`);
+    for (const file of await listFiles(overlay)) sources.set(file, path.join(overlay, file));
+  }
+
+  const rendered = new Map();
+  for (const [file, source] of [...sources].sort(([a], [b]) => a.localeCompare(b))) {
+    rendered.set(file, applyTokens(file, await readFile(source), tokens));
+  }
+  return rendered;
+}
+
+function briefSection(brief) {
+  const pages = brief.pages.length > 0
+    ? brief.pages.map((page) => `- [ ] \`/${page.slug}\` : ${page.title}`).join("\n")
+    : "- aucune page secondaire demandée";
+  return `\n## Brief structuré\n\n- Type de site : ${brief.siteType}\n- Langue : ${brief.language}\n- Thème : ${brief.theme}\n\nPages demandées (à construire) :\n\n${pages}\n`;
+}
+
+export async function createProject({ slug, name, preset, target, initializeGit, brief, theme, dryRun = false }) {
   const config = await loadConfig();
-  const selectedPreset = preset ?? config.defaultPreset;
+  const selectedSlug = slug ?? brief?.slug;
+  validateSlug(selectedSlug);
 
+  // Les options explicites de la CLI priment sur le brief.
+  const selectedPreset = preset ?? brief?.preset ?? config.defaultPreset;
   if (!config.presets.includes(selectedPreset)) {
     throw new Error(`Preset inconnu : ${selectedPreset}. Valeurs : ${config.presets.join(", ")}.`);
   }
 
+  const themes = await listThemes();
+  const selectedTheme = theme ?? brief?.theme ?? "default";
+  if (!themes.includes(selectedTheme)) {
+    throw new Error(`Thème inconnu : ${selectedTheme}. Valeurs : ${themes.join(", ")}.`);
+  }
+
   const defaultParent = path.resolve(factoryRoot, config.defaultProjectsDirectory);
-  const destination = path.resolve(target ?? path.join(defaultParent, slug));
+  const destination = path.resolve(target ?? path.join(defaultParent, selectedSlug));
 
   // path.relative ignore la casse sous Windows, contrairement à startsWith.
   const relativeToFactory = path.relative(factoryRoot, destination);
@@ -89,19 +153,70 @@ export async function createProject({ slug, name, preset, target, initializeGit 
     throw new Error(`La destination existe déjà : ${destination}`);
   }
 
-  await mkdir(path.dirname(destination), { recursive: true });
-  // Création non récursive : échoue si le dossier est apparu entre-temps. Le nettoyage
-  // après échec ne touche donc que le dossier créé par cet appel.
-  await mkdir(destination);
-
-  const projectName = name?.trim() || slug
+  const projectName = name?.trim() || brief?.name || selectedSlug
     .split("-")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
   const shouldInitializeGit = initializeGit ?? config.initializeGit;
 
+  const tokens = {
+    __PROJECT_NAME__: projectName,
+    __PROJECT_SLUG__: selectedSlug,
+    __PRESET__: selectedPreset,
+    __SITE_DESCRIPTION__: brief?.description ?? defaultContentTokens.__SITE_DESCRIPTION__,
+    __SITE_EMAIL__: brief?.email ?? defaultContentTokens.__SITE_EMAIL__,
+    __SITE_LOCALE__: brief?.locale ?? defaultContentTokens.__SITE_LOCALE__
+  };
+
+  const files = await renderFiles({ preset: selectedPreset, tokens });
+  const branding = JSON.parse(files.get("branding.json").toString("utf8"));
+  branding.theme = selectedTheme;
+  files.set("branding.json", Buffer.from(`${JSON.stringify(branding, null, 2)}\n`, "utf8"));
+  if (brief) {
+    files.set("PROJECT.md", Buffer.concat([files.get("PROJECT.md"), Buffer.from(briefSection(brief), "utf8")]));
+  }
+
+  const manifest = {
+    schemaVersion: 2,
+    factory: "FlowStudioPro",
+    factoryVersion: await factoryVersion(),
+    preset: selectedPreset,
+    theme: selectedTheme,
+    source: brief ? "brief" : "cli",
+    templateFingerprint: await fingerprint(path.join(factoryRoot, "templates/base-next")),
+    files: Object.fromEntries([...files].map(([file, content]) => [file, sha256(content)]))
+  };
+  files.set(".factory.json", Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, "utf8"));
+
+  const result = {
+    destination,
+    dryRun,
+    files: [...files.keys()].sort(),
+    gitInitialized: dryRun ? false : shouldInitializeGit,
+    name: projectName,
+    preset: selectedPreset,
+    slug: selectedSlug,
+    theme: selectedTheme,
+    values: {
+      name: projectName,
+      description: tokens.__SITE_DESCRIPTION__,
+      email: tokens.__SITE_EMAIL__,
+      locale: tokens.__SITE_LOCALE__
+    }
+  };
+  if (dryRun) return result;
+
+  await mkdir(path.dirname(destination), { recursive: true });
+  // Création non récursive : échoue si le dossier est apparu entre-temps. Le nettoyage
+  // après échec ne touche donc que le dossier créé par cet appel.
+  await mkdir(destination);
+
   try {
-    await populateProject({ destination, preset: selectedPreset, projectName, slug });
+    for (const [file, content] of files) {
+      const output = path.join(destination, ...file.split("/"));
+      await mkdir(path.dirname(output), { recursive: true });
+      await writeFile(output, content, { flag: "wx" });
+    }
 
     if (shouldInitializeGit) {
       const git = runCommand("git", ["init", "-b", "main"], { cwd: destination });
@@ -115,36 +230,7 @@ export async function createProject({ slug, name, preset, target, initializeGit 
     throw error;
   }
 
-  return { destination, gitInitialized: shouldInitializeGit, name: projectName, preset: selectedPreset, slug };
-}
-
-async function populateProject({ destination, preset, projectName, slug }) {
-  const baseTemplate = path.join(factoryRoot, "templates/base-next");
-  await cp(baseTemplate, destination, {
-    recursive: true,
-    errorOnExist: true,
-    filter(source) {
-      return !generatedTemplateEntries.has(path.basename(source));
-    },
-  });
-
-  if (preset !== "minimal") {
-    const overlay = path.join(factoryRoot, "presets", preset);
-    if (!(await pathExists(overlay))) throw new Error(`Overlay manquant : ${preset}`);
-    await cp(overlay, destination, { recursive: true, force: true });
-  }
-
-  await replaceTokens(destination, {
-    __PROJECT_NAME__: projectName,
-    __PROJECT_SLUG__: slug,
-    __PRESET__: preset
-  });
-
-  await writeFile(
-    path.join(destination, ".factory.json"),
-    `${JSON.stringify({ schemaVersion: 1, factory: "FlowStudioPro", preset }, null, 2)}\n`,
-    "utf8"
-  );
+  return result;
 }
 
 export async function listPresets() {

@@ -18,6 +18,7 @@ Point d’entrée des docs de l’usine. Les règles canoniques des agents reste
 | `CURSOR-CODEX.md` | usage avec Cursor et Codex |
 | `MIGRATION.md` | migration de l’ancien environnement |
 | `STUDIO-ULTIME-PLAN.md` | plan d’évolution et points ouverts |
+| `brief.example.json` | exemple de brief structuré (contrat : `../brief.schema.json`) |
 
 ## Intention → outil
 

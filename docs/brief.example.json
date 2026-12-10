@@ -1,0 +1,18 @@
+{
+  "$schema": "../brief.schema.json",
+  "schemaVersion": 1,
+  "name": "Atelier Lumière",
+  "siteType": "vitrine",
+  "language": "fr",
+  "theme": "default",
+  "pages": [
+    { "slug": "services", "title": "Services" },
+    { "slug": "contact", "title": "Contact" }
+  ],
+  "content": {
+    "description": "Atelier de restauration de luminaires anciens, sur rendez-vous, pour particuliers et professionnels."
+  },
+  "contact": {
+    "email": "bonjour@atelier-lumiere.test"
+  }
+}
