@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
-import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { runCommand } from "./run-command.mjs";
 
 const moduleDirectory = path.dirname(fileURLToPath(import.meta.url));
 export const factoryRoot = path.resolve(moduleDirectory, "../..");
@@ -79,7 +79,9 @@ export async function createProject({ slug, name, preset, target, initializeGit 
   const defaultParent = path.resolve(factoryRoot, config.defaultProjectsDirectory);
   const destination = path.resolve(target ?? path.join(defaultParent, slug));
 
-  if (destination === factoryRoot || destination.startsWith(`${factoryRoot}${path.sep}`)) {
+  // path.relative ignore la casse sous Windows, contrairement à startsWith.
+  const relativeToFactory = path.relative(factoryRoot, destination);
+  if (relativeToFactory === "" || (relativeToFactory.split(path.sep)[0] !== ".." && !path.isAbsolute(relativeToFactory))) {
     throw new Error("Le projet doit être créé hors de l’usine afin de garder le maître propre.");
   }
 
@@ -87,8 +89,37 @@ export async function createProject({ slug, name, preset, target, initializeGit 
     throw new Error(`La destination existe déjà : ${destination}`);
   }
 
-  const baseTemplate = path.join(factoryRoot, "templates/base-next");
   await mkdir(path.dirname(destination), { recursive: true });
+  // Création non récursive : échoue si le dossier est apparu entre-temps. Le nettoyage
+  // après échec ne touche donc que le dossier créé par cet appel.
+  await mkdir(destination);
+
+  const projectName = name?.trim() || slug
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+  const shouldInitializeGit = initializeGit ?? config.initializeGit;
+
+  try {
+    await populateProject({ destination, preset: selectedPreset, projectName, slug });
+
+    if (shouldInitializeGit) {
+      const git = runCommand("git", ["init", "-b", "main"], { cwd: destination });
+      if (git.status !== 0) {
+        const detail = (git.found ? git.stderr.trim() : "git est introuvable dans le PATH") || `code ${git.status}`;
+        throw new Error(`Git n’a pas pu être initialisé (${detail}) ; le dossier incomplet a été retiré.`);
+      }
+    }
+  } catch (error) {
+    await rm(destination, { recursive: true, force: true });
+    throw error;
+  }
+
+  return { destination, gitInitialized: shouldInitializeGit, name: projectName, preset: selectedPreset, slug };
+}
+
+async function populateProject({ destination, preset, projectName, slug }) {
+  const baseTemplate = path.join(factoryRoot, "templates/base-next");
   await cp(baseTemplate, destination, {
     recursive: true,
     errorOnExist: true,
@@ -97,39 +128,23 @@ export async function createProject({ slug, name, preset, target, initializeGit 
     },
   });
 
-  if (selectedPreset !== "minimal") {
-    const overlay = path.join(factoryRoot, "presets", selectedPreset);
-    if (!(await pathExists(overlay))) throw new Error(`Overlay manquant : ${selectedPreset}`);
+  if (preset !== "minimal") {
+    const overlay = path.join(factoryRoot, "presets", preset);
+    if (!(await pathExists(overlay))) throw new Error(`Overlay manquant : ${preset}`);
     await cp(overlay, destination, { recursive: true, force: true });
   }
-
-  const projectName = name?.trim() || slug
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
 
   await replaceTokens(destination, {
     __PROJECT_NAME__: projectName,
     __PROJECT_SLUG__: slug,
-    __PRESET__: selectedPreset
+    __PRESET__: preset
   });
 
   await writeFile(
     path.join(destination, ".factory.json"),
-    `${JSON.stringify({ schemaVersion: 1, factory: "FlowStudioPro", preset: selectedPreset }, null, 2)}\n`,
+    `${JSON.stringify({ schemaVersion: 1, factory: "FlowStudioPro", preset }, null, 2)}\n`,
     "utf8"
   );
-
-  const shouldInitializeGit = initializeGit ?? config.initializeGit;
-  if (shouldInitializeGit) {
-    const git = spawnSync("git", ["init", "-b", "main"], { cwd: destination, encoding: "utf8" });
-    if (git.status !== 0) {
-      await rm(destination, { recursive: true, force: true });
-      throw new Error("Git n’a pas pu être initialisé ; le dossier incomplet a été retiré.");
-    }
-  }
-
-  return { destination, gitInitialized: shouldInitializeGit, name: projectName, preset: selectedPreset, slug };
 }
 
 export async function listPresets() {

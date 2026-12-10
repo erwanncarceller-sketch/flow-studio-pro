@@ -12,12 +12,25 @@ Commandes :
 La création est locale. Git est initialisé sans commit, sauf avec --no-git. Aucune installation ou publication automatique.`);
 }
 
-function optionValue(args, option) {
-  const index = args.indexOf(option);
-  if (index === -1) return undefined;
-  const value = args[index + 1];
-  if (!value || value.startsWith("--")) throw new Error(`Valeur manquante pour ${option}.`);
-  return value;
+const valueOptions = new Set(["--name", "--preset", "--target"]);
+const flagOptions = new Set(["--no-git"]);
+
+function parseCreateOptions(args) {
+  const values = {};
+  const flags = new Set();
+  for (let index = 0; index < args.length; index += 1) {
+    const argument = args[index];
+    if (flagOptions.has(argument)) {
+      flags.add(argument);
+      continue;
+    }
+    if (!valueOptions.has(argument)) throw new Error(`Option inconnue : ${argument}. Options : ${[...valueOptions, ...flagOptions].join(", ")}.`);
+    const value = args[index + 1];
+    if (!value || value.startsWith("--")) throw new Error(`Valeur manquante pour ${argument}.`);
+    values[argument] = value;
+    index += 1;
+  }
+  return { flags, values };
 }
 
 async function main() {
@@ -39,12 +52,13 @@ async function main() {
   const slug = args[0];
   if (!slug || slug.startsWith("--")) throw new Error("Le slug du projet est requis en premier argument.");
 
+  const { flags, values } = parseCreateOptions(args.slice(1));
   const result = await createProject({
     slug,
-    name: optionValue(args, "--name"),
-    preset: optionValue(args, "--preset"),
-    target: optionValue(args, "--target"),
-    initializeGit: args.includes("--no-git") ? false : undefined
+    name: values["--name"],
+    preset: values["--preset"],
+    target: values["--target"],
+    initializeGit: flags.has("--no-git") ? false : undefined
   });
 
   console.log(`Projet créé : ${result.destination}`);

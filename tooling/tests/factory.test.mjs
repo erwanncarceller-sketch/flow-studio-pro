@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { access, mkdtemp, readFile, rm } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -98,6 +99,89 @@ test("génère le preset minimal", async () => {
   } finally {
     await rm(temporaryRoot, { recursive: true, force: true });
   }
+});
+
+test("refuse un preset inconnu sans rien créer", async () => {
+  const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
+  const destination = path.join(temporaryRoot, "preset-faux");
+  try {
+    await assert.rejects(createProject({ slug: "preset-faux", preset: "inexistant", target: destination }), /Preset inconnu/);
+    await assert.rejects(access(destination));
+  } finally {
+    await rm(temporaryRoot, { recursive: true, force: true });
+  }
+});
+
+test("n’écrase ni ne supprime une destination existante", async () => {
+  const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
+  const destination = path.join(temporaryRoot, "deja-la");
+  try {
+    await mkdir(destination);
+    await writeFile(path.join(destination, "travail.txt"), "contenu local\n", "utf8");
+    await assert.rejects(createProject({ slug: "deja-la", preset: "minimal", target: destination }), /existe déjà/);
+    assert.equal(await readFile(path.join(destination, "travail.txt"), "utf8"), "contenu local\n");
+  } finally {
+    await rm(temporaryRoot, { recursive: true, force: true });
+  }
+});
+
+test("refuse une destination située dans l’usine", async () => {
+  await assert.rejects(createProject({ slug: "interne", preset: "minimal", target: path.join(factoryRoot, "interne") }), /hors de l’usine/);
+  await assert.rejects(createProject({ slug: "racine", preset: "minimal", target: factoryRoot }), /hors de l’usine/);
+  if (process.platform === "win32") {
+    await assert.rejects(createProject({ slug: "casse", preset: "minimal", target: path.join(factoryRoot.toUpperCase(), "casse") }), /hors de l’usine/);
+  }
+  await assert.rejects(access(path.join(factoryRoot, "interne")));
+});
+
+test("retire uniquement le dossier créé si Git échoue et explique pourquoi", async () => {
+  const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
+  const destination = path.join(temporaryRoot, "sans-git");
+  const voisin = path.join(temporaryRoot, "voisin.txt");
+  try {
+    await writeFile(voisin, "à garder\n", "utf8");
+    const isolatedPath = path.dirname(process.execPath);
+    const result = spawnSync(process.execPath, [path.join(factoryRoot, "tooling/factory.mjs"), "create", "sans-git", "--preset", "minimal", "--target", destination], {
+      encoding: "utf8",
+      env: { ...process.env, PATH: isolatedPath, Path: isolatedPath }
+    });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /Git n’a pas pu être initialisé \(git est introuvable/);
+    await assert.rejects(access(destination));
+    assert.equal(await readFile(voisin, "utf8"), "à garder\n");
+  } finally {
+    await rm(temporaryRoot, { recursive: true, force: true });
+  }
+});
+
+test("la CLI rejette une option inconnue", async () => {
+  const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
+  const destination = path.join(temporaryRoot, "option");
+  try {
+    const result = spawnSync(process.execPath, [path.join(factoryRoot, "tooling/factory.mjs"), "create", "option", "--presett", "marketing", "--target", destination], { encoding: "utf8" });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /Option inconnue : --presett/);
+    await assert.rejects(access(destination));
+  } finally {
+    await rm(temporaryRoot, { recursive: true, force: true });
+  }
+});
+
+test("catalogue, disque et configuration décrivent les mêmes presets", async () => {
+  const config = JSON.parse(await readFile(path.join(factoryRoot, "factory.config.json"), "utf8"));
+  const assets = JSON.parse(await readFile(path.join(factoryRoot, "catalog/assets.json"), "utf8")).assets;
+  const presetDirectories = (await readdir(path.join(factoryRoot, "presets"), { withFileTypes: true }))
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  const presetAssets = assets.filter((asset) => asset.type === "preset");
+
+  assert.ok(config.presets.includes(config.defaultPreset));
+  assert.deepEqual(config.presets.filter((preset) => preset !== "minimal").sort(), presetDirectories);
+  assert.deepEqual(presetAssets.map((asset) => asset.path).sort(), presetDirectories.map((name) => `presets/${name}`));
+  for (const asset of assets) await access(path.join(factoryRoot, asset.path));
+  const skills = (await readdir(path.join(factoryRoot, "skills"), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => `skills/${entry.name}`).sort();
+  assert.deepEqual(assets.filter((asset) => asset.type === "skill").map((asset) => asset.path).sort(), skills);
 });
 
 test("protège les briefs privés et expose le workflow aux agents", async () => {

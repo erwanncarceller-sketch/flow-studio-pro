@@ -61,6 +61,19 @@ test("la bibliothèque prévoit clavier et réduction des mouvements", async () 
   assert.doesNotMatch(script, /https?:\/\//);
 });
 
+test("chaque sélecteur du catalogue existe dans les fichiers de patterns et le showroom", async () => {
+  const catalog = JSON.parse(await readFile(path.join(factoryRoot, "catalog/patterns.json"), "utf8"));
+  const html = await readFile(path.join(factoryRoot, "showroom/index.html"), "utf8");
+  const sources = (await Promise.all(["patterns/pattern-library.css", "patterns/pattern-library.js"]
+    .map((file) => readFile(path.join(factoryRoot, file), "utf8")))).join("\n");
+  for (const pattern of catalog.patterns) {
+    const token = pattern.selector.replace(/^\./, "").replace(/^\[(.+)\]$/, "$1");
+    assert.ok(sources.includes(token), `${pattern.id} : ${pattern.selector} absent de patterns/`);
+    assert.ok(html.includes(token), `${pattern.id} : ${pattern.selector} absent du showroom`);
+    assert.match(html, new RegExp(`id="${pattern.showroomAnchor}"`), `${pattern.id} : ancre absente`);
+  }
+});
+
 test("une URL mal formée renvoie 400 sans arrêter le serveur", async () => {
   const { createShowroomServer, resolveRequest } = await import("../showroom.mjs");
   assert.equal(resolveRequest("/%E0%A4%A").status, 400);
