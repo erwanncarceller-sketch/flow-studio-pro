@@ -18,7 +18,7 @@ Créer un nouveau dépôt GitHub **privé**, ajouter `origin` et pousser la bran
 
 ## Préparer
 
-1. Localiser FlowStudioPro : dossier courant ou parent contenant `factory.config.json`; à défaut `/Users/carcellererwann/Desktop/FlowStudioPro` s’il existe.
+1. Localiser FlowStudioPro : chercher `factory.config.json` dans le dossier courant puis dans ses parents ; à défaut, demander le chemin à l’utilisateur (aucun chemin machine codé en dur).
 2. Lire `AGENTS.md` et [references/workflow.md](references/workflow.md).
 3. Identifier la racine exacte du projet à publier et lire ses instructions locales.
 4. Exécuter les contrôles du projet, normalement `pnpm check`.

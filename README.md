@@ -1,24 +1,39 @@
 # FlowStudioPro
 
-Usine locale pour créer des sites Next.js propres, sobres et vérifiables avec Cursor ou Codex.
+Usine locale pour créer des sites Next.js propres, sobres et vérifiables avec Cursor, Codex ou Claude.
+
+Noms utilisés : **FlowStudioPro** désigne le produit, `flow-studio-pro` le dépôt GitHub et `flow-site-factory` le nom du paquet dans `package.json`. Le choix d’un nom unique reste un point ouvert (voir `docs/STUDIO-ULTIME-PLAN.md`, point 9) ; aucun renommage n’est fait d’ici là.
+
+Index de la documentation et tableau « intention → outil » : `docs/README.md`.
 
 ## Démarrage
 
-Prérequis : Node.js 22 ou plus récent, `pnpm` et Git.
+Prérequis : Node.js 22 ou plus récent (voir `.nvmrc`), `pnpm` et Git. Windows, macOS et Linux sont pris en charge. Si `pnpm` n’est pas dans le PATH, exécuter `corepack enable`, ou préfixer chaque commande par `corepack` (`corepack pnpm run doctor`). `pnpm run doctor` indique quoi corriger.
+
+Bash (macOS, Linux) :
 
 ```bash
-cd ~/Desktop/FlowStudioPro
+cd <dossier-de-l-usine>
 pnpm run doctor
 pnpm site:list
 pnpm site:create mon-site --name "Mon Site" --preset marketing
 ```
 
-Par défaut, le projet est créé dans `~/Desktop/Sites/mon-site`. Un dépôt Git local vide est initialisé sur `main`, sans commit. La commande ne télécharge rien, n’installe rien et ne déploie rien automatiquement. Utiliser `--no-git` pour désactiver l’initialisation Git.
+PowerShell (Windows) :
 
-Ensuite :
+```powershell
+Set-Location <dossier-de-l-usine>
+pnpm run doctor
+pnpm site:list
+pnpm site:create mon-site --name "Mon Site" --preset marketing
+```
+
+Par défaut, le projet est créé dans le dossier indiqué par `defaultProjectsDirectory` de `factory.config.json`. Ce chemin est relatif à la racine de l’usine : avec la valeur `../Sites`, un projet `mon-site` va dans `Sites/mon-site`, à côté du dossier de l’usine. `--target` permet de choisir un autre emplacement. Un dépôt Git local vide est initialisé sur `main`, sans commit. La commande ne télécharge rien, n’installe rien et ne déploie rien automatiquement. Utiliser `--no-git` pour désactiver l’initialisation Git.
+
+Ensuite (identique en bash et PowerShell) :
 
 ```bash
-cd ~/Desktop/Sites/mon-site
+cd ../Sites/mon-site
 pnpm install
 pnpm check
 pnpm dev
@@ -75,9 +90,14 @@ pnpm site:list       # affiche les presets
 pnpm showroom        # sert la bibliothèque visuelle sur http://localhost:4111
 pnpm pattern:list    # liste les comportements réutilisables
 pnpm pattern:inspect button-magnetic # affiche le contrat d’un pattern
-pnpm learning:list  # affiche les apprentissages locaux à revoir
+pnpm learning:capture # enregistre une leçon générique dans _private/learning-inbox/
+pnpm learning:list   # affiche les apprentissages locaux à revoir
 pnpm learning:report # regroupe les preuves et signale les leçons prêtes à revoir
-pnpm security:check  # recherche des secrets sans afficher leur valeur
+pnpm learning:promote # promeut une leçon validée et écrit la preuve dans catalog/promotions.json
+pnpm learning:archive # archive des captures traitées
+pnpm github:guard --project <chemin> # vérifie les fichiers suivis avant publication
+pnpm github:check --project <chemin> # exige un dépôt propre, commité et sans remote
+pnpm security:check  # recherche des secrets et chemins personnels sans afficher leur valeur
 pnpm skills:check    # valide les skills et leur interface
 pnpm template:audit  # vérifie les vulnérabilités connues du template
 pnpm catalog:check   # vérifie le catalogue
@@ -108,7 +128,7 @@ Les workflows peuvent déposer automatiquement un apprentissage générique dans
 
 ## Bibliothèque visuelle
 
-Lancer `pnpm showroom`, puis ouvrir <http://127.0.0.1:4111>. La page regroupe les navigations, boutons, mouvements et galeries avec filtres par catégorie et statut. `catalog/patterns.json` est la source unique : 23 patterns `stable` et 11 `tested`. `pnpm pattern:inspect <id>` rend le contrat de réutilisation directement exploitable. Un actif `quarantined` peut être montré ou étudié, mais ne doit jamais être copié automatiquement dans un site de production.
+Lancer `pnpm showroom`, puis ouvrir <http://127.0.0.1:4111>. La page regroupe les navigations, boutons, mouvements et galeries avec filtres par catégorie et statut. `catalog/patterns.json` est la source unique : `pnpm pattern:list` affiche le nombre de patterns et leur statut à jour. `pnpm pattern:inspect <id>` rend le contrat de réutilisation directement exploitable. Un actif `quarantined` peut être montré ou étudié, mais ne doit jamais être copié automatiquement dans un site de production.
 
 ## Compatibilité entretenue
 

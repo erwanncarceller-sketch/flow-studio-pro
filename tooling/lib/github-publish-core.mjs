@@ -1,13 +1,9 @@
 import { realpath, stat } from "node:fs/promises";
-import { spawnSync } from "node:child_process";
 import path from "node:path";
+import { runCommand } from "./run-command.mjs";
 
 function run(command, args, cwd, { allowFailure = false, inherit = false } = {}) {
-  const result = spawnSync(command, args, {
-    cwd,
-    encoding: "utf8",
-    stdio: inherit ? "inherit" : "pipe"
-  });
+  const result = runCommand(command, args, { cwd, inherit });
 
   if (!allowFailure && result.status !== 0) {
     throw new Error(`${command} ${args.join(" ")} a échoué.`);
@@ -93,6 +89,7 @@ export function publishBlockers(report) {
 
 export function runGitHubPublish({ projectPath, repository }) {
   const auth = run("gh", ["auth", "status", "--hostname", "github.com"], projectPath, { allowFailure: true });
+  if (!auth.found) throw new Error("GitHub CLI (gh) est introuvable. L’installer depuis https://cli.github.com puis exécuter gh auth login.");
   if (auth.status !== 0) throw new Error("GitHub CLI n’est pas connecté. Exécuter gh auth login puis réessayer.");
 
   const result = run("gh", buildCreateArgs({ repository, projectPath }), projectPath, { allowFailure: true, inherit: true });

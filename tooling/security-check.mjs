@@ -22,6 +22,7 @@ const rules = [
   ["github-token", /\bgh[pousr]_[A-Za-z0-9_]{30,}\b/],
   ["openai-key", /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b/],
   ["stripe-live-key", /\b(?:sk|rk)_live_[A-Za-z0-9]{16,}\b/],
+  ["personal-path", /(?:^|[^A-Za-z0-9_])(?:\/Users\/[A-Za-z0-9._-]+\/|[A-Za-z]:\\Users\\[A-Za-z0-9._-]+\\)/],
   ["generic-secret-assignment", /\b(?:API_KEY|AUTH_TOKEN|ACCESS_TOKEN|CLIENT_SECRET|PASSWORD|SECRET_KEY)\s*=\s*["']?(?!replace_me\b|your_[a-z_]+\b|example\b|changeme\b)[^\s"'#]{8,}/i]
 ];
 
@@ -41,7 +42,8 @@ async function collectFiles(directory) {
 
 async function main() {
   const findings = [];
-  const files = await collectFiles(factoryRoot);
+  const scanRoot = process.argv[2] ? path.resolve(process.argv[2]) : factoryRoot;
+  const files = await collectFiles(scanRoot);
 
   for (const file of files) {
     const metadata = await stat(file);
@@ -60,7 +62,7 @@ async function main() {
     for (let index = 0; index < lines.length; index += 1) {
       for (const [rule, pattern] of rules) {
         if (pattern.test(lines[index])) {
-          findings.push({ file: path.relative(factoryRoot, file), line: index + 1, rule });
+          findings.push({ file: path.relative(scanRoot, file), line: index + 1, rule });
         }
       }
     }
@@ -70,7 +72,7 @@ async function main() {
     for (const finding of findings) {
       console.error(`- ${finding.file}:${finding.line} [${finding.rule}]`);
     }
-    throw new Error(`${findings.length} secret(s) potentiel(s) détecté(s). Les valeurs ne sont pas affichées.`);
+    throw new Error(`${findings.length} secret(s) ou chemin(s) personnel(s) potentiel(s) détecté(s). Les valeurs ne sont pas affichées.`);
   }
 
   console.log(`Sécurité : ${files.length} fichiers contrôlés, aucun secret potentiel détecté.`);
