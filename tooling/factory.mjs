@@ -2,7 +2,7 @@
 
 import path from "node:path";
 import { loadBrief } from "./lib/brief.mjs";
-import { createProject, listPresets, listThemes } from "./lib/factory-core.mjs";
+import { createProject, formatCreateResult, listPresets, listThemes } from "./lib/factory-core.mjs";
 
 function usage() {
   console.log(`FlowStudioPro
@@ -77,24 +77,7 @@ async function main() {
     initializeGit: flags.has("--no-git") ? false : undefined
   });
 
-  if (result.dryRun) {
-    console.log(`Simulation (aucun fichier écrit) : ${result.destination}`);
-    console.log(`Preset : ${result.preset} · Thème : ${result.theme}`);
-    for (const [key, value] of Object.entries(result.values)) console.log(`  ${key} : ${value}`);
-    if (result.patterns.length > 0) console.log(`Patterns installés à la création : ${result.patterns.join(", ")}`);
-    console.log(`Fichiers (${result.files.length}) :`);
-    for (const file of result.files) console.log(`  ${file}`);
-    return;
-  }
-
-  console.log(`Projet créé : ${result.destination}`);
-  console.log(`Preset : ${result.preset} · Thème : ${result.theme}`);
-  console.log(`Git : ${result.gitInitialized ? "initialisé sur main, sans commit" : "non initialisé"}`);
-  console.log("Étapes suivantes :");
-  console.log(`  cd ${JSON.stringify(result.destination)}`);
-  console.log("  pnpm install");
-  console.log("  pnpm check");
-  console.log("  pnpm dev");
+  for (const line of formatCreateResult(result)) console.log(line);
 }
 
 main().catch((error) => {

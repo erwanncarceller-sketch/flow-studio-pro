@@ -26,7 +26,32 @@ for (const entry of entries.filter((item) => item.isDirectory())) {
   if (!ui.includes(`$${entry.name}`)) errors.push(`${entry.name} : default_prompt sans invocation explicite`);
 }
 
-if (errors.length > 0) {
+// Cohérence skill ↔ commande Cursor ↔ règle .mdc : la skill est la source ; chaque commande et chaque
+// règle (hors socle commun sans renvoi) doit citer une skill existante, et chaque skill doit avoir les deux.
+const skillNames = entries.filter((item) => item.isDirectory()).map((item) => item.name);
+const referenced = { commands: new Map(), rules: new Map() };
+for (const [kind, directory, extension] of [["commands", ".cursor/commands", ".md"], ["rules", ".cursor/rules", ".mdc"]]) {
+  let files = [];
+  try {
+    files = (await readdir(path.join(factoryRoot, directory))).filter((file) => file.endsWith(extension)).sort();
+  } catch {
+    errors.push(`${directory} : dossier absent`);
+  }
+  for (const file of files) {
+    const text = await readFile(path.join(factoryRoot, directory, file), "utf8");
+    const cited = [...new Set([...text.matchAll(/skills\/([a-z0-9-]+)\//g)].map((match) => match[1]))];
+    if (cited.length === 0 && kind === "rules" && /^alwaysApply: true$/m.test(text)) continue;
+    if (cited.length === 0) errors.push(`${directory}/${file} : aucune skill citée`);
+    for (const name of cited) {
+      if (!skillNames.includes(name)) errors.push(`${directory}/${file} : skill inconnue ${name}`);
+      else referenced[kind].set(name, [...(referenced[kind].get(name) ?? []), file]);
+    }
+  }
+}
+for (const name of skillNames) {
+  if (!referenced.commands.has(name)) errors.push(`${name} : aucune commande Cursor ne la cite`);
+  if (!referenced.rules.has(name)) errors.push(`${name} : aucune règle .mdc ne la cite`);
+}if (errors.length > 0) {
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {

@@ -18,6 +18,7 @@ Point d’entrée des docs de l’usine. Les règles canoniques des agents reste
 | `AGENT-ROLES.md` | passes de conception, qualité et livraison |
 | `CURSOR-CODEX.md` | usage avec Cursor et Codex |
 | `MIGRATION.md` | migration de l’ancien environnement |
+| `CONTRIBUTING.md` | fichiers à mettre à jour ensemble pour un pattern, un preset, un thème ou une skill ; CLI unifiée |
 | `STUDIO-ULTIME-PLAN.md` | plan d’évolution et points ouverts |
 | `brief.example.json` | exemple de brief structuré (contrat : `../brief.schema.json`) |
 
@@ -36,3 +37,5 @@ Les scripts se lancent depuis la racine de l’usine avec `pnpm <script>` (ou `c
 | Parcourir les patterns | | | `showroom`, `pattern:list`, `pattern:inspect <id>` |
 | Contrôler l’usine | | | `check` (regroupe `catalog:check`, `skills:check`, `security:check`, `test`) |
 | Auditer les dépendances du gabarit | | | `template:audit` |
+| Comparer un projet généré à l’usine (lecture seule) | | | `site:upgrade <projet>` (`flow upgrade`) |
+| Lancer les contrôles de l’usine hors tests | | | `factory:audit` (`flow audit`) |

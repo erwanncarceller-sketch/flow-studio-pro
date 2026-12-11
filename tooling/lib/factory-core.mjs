@@ -122,6 +122,27 @@ async function renderFiles({ preset, tokens }) {
   return rendered;
 }
 
+// Calcule les fichiers d’un projet (gabarit, preset, dépendances, thème) sans le brief ni .factory.json.
+// Sert à la création et au rapport d’upgrade, pour qu’ils comparent exactement la même chose.
+async function buildProjectFiles({ preset, theme, tokens, presetManifest }) {
+  const allTokens = {
+    ...tokens,
+    __PAGES_JSON__: JSON.stringify(presetManifest?.pages.map(({ route, label, title, description, nav }) => ({ route, label, title, description, nav })) ?? [], null, 2)
+  };
+  const files = await renderFiles({ preset, tokens: allTokens });
+  if (presetManifest?.dependencies.length) {
+    // Versions exactes issues du manifeste ; le preset livre le pnpm-lock.yaml qui les verrouille.
+    const packageJson = JSON.parse(files.get("package.json").toString("utf8"));
+    for (const { name: dependency, version } of presetManifest.dependencies) packageJson.dependencies[dependency] = version;
+    packageJson.dependencies = Object.fromEntries(Object.entries(packageJson.dependencies).sort(([a], [b]) => a.localeCompare(b)));
+    files.set("package.json", Buffer.from(`${JSON.stringify(packageJson, null, 2)}\n`, "utf8"));
+  }
+  const themeDefinition = await loadTheme(theme);
+  const branding = applyThemeToBranding(JSON.parse(files.get("branding.json").toString("utf8")), themeDefinition);
+  files.set("branding.json", Buffer.from(`${JSON.stringify(branding, null, 2)}\n`, "utf8"));
+  files.set("app/globals.css", Buffer.from(applyThemeToCss(files.get("app/globals.css").toString("utf8"), themeDefinition), "utf8"));
+  return files;
+}
 function briefSection(brief) {
   const pages = brief.pages.length > 0
     ? brief.pages.map((page) => `- [ ] \`/${page.slug}\` : ${page.title}`).join("\n")
@@ -173,23 +194,9 @@ export async function createProject({ slug, name, preset, target, initializeGit,
     __PRESET__: selectedPreset,
     __SITE_DESCRIPTION__: brief?.description ?? defaultContentTokens.__SITE_DESCRIPTION__,
     __SITE_EMAIL__: brief?.email ?? defaultContentTokens.__SITE_EMAIL__,
-    __SITE_LOCALE__: brief?.locale ?? defaultContentTokens.__SITE_LOCALE__,
-    __PAGES_JSON__: JSON.stringify(presetManifest?.pages.map(({ route, label, title, description, nav }) => ({ route, label, title, description, nav })) ?? [], null, 2)
+    __SITE_LOCALE__: brief?.locale ?? defaultContentTokens.__SITE_LOCALE__
   };
-
-  const files = await renderFiles({ preset: selectedPreset, tokens });
-  if (presetManifest?.dependencies.length) {
-    // Versions exactes issues du manifeste ; le preset livre le pnpm-lock.yaml qui les verrouille.
-    const packageJson = JSON.parse(files.get("package.json").toString("utf8"));
-    for (const { name: dependency, version } of presetManifest.dependencies) packageJson.dependencies[dependency] = version;
-    packageJson.dependencies = Object.fromEntries(Object.entries(packageJson.dependencies).sort(([a], [b]) => a.localeCompare(b)));
-    files.set("package.json", Buffer.from(`${JSON.stringify(packageJson, null, 2)}\n`, "utf8"));
-  }
-  const themeDefinition = await loadTheme(selectedTheme);
-  const branding = applyThemeToBranding(JSON.parse(files.get("branding.json").toString("utf8")), themeDefinition);
-  files.set("branding.json", Buffer.from(`${JSON.stringify(branding, null, 2)}\n`, "utf8"));
-  files.set("app/globals.css", Buffer.from(applyThemeToCss(files.get("app/globals.css").toString("utf8"), themeDefinition), "utf8"));
-  if (brief) {
+  const files = await buildProjectFiles({ preset: selectedPreset, theme: selectedTheme, tokens, presetManifest });  if (brief) {
     files.set("PROJECT.md", Buffer.concat([files.get("PROJECT.md"), Buffer.from(briefSection(brief), "utf8")]));
   }
 
@@ -200,6 +207,7 @@ export async function createProject({ slug, name, preset, target, initializeGit,
     preset: selectedPreset,
     theme: selectedTheme,
     source: brief ? "brief" : "cli",
+    tokens,
     templateFingerprint: await fingerprint(path.join(factoryRoot, "templates/base-next")),
     files: Object.fromEntries([...files].map(([file, content]) => [file, sha256(content)]))
   };
@@ -260,4 +268,103 @@ export async function createProject({ slug, name, preset, target, initializeGit,
 export async function listPresets() {
   const config = await loadConfig();
   return config.presets;
+}
+
+// Fichiers dont le contenu appartient au projet après création : jamais comparés à l’usine.
+const projectOwnedFiles = new Set(["PROJECT.md"]);
+
+async function readIfExists(file) {
+  try {
+    return await readFile(file);
+  } catch (error) {
+    if (error?.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+// Rapport de différences entre un projet généré et l’usine actuelle. Lecture seule :
+// rien n’est écrit dans le projet. Chaque fichier reçoit un statut :
+//   identique, mise-a-jour (usine changée, fichier non modifié), modifie-localement,
+//   conflit (modifié des deux côtés), deja-aligne, nouveau-dans-usine, retire-de-usine,
+//   supprime-localement, non-comparable (dépend de jetons absents du manifeste).
+export async function planUpgrade(projectDir) {
+  const manifestRaw = await readIfExists(path.join(projectDir, ".factory.json"));
+  if (manifestRaw === null) throw new Error(`.factory.json absent de ${projectDir} : ce dossier n’a pas été généré par l’usine.`);
+  let manifest;
+  try {
+    manifest = JSON.parse(manifestRaw.toString("utf8"));
+  } catch {
+    throw new Error(".factory.json illisible (JSON invalide).");
+  }
+  if (manifest?.schemaVersion !== 2 || typeof manifest.files !== "object" || manifest.files === null) {
+    throw new Error(".factory.json invalide : schemaVersion 2 et objet files attendus.");
+  }
+  const config = await loadConfig();
+  if (!config.presets.includes(manifest.preset)) throw new Error(`Preset du projet inconnu de l’usine : ${manifest.preset}.`);
+  if (!(await listThemes()).includes(manifest.theme)) throw new Error(`Thème du projet inconnu de l’usine : ${manifest.theme}.`);
+  const presetManifest = manifest.preset === "minimal" ? undefined : await loadPresetManifest(factoryRoot, manifest.preset);
+  const hasTokens = typeof manifest.tokens === "object" && manifest.tokens !== null;
+  const tokens = hasTokens ? manifest.tokens : { ...defaultContentTokens, __PROJECT_NAME__: "", __PROJECT_SLUG__: "", __PRESET__: manifest.preset };
+  const factoryFiles = await buildProjectFiles({ preset: manifest.preset, theme: manifest.theme, tokens, presetManifest });
+  // Sans jetons enregistrés (projet créé avant le lot 10), un fichier qui varie avec les jetons ne se compare pas.
+  const tokenDependent = new Set();
+  if (!hasTokens) {
+    const probe = Object.fromEntries(Object.keys(tokens).map((key) => [key, `~${key}~`]));
+    const probed = await buildProjectFiles({ preset: manifest.preset, theme: manifest.theme, tokens: probe, presetManifest });
+    for (const [file, content] of factoryFiles) if (!content.equals(probed.get(file))) tokenDependent.add(file);
+  }
+  const names = [...new Set([...Object.keys(manifest.files), ...factoryFiles.keys()])].filter((file) => !projectOwnedFiles.has(file)).sort();
+  const files = [];
+  for (const file of names) {
+    const recorded = manifest.files[file];
+    const factoryContent = factoryFiles.get(file);
+    const local = await readIfExists(path.join(projectDir, ...file.split("/")));
+    const localHash = local === null ? null : sha256(local);
+    const factoryHash = factoryContent === undefined ? null : sha256(factoryContent);
+    let status;
+    if (recorded === undefined) status = localHash === factoryHash ? "deja-aligne" : "nouveau-dans-usine";
+    else if (tokenDependent.has(file)) status = localHash === recorded ? "non-comparable" : "modifie-localement";
+    else if (factoryHash === null) status = "retire-de-usine";
+    else if (localHash === null) status = "supprime-localement";
+    else if (localHash === recorded && factoryHash === recorded) status = "identique";
+    else if (localHash === recorded) status = "mise-a-jour";
+    else if (localHash === factoryHash) status = "deja-aligne";
+    else if (factoryHash === recorded) status = "modifie-localement";
+    else status = "conflit";
+    files.push({ path: file, status });
+  }
+  const counts = {};
+  for (const { status } of files) counts[status] = (counts[status] ?? 0) + 1;
+  return {
+    projectDir,
+    preset: manifest.preset,
+    theme: manifest.theme,
+    projectFactoryVersion: manifest.factoryVersion,
+    factoryVersion: await factoryVersion(),
+    templateChanged: manifest.templateFingerprint !== await fingerprint(path.join(factoryRoot, "templates/base-next")),
+    hasTokens,
+    files,
+    counts
+  };
+}
+
+// Lignes affichées après une création (partagées par factory.mjs et flow.mjs).
+export function formatCreateResult(result) {
+  if (result.dryRun) {
+    const lines = [`Simulation (aucun fichier écrit) : ${result.destination}`, `Preset : ${result.preset} · Thème : ${result.theme}`];
+    for (const [key, value] of Object.entries(result.values)) lines.push(`  ${key} : ${value}`);
+    if (result.patterns.length > 0) lines.push(`Patterns installés à la création : ${result.patterns.join(", ")}`);
+    lines.push(`Fichiers (${result.files.length}) :`, ...result.files.map((file) => `  ${file}`));
+    return lines;
+  }
+  return [
+    `Projet créé : ${result.destination}`,
+    `Preset : ${result.preset} · Thème : ${result.theme}`,
+    `Git : ${result.gitInitialized ? "initialisé sur main, sans commit" : "non initialisé"}`,
+    "Étapes suivantes :",
+    `  cd ${JSON.stringify(result.destination)}`,
+    "  pnpm install",
+    "  pnpm check",
+    "  pnpm dev"
+  ];
 }

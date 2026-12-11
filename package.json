@@ -8,6 +8,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "flow": "node tooling/flow.mjs",
+    "site:upgrade": "node tooling/flow.mjs upgrade",
+    "factory:audit": "node tooling/flow.mjs audit",
     "site:create": "node tooling/factory.mjs create",
     "site:list": "node tooling/factory.mjs list",
     "showroom": "node tooling/showroom.mjs",

@@ -120,6 +120,9 @@ pnpm template:audit  # vérifie les vulnérabilités connues du template
 pnpm catalog:check   # vérifie le catalogue
 pnpm test            # teste la génération
 pnpm check           # exécute tous les contrôles
+pnpm flow <commande>  # CLI unifiée : create, list, pattern, audit, upgrade (voir docs/CONTRIBUTING.md)
+pnpm site:upgrade <chemin> # rapport de différences projet / usine, en lecture seule
+pnpm factory:audit  # contrôles de l’usine hors tests
 ```
 
 ## Organisation
