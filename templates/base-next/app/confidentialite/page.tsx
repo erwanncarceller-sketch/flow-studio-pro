@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL } from "@/content/legal";
 
-export const metadata: Metadata = { title: "Confidentialité" };
+export const metadata: Metadata = { title: "Confidentialité", alternates: { canonical: "/confidentialite" } };
 
 export default function PrivacyPage() {
   return (
-    <main className="legal-page shell">
+    <main className="legal-page shell" id="contenu" tabIndex={-1}>
       <Link className="legal-page__back" href="/">← Retour à l’accueil</Link>
       <p className="eyebrow">Données personnelles</p>
       <h1>Confidentialité</h1>

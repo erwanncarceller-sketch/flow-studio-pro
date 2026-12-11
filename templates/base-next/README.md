@@ -12,6 +12,8 @@ pnpm dev
 
 Puis ouvrir <http://localhost:3000>.
 
+`pnpm check` inclut des tests de rendu (Playwright et axe-core à 360 px et 1440 px). `pnpm install` ne télécharge pas les navigateurs : exécuter une fois `pnpm exec playwright install chromium` (en CI : `pnpm exec playwright install --with-deps chromium`), ou définir `PLAYWRIGHT_CHANNEL=msedge` (ou `chrome`) pour utiliser un navigateur déjà installé.
+
 ## Personnaliser
 
 1. Compléter `PROJECT.md`.

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { SITE } from "@/content/site";
 
 const projectTypes = [
@@ -32,6 +32,7 @@ function value(formData: FormData, key: keyof typeof labelFor) {
 export function ProjectInquiryForm() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const needsGroup = useRef<HTMLDivElement>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,6 +42,7 @@ export function ProjectInquiryForm() {
     if (needs.length === 0) {
       setNotice("");
       setError("Choisissez au moins un besoin pour que nous puissions préparer le premier échange.");
+      needsGroup.current?.querySelector("input")?.focus();
       return;
     }
 
@@ -67,6 +69,7 @@ export function ProjectInquiryForm() {
   return (
     <form className="project-inquiry" onSubmit={handleSubmit}>
       <p className="project-inquiry__intro">Quelques réponses suffisent pour préparer un premier échange utile. Les éléments de marque et contenus détaillés seront demandés ensuite.</p>
+      <p className="project-inquiry__required-note">Les champs marqués d’un astérisque (*) sont obligatoires.</p>
 
       <fieldset>
         <legend>Vous</legend>
@@ -102,8 +105,8 @@ export function ProjectInquiryForm() {
           {labelFor.activity}<span aria-hidden="true"> *</span>
           <textarea name="activity" required rows={3} placeholder="Décrivez en quelques mots ce que vous proposez et à qui." />
         </label>
-        <div className="project-inquiry__choices" role="group" aria-labelledby="needs-label">
-          <span id="needs-label">De quoi avez-vous besoin ?<span aria-hidden="true"> *</span></span>
+        <div className="project-inquiry__choices" role="group" aria-labelledby="needs-label" aria-describedby={error ? "needs-error" : undefined} ref={needsGroup}>
+          <span id="needs-label">De quoi avez-vous besoin ?<span aria-hidden="true"> *</span><span className="sr-only"> (obligatoire, choisir au moins une option)</span></span>
           <div>
             {projectTypes.map((projectType) => (
               <label className="project-inquiry__choice" key={projectType}>
@@ -166,7 +169,7 @@ export function ProjectInquiryForm() {
         J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande. <a href="/confidentialite">Voir la politique de confidentialité</a>.
       </label>
 
-      {error ? <p className="project-inquiry__message project-inquiry__message--error" role="alert">{error}</p> : null}
+      {error ? <p className="project-inquiry__message project-inquiry__message--error" id="needs-error" role="alert">{error}</p> : null}
       {notice ? <p className="project-inquiry__message" role="status">{notice}</p> : null}
       <button className="button" type="submit">Préparer ma demande</button>
       <p className="project-inquiry__hint">N’envoyez jamais de mot de passe. Les accès seront demandés plus tard, par invitation sécurisée si nécessaire.</p>

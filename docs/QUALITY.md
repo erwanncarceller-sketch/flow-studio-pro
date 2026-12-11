@@ -16,6 +16,12 @@ Un site est prêt pour revue lorsque :
 - les animations respectent la réduction des mouvements ;
 - l’indexation reste désactivée tant que la publication n’est pas validée.
 
+## Tests de rendu et sécurité web
+- `pnpm check` d'un site généré exécute Playwright et axe-core à 360 px et 1440 px sur l'accueil, les pages légales et la 404. Aucune violation axe n'est admise (WCAG 2.2 AA).
+- Les navigateurs Playwright ne sont pas installés par `pnpm install`. En CI : `pnpm exec playwright install --with-deps chromium`. En local : `pnpm exec playwright install chromium`, ou `PLAYWRIGHT_CHANNEL=msedge` pour un navigateur déjà présent.
+- En-têtes servis par `next.config.ts` : CSP par allowlist (pas de nonce, qui imposerait un rendu dynamique ; `'unsafe-inline'` reste requis pour les scripts Next), HSTS, COOP, CORP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`. Toute intégration externe (média, mesure d'audience, carte) exige d'élargir la CSP explicitement. Le HSTS suppose un hébergement en HTTPS.
+- `robots.txt` interdit tout et `sitemap.xml` reste vide tant que `NEXT_PUBLIC_SITE_INDEXABLE` n'est pas `true`.
+- Assets : `public/ASSETS.md` consigne source et licence de chaque fichier.
 ## Performance
 
 - Server Components par défaut.
@@ -27,7 +33,9 @@ Un site est prêt pour revue lorsque :
 Les scores Lighthouse sont des mesures de diagnostic, pas une garantie contractuelle absolue. Les régressions doivent être comprises et documentées.
 
 ## Accessibilité
-
+- Cible : WCAG 2.2 niveau AA (la conformité RGAA complète reste à décider, voir le plan).
+- Lien d'évitement vers `#contenu` sur toutes les pages ; chaque `main` porte `id="contenu"`.
+- Erreurs de formulaire reliées au champ par `aria-describedby`, champs obligatoires indiqués visuellement et aux lecteurs d'écran.
 - Structure de titres logique et zones sémantiques.
 - Libellés explicites pour formulaires et boutons.
 - Focus visible, ordre logique et aucune zone clavier piégée.

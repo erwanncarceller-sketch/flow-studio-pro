@@ -20,6 +20,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm --dir templates/base-next install --frozen-lockfile
+      - name: Installer le navigateur des tests de rendu
+        run: pnpm --dir templates/base-next exec playwright install --with-deps chromium
       - run: pnpm template:audit
       - run: pnpm --dir templates/base-next check
       - name: Vérifier un site généré depuis un brief

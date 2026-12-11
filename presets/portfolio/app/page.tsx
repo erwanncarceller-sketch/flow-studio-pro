@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { SITE } from "@/content/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const projects = [
   { number: "01", title: "Projet manifeste", text: "Décrivez le contexte, votre rôle et le résultat obtenu." },
@@ -10,11 +13,11 @@ export default function HomePage() {
   return (
     <>
       <header className="site-header shell">
-        <a className="brand" href="#top" aria-label={`${SITE.name}, accueil`}>{SITE.name}</a>
+        <a className="brand" href="#contenu" aria-label={`${SITE.name}, accueil`}>{SITE.name}</a>
         <nav aria-label="Navigation principale"><a href="#projets">Projets</a></nav>
       </header>
 
-      <main id="top">
+      <main id="contenu" tabIndex={-1}>
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow">Portfolio — __PROJECT_NAME__</p>

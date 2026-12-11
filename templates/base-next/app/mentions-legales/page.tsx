@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LEGAL } from "@/content/legal";
 
-export const metadata: Metadata = { title: "Mentions légales" };
+export const metadata: Metadata = { title: "Mentions légales", alternates: { canonical: "/mentions-legales" } };
 
 export default function LegalNoticePage() {
   return (
-    <main className="legal-page shell">
+    <main className="legal-page shell" id="contenu" tabIndex={-1}>
       <Link className="legal-page__back" href="/">← Retour à l’accueil</Link>
       <p className="eyebrow">Informations légales</p>
       <h1>Mentions légales</h1>

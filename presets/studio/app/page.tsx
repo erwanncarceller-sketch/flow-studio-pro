@@ -1,5 +1,8 @@
 import { ProjectInquiryForm } from "@/app/components/project-inquiry-form";
+import type { Metadata } from "next";
 import { SITE } from "@/content/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const disciplines = [
   { title: "Stratégie", text: "Clarifiez ici le problème traité, le public et le parti pris du studio." },
@@ -17,7 +20,7 @@ export default function HomePage() {
   return (
     <>
       <header className="site-header shell">
-        <a className="brand" href="#top" aria-label={`${SITE.name}, accueil`}>{SITE.name}</a>
+        <a className="brand" href="#contenu" aria-label={`${SITE.name}, accueil`}>{SITE.name}</a>
         <nav aria-label="Navigation principale">
           <a href="#expertises">Expertises</a>
           <a href="#projets">Projets</a>
@@ -25,7 +28,7 @@ export default function HomePage() {
         </nav>
       </header>
 
-      <main id="top">
+      <main id="contenu" tabIndex={-1}>
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow">Studio indépendant · __PROJECT_NAME__</p>
