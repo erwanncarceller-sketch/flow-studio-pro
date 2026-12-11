@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* theme:start */
 :root {
   --background: #f5f2eb;
   --surface: #ffffff;
@@ -13,7 +14,9 @@
   --radius-sm: 0.5rem;
   --radius-lg: 1.25rem;
   --shadow: 0 1.25rem 4rem rgb(23 23 23 / 0.08);
+  --density: 1;
 }
+/* theme:end */
 
 * {
   box-sizing: border-box;
@@ -156,7 +159,7 @@ h2 {
 }
 
 .section {
-  padding-block: clamp(4rem, 10vw, 8rem);
+  padding-block: calc(clamp(4rem, 10vw, 8rem) * var(--density));
 }
 
 .section-heading {

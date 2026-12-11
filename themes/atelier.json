@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "atelier",
+  "name": "Atelier",
+  "description": "Prune et lavande, grands rayons, espacement généreux pour portfolios et studios.",
+  "colors": {
+    "background": "#f4f1f8",
+    "surface": "#ffffff",
+    "text": "#1d1530",
+    "muted": "#5e5473",
+    "primary": "#5b2a86",
+    "primaryContrast": "#ffffff",
+    "border": "#d9d0e6"
+  },
+  "typography": {
+    "sans": "'Gill Sans', 'Trebuchet MS', Calibri, sans-serif",
+    "display": "Georgia, 'Times New Roman', serif"
+  },
+  "shape": {
+    "radiusSmall": "1rem",
+    "radiusLarge": "2rem",
+    "shadow": "0 1.25rem 4rem rgb(91 42 134 / 0.14)"
+  },
+  "density": 1.2
+}
+

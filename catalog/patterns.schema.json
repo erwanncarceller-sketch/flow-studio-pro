@@ -20,7 +20,22 @@
           "showroomAnchor": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
           "selector": { "type": "string", "minLength": 3 },
           "dependencies": { "type": "array", "items": { "type": "string" } },
-          "reducedMotion": { "type": "string", "minLength": 10 }
+          "reducedMotion": { "type": "string", "minLength": 10 },
+          "evidence": {
+            "description": "Preuves du statut, exigées pour tested et stable (voir docs/QUALITY.md). Chaque entrée porte soit ref (fichier du dépôt), soit notApplicable (raison).",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind"],
+              "additionalProperties": false,
+              "properties": {
+                "kind": { "enum": ["keyboard", "reduced-motion", "contrast", "js-weight", "automated-test"] },
+                "ref": { "type": "string", "minLength": 1 },
+                "notApplicable": { "type": "string", "minLength": 20 }
+              },
+              "oneOf": [{ "required": ["ref"] }, { "required": ["notApplicable"] }]
+            }
+          }
         }
       }
     }

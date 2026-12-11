@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 
+import { existsSync } from "node:fs";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
+import { checkPatternEvidence } from "./lib/evidence.mjs";
 import { factoryRoot } from "./lib/factory-core.mjs";
 
 const allowedTypes = new Set(["template", "preset", "pattern", "integration", "skill", "archive"]);
@@ -59,6 +61,14 @@ async function main() {
     }
   }
 
+  const debtPath = path.join(factoryRoot, "catalog/patterns-without-evidence.json");
+  const debtCatalog = JSON.parse(await readFile(debtPath, "utf8"));
+  if (debtCatalog.schemaVersion !== 1 || !Array.isArray(debtCatalog.ids) || debtCatalog.ids.some((id) => typeof id !== "string")) {
+    errors.push("structure de la liste « sans preuve connue » invalide");
+  } else if (Array.isArray(patternsCatalog.patterns)) {
+    const fileExists = (relative) => existsSync(path.join(factoryRoot, relative));
+    errors.push(...checkPatternEvidence(patternsCatalog.patterns, debtCatalog.ids, fileExists));
+  }
   const promotableIds = new Set([
     ...catalog.assets.map((asset) => asset.id),
     ...(patternsCatalog.patterns ?? []).map((pattern) => pattern.id),

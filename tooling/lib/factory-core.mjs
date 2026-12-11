@@ -3,6 +3,7 @@ import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises"
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runCommand } from "./run-command.mjs";
+import { applyThemeToBranding, applyThemeToCss, loadTheme } from "./themes.mjs";
 
 const moduleDirectory = path.dirname(fileURLToPath(import.meta.url));
 export const factoryRoot = path.resolve(moduleDirectory, "../..");
@@ -169,9 +170,10 @@ export async function createProject({ slug, name, preset, target, initializeGit,
   };
 
   const files = await renderFiles({ preset: selectedPreset, tokens });
-  const branding = JSON.parse(files.get("branding.json").toString("utf8"));
-  branding.theme = selectedTheme;
+  const themeDefinition = await loadTheme(selectedTheme);
+  const branding = applyThemeToBranding(JSON.parse(files.get("branding.json").toString("utf8")), themeDefinition);
   files.set("branding.json", Buffer.from(`${JSON.stringify(branding, null, 2)}\n`, "utf8"));
+  files.set("app/globals.css", Buffer.from(applyThemeToCss(files.get("app/globals.css").toString("utf8"), themeDefinition), "utf8"));
   if (brief) {
     files.set("PROJECT.md", Buffer.concat([files.get("PROJECT.md"), Buffer.from(briefSection(brief), "utf8")]));
   }

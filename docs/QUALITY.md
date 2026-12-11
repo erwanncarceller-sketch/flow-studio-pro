@@ -42,6 +42,20 @@ Les scores Lighthouse sont des mesures de diagnostic, pas une garantie contractu
 - Toute nouvelle intégration (mesure d’audience, média distant, carte, publicité, formulaire ou CRM) déclenche une nouvelle revue des traitements, des traceurs et des textes légaux.
 - Le modèle fournit une structure et des champs à confirmer ; il ne constitue pas un avis juridique et ne garantit pas à lui seul la conformité d’un projet.
 
+## Maturité des patterns
+Le statut d'un pattern de `catalog/patterns.json` se justifie par le champ `evidence`, vérifié par `pnpm catalog:check`. Chaque preuve est `{ "kind", "ref" }` (fichier existant du dépôt) ou `{ "kind", "notApplicable" }` avec une raison d'au moins 20 caractères.
+
+| Statut | Exigence |
+| --- | --- |
+| `quarantined` | Référence uniquement, aucune preuve exigée. |
+| `experimental` | Entrée complète du catalogue avec son repli `reducedMotion`. Aucune preuve exigée, aucune dépendance de production. |
+| `tested` | Preuves `automated-test`, `keyboard` (usage au clavier, focus visible) et `reduced-motion` (comportement sous `prefers-reduced-motion`). |
+| `stable` | Les preuves de `tested`, plus `contrast` (AA, 4,5:1) et `js-weight` (poids JavaScript mesuré et documenté). |
+
+Les patterns antérieurs au contrat sont listés dans `catalog/patterns-without-evidence.json` (« sans preuve connue »). Leur statut affiché reste inchangé tant que l'utilisateur n'a pas validé leur reclassification. La liste ne peut que diminuer : un nouveau pattern `tested` ou `stable` sans preuve fait échouer le contrôle, et un pattern de la liste qui reçoit ses preuves doit en être retiré.
+
+## Thèmes
+Chaque thème de `themes/` passe `pnpm theme:check` : contraste AA des paires superposées, thème `default` identique au gabarit. Voir `themes/README.md`.
 ## Revue
 
 Une revue porte d’abord sur les défauts, risques et régressions. Elle sépare les problèmes bloquants, importants et esthétiques. Une vérification non exécutée doit être mentionnée comme telle.

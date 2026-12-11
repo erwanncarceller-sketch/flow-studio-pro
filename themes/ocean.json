@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "ocean",
+  "name": "Océan",
+  "description": "Bleu marine net sur fond froid, polices système sans empattement, ombres bleutées.",
+  "colors": {
+    "background": "#eef4f8",
+    "surface": "#ffffff",
+    "text": "#0f1f2e",
+    "muted": "#4a5b6b",
+    "primary": "#0b4f7c",
+    "primaryContrast": "#ffffff",
+    "border": "#cddae5"
+  },
+  "typography": {
+    "sans": "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif",
+    "display": "'Trebuchet MS', 'Segoe UI', system-ui, sans-serif"
+  },
+  "shape": {
+    "radiusSmall": "0.75rem",
+    "radiusLarge": "1.5rem",
+    "shadow": "0 1rem 3rem rgb(11 79 124 / 0.12)"
+  },
+  "density": 1
+}
+

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "editorial",
+  "name": "Éditorial",
+  "description": "Sobre et typographique : papier blanc cassé, graphite, angles presque droits, sans ombre.",
+  "colors": {
+    "background": "#fafaf7",
+    "surface": "#ffffff",
+    "text": "#111111",
+    "muted": "#595959",
+    "primary": "#1a1a1a",
+    "primaryContrast": "#ffffff",
+    "border": "#d4d4d0"
+  },
+  "typography": {
+    "sans": "Arial, Helvetica, sans-serif",
+    "display": "Georgia, 'Times New Roman', serif"
+  },
+  "shape": {
+    "radiusSmall": "0.125rem",
+    "radiusLarge": "0.25rem",
+    "shadow": "none"
+  },
+  "density": 0.9
+}
+

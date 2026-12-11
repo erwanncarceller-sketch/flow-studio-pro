@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thème FlowStudioPro",
+  "description": "Validation réelle et contrôle de contraste AA : tooling/lib/themes.mjs, lancés par `pnpm theme:check`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "description", "colors", "typography", "shape", "density"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "description": "Identique au nom du fichier." },
+    "name": { "type": "string", "minLength": 2 },
+    "description": { "type": "string", "minLength": 20 },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["background", "surface", "text", "muted", "primary", "primaryContrast", "border"],
+      "patternProperties": { "^(background|surface|text|muted|primary|primaryContrast|border)$": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sans", "display"],
+      "properties": { "sans": { "type": "string" }, "display": { "type": "string" } }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["radiusSmall", "radiusLarge", "shadow"],
+      "properties": {
+        "radiusSmall": { "type": "string", "pattern": "^\\d+(\\.\\d+)?(rem|px)$" },
+        "radiusLarge": { "type": "string", "pattern": "^\\d+(\\.\\d+)?(rem|px)$" },
+        "shadow": { "type": "string" }
+      }
+    },
+    "density": { "type": "number", "minimum": 0.75, "maximum": 1.5, "description": "Multiplie l'espacement vertical des sections." }
+  }
+}

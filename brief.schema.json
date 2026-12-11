@@ -13,7 +13,7 @@
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "description": "Déduit du nom si absent." },
     "siteType": { "enum": ["page-simple", "vitrine", "portfolio", "agence"], "description": "page-simple → minimal, vitrine → marketing, portfolio → portfolio, agence → studio." },
     "language": { "enum": ["fr"], "default": "fr" },
-    "theme": { "type": "string", "default": "default", "description": "Identifiant d’un thème disponible. Limite actuelle : seul « default » existe et aucun fichier du gabarit ne lit encore cette valeur." },
+    "theme": { "type": "string", "default": "default", "description": "Identifiant d’un thème du dossier themes/ (default, editorial, ocean, terracotta, atelier, contraste). Appliqué à branding.json et aux tokens de app/globals.css." },
     "pages": {
       "description": "Limite actuelle : les pages deviennent une liste à cocher dans PROJECT.md ; aucune route n’est générée.",
       "type": "array",

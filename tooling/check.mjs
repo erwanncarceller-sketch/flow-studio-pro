@@ -12,6 +12,7 @@ const testFiles = readdirSync(testDirectory)
 
 const failures = runSteps([
   ["catalogue", [path.join(factoryRoot, "tooling/catalog-check.mjs")]],
+  ["thèmes", [path.join(factoryRoot, "tooling/theme-check.mjs")]],
   ["skills", [path.join(factoryRoot, "tooling/skill-check.mjs")]],
   ["sécurité", [path.join(factoryRoot, "tooling/security-check.mjs")]],
   ["tests", ["--test", ...testFiles]]

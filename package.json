@@ -22,6 +22,7 @@
     "github:check": "node tooling/github-publish.mjs check",
     "doctor": "node tooling/doctor.mjs",
     "catalog:check": "node tooling/catalog-check.mjs",
+    "theme:check": "node tooling/theme-check.mjs",
     "security:check": "node tooling/security-check.mjs",
     "skills:check": "node tooling/skill-check.mjs",
     "template:audit": "pnpm --dir templates/base-next audit --prod --audit-level high",

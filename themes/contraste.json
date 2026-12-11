@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "contraste",
+  "name": "Contraste élevé",
+  "description": "Noir sur blanc, bordures marquées, sans ombre : lisibilité maximale.",
+  "colors": {
+    "background": "#ffffff",
+    "surface": "#ffffff",
+    "text": "#000000",
+    "muted": "#3d3d3d",
+    "primary": "#000000",
+    "primaryContrast": "#ffffff",
+    "border": "#767676"
+  },
+  "typography": {
+    "sans": "Arial, Helvetica, sans-serif",
+    "display": "Arial, Helvetica, sans-serif"
+  },
+  "shape": {
+    "radiusSmall": "0.25rem",
+    "radiusLarge": "0.5rem",
+    "shadow": "none"
+  },
+  "density": 1
+}
+
