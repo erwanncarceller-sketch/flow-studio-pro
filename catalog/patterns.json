@@ -4,7 +4,7 @@
     {
       "id": "navigation-editorial",
       "category": "navigation",
-      "status": "stable",
+      "status": "experimental",
       "title": "Barre éditoriale",
       "description": "Logo à gauche, index de pages à droite et soulignement actif discret.",
       "showroomAnchor": "navigation",
@@ -19,7 +19,7 @@
     {
       "id": "navigation-liquid-glass",
       "category": "navigation",
-      "status": "stable",
+      "status": "experimental",
       "title": "Barre liquid glass",
       "description": "Navigation flottante à transparence réelle, avec diffusion, reflet spéculaire et arrière-plan optiquement flouté pour les héros photo ou vidéo.",
       "showroomAnchor": "navigation",
@@ -30,7 +30,7 @@
     {
       "id": "navigation-morphing-wordmark",
       "category": "navigation",
-      "status": "stable",
+      "status": "experimental",
       "title": "Identité contractile",
       "description": "Le nom complet se resserre vers un monogramme lorsque la page avance.",
       "showroomAnchor": "navigation",
@@ -41,7 +41,7 @@
     {
       "id": "navigation-side-rail",
       "category": "navigation",
-      "status": "stable",
+      "status": "experimental",
       "title": "Rail de navigation latéral",
       "description": "Index vertical compact qui révèle ses libellés au survol ou lorsque le clavier entre dans le rail.",
       "showroomAnchor": "navigation",
@@ -52,7 +52,7 @@
     {
       "id": "navigation-fullscreen-overlay",
       "category": "navigation",
-      "status": "stable",
+      "status": "experimental",
       "title": "Navigation plein cadre",
       "description": "Menu éditorial qui couvre progressivement le contenu tout en conservant un bouton de fermeture explicite.",
       "showroomAnchor": "navigation",
@@ -63,7 +63,7 @@
     {
       "id": "navigation-floating-dock",
       "category": "navigation",
-      "status": "stable",
+      "status": "experimental",
       "title": "Dock de navigation flottant",
       "description": "Dock compact pour interfaces visuelles dont les destinations s’agrandissent au survol et au focus.",
       "showroomAnchor": "navigation",
@@ -74,7 +74,7 @@
     {
       "id": "navigation-preview-index",
       "category": "navigation",
-      "status": "tested",
+      "status": "experimental",
       "title": "Index de navigation à aperçu",
       "description": "Liste numérotée qui transforme son fond et révèle une métadonnée au survol ou au focus clavier.",
       "showroomAnchor": "navigation",
@@ -85,7 +85,7 @@
     {
       "id": "navigation-progress-spine",
       "category": "navigation",
-      "status": "tested",
+      "status": "experimental",
       "title": "Colonne de progression verticale",
       "description": "Navigation verticale dont la ligne active représente la progression réelle du visiteur dans la page.",
       "showroomAnchor": "navigation",
@@ -96,7 +96,7 @@
     {
       "id": "navigation-corner-frame",
       "category": "navigation",
-      "status": "stable",
+      "status": "experimental",
       "title": "Navigation cadrée aux quatre coins",
       "description": "Système minimal qui place identité et accès dans les angles afin de préserver un grand centre visuel.",
       "showroomAnchor": "navigation",
@@ -107,7 +107,7 @@
     {
       "id": "buttons-core",
       "category": "button",
-      "status": "stable",
+      "status": "experimental",
       "title": "Système de boutons",
       "description": "Variantes pleine, contour, balayage, verre et lien directionnel avec focus visible.",
       "showroomAnchor": "buttons",
@@ -122,7 +122,7 @@
     {
       "id": "button-magnetic",
       "category": "button",
-      "status": "stable",
+      "status": "experimental",
       "title": "Bouton à attraction magnétique",
       "description": "Action circulaire qui suit légèrement la position du pointeur avant de revenir à son origine.",
       "showroomAnchor": "buttons",
@@ -133,7 +133,7 @@
     {
       "id": "button-orbit",
       "category": "button",
-      "status": "stable",
+      "status": "experimental",
       "title": "Bouton à orbite directionnelle",
       "description": "Action circulaire accompagnée d’un repère lumineux qui tourne lorsque le visiteur manifeste son intention.",
       "showroomAnchor": "buttons",
@@ -144,7 +144,7 @@
     {
       "id": "button-bracket-link",
       "category": "button",
-      "status": "stable",
+      "status": "experimental",
       "title": "Lien typographique entre crochets",
       "description": "Lien éditorial dont les crochets se resserrent pour signaler une action sans ajouter de surface pleine.",
       "showroomAnchor": "buttons",
@@ -155,7 +155,7 @@
     {
       "id": "button-liquid-fill",
       "category": "button",
-      "status": "stable",
+      "status": "experimental",
       "title": "Bouton à remplissage liquide",
       "description": "Action circulaire dans laquelle une forme organique remonte progressivement au survol ou au focus.",
       "showroomAnchor": "buttons",
@@ -166,7 +166,7 @@
     {
       "id": "button-split-gate",
       "category": "button",
-      "status": "stable",
+      "status": "experimental",
       "title": "Bouton à porte scindée",
       "description": "Deux panneaux s’écartent en directions opposées pour révéler le libellé final de la destination.",
       "showroomAnchor": "buttons",
@@ -177,7 +177,7 @@
     {
       "id": "button-project-peek",
       "category": "button",
-      "status": "tested",
+      "status": "experimental",
       "title": "Lien avec aperçu de projet",
       "description": "Lien éditorial qui fait apparaître une petite carte média avant l’ouverture de la destination.",
       "showroomAnchor": "buttons",
@@ -188,7 +188,7 @@
     {
       "id": "scroll-reveal",
       "category": "motion",
-      "status": "stable",
+      "status": "experimental",
       "title": "Révélation au scroll",
       "description": "Apparition progressive d’un bloc quand il entre dans le viewport.",
       "showroomAnchor": "motion",
@@ -199,7 +199,7 @@
     {
       "id": "split-wordmark",
       "category": "motion",
-      "status": "stable",
+      "status": "experimental",
       "title": "Mot scindé en tranches",
       "description": "Deux moitiés horizontales d’un mot se déplacent en directions opposées sans casser les lettres.",
       "showroomAnchor": "motion",
@@ -210,7 +210,7 @@
     {
       "id": "cinematic-scroll-frame",
       "category": "motion",
-      "status": "tested",
+      "status": "experimental",
       "title": "Cadre cinématique",
       "description": "Un visuel plein écran se resserre progressivement pour révéler la page autour.",
       "showroomAnchor": "motion",
@@ -221,7 +221,7 @@
     {
       "id": "opposed-photo-wall",
       "category": "motion",
-      "status": "tested",
+      "status": "experimental",
       "title": "Murs d’images opposés",
       "description": "Plusieurs rangées d’images se déplacent dans des directions alternées au scroll.",
       "showroomAnchor": "motion",
@@ -232,7 +232,7 @@
     {
       "id": "cursor-spotlight",
       "category": "motion",
-      "status": "tested",
+      "status": "experimental",
       "title": "Projecteur piloté par le pointeur",
       "description": "Éclairage local qui accompagne le pointeur pour révéler une texture ou une information dans l’obscurité.",
       "showroomAnchor": "motion",
@@ -243,7 +243,7 @@
     {
       "id": "kinetic-marquee",
       "category": "motion",
-      "status": "stable",
+      "status": "experimental",
       "title": "Ruban typographique cinétique",
       "description": "Ruban continu qui ralentit au survol et se met en pause lorsque son contenu reçoit le focus.",
       "showroomAnchor": "motion",
@@ -254,7 +254,7 @@
     {
       "id": "perspective-tilt",
       "category": "motion",
-      "status": "tested",
+      "status": "experimental",
       "title": "Carte inclinée en profondeur",
       "description": "Carte en perspective qui s’oriente doucement vers le pointeur et revient à plat à la sortie.",
       "showroomAnchor": "motion",
@@ -265,7 +265,7 @@
     {
       "id": "curtain-media-reveal",
       "category": "motion",
-      "status": "stable",
+      "status": "experimental",
       "title": "Révélation média par rideaux",
       "description": "Deux panneaux quittent le centre au scroll, au survol ou au focus pour découvrir le contenu visuel.",
       "showroomAnchor": "motion",
@@ -276,7 +276,7 @@
     {
       "id": "kinetic-section-counter",
       "category": "motion",
-      "status": "tested",
+      "status": "experimental",
       "title": "Compteur cinétique de chapitre",
       "description": "Numéro de section qui déroule ses valeurs verticalement à chaque activation par le visiteur.",
       "showroomAnchor": "motion",
@@ -287,7 +287,7 @@
     {
       "id": "cursor-repulsion-grid",
       "category": "motion",
-      "status": "tested",
+      "status": "experimental",
       "title": "Grille à répulsion du pointeur",
       "description": "Modules élastiques qui s’écartent localement autour du pointeur puis reviennent à leur position initiale.",
       "showroomAnchor": "motion",
@@ -298,7 +298,7 @@
     {
       "id": "horizontal-snap-gallery",
       "category": "gallery",
-      "status": "stable",
+      "status": "experimental",
       "title": "Galerie horizontale snap",
       "description": "Galerie tactile avec défilement horizontal et points d’arrêt accessibles.",
       "showroomAnchor": "galleries",
@@ -309,7 +309,7 @@
     {
       "id": "immersive-architecture-gallery",
       "category": "gallery",
-      "status": "tested",
+      "status": "experimental",
       "title": "Visite de galerie 3D jouable",
       "description": "Salle WebGL avec couloir, cadres éclairés, déplacement clavier, lumière au pointeur et œuvres remplaçables localement.",
       "showroomAnchor": "galleries",
@@ -322,7 +322,7 @@
     {
       "id": "illuminated-exhibition-wall",
       "category": "gallery",
-      "status": "stable",
+      "status": "experimental",
       "title": "Mur d’exposition éclairé",
       "description": "Cimaise lumineuse dont les cadres peuvent recevoir les images locales choisies par le visiteur.",
       "showroomAnchor": "galleries",
@@ -333,7 +333,7 @@
     {
       "id": "gallery-focus-strip",
       "category": "gallery",
-      "status": "stable",
+      "status": "experimental",
       "title": "Galerie à focale variable",
       "description": "Suite de panneaux qui redistribuent leur largeur pour donner la priorité au projet survolé ou sélectionné.",
       "showroomAnchor": "galleries",
@@ -344,7 +344,7 @@
     {
       "id": "editorial-mosaic-gallery",
       "category": "gallery",
-      "status": "stable",
+      "status": "experimental",
       "title": "Mosaïque de projets éditoriale",
       "description": "Composition en grille asymétrique où chaque vignette révèle son numéro et son titre au survol ou au focus.",
       "showroomAnchor": "galleries",
@@ -355,7 +355,7 @@
     {
       "id": "stacked-project-deck",
       "category": "gallery",
-      "status": "stable",
+      "status": "experimental",
       "title": "Deck de projets empilés",
       "description": "Trois cartes superposées se distribuent comme un jeu lorsque la galerie reçoit le survol ou le focus.",
       "showroomAnchor": "galleries",
@@ -366,7 +366,7 @@
     {
       "id": "cinema-filmstrip-gallery",
       "category": "gallery",
-      "status": "tested",
+      "status": "experimental",
       "title": "Galerie en pellicule cinématique",
       "description": "Bande de projets continue qui ralentit au survol et se met en pause lorsqu’elle reçoit le focus.",
       "showroomAnchor": "galleries",
@@ -377,7 +377,7 @@
     {
       "id": "before-after-gallery",
       "category": "gallery",
-      "status": "stable",
+      "status": "experimental",
       "title": "Comparateur de projet avant après",
       "description": "Curseur accessible qui compare deux états d’un projet architectural, de la conception à la réalisation.",
       "showroomAnchor": "galleries",
