@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "service-local",
+  "description": "Site de commerce ou de service de proximité : accueil, prestations, horaires et accès, contact avec coordonnées.",
+  "theme": "terracotta",
+  "pages": [
+    {
+      "route": "/",
+      "label": "Accueil",
+      "title": "Votre service de proximité",
+      "description": "Ce que propose l’établissement, ses horaires du jour et les moyens de le joindre ou de venir, en un coup d’œil sur mobile.",
+      "nav": false,
+      "sections": ["prestations-phares", "infos-pratiques"]
+    },
+    {
+      "route": "/services",
+      "label": "Services",
+      "title": "Services et prestations",
+      "description": "Le détail des prestations proposées, la zone desservie et les réponses aux questions posées le plus souvent par les clients.",
+      "nav": true,
+      "sections": ["prestations", "zone", "questions"]
+    },
+    {
+      "route": "/horaires",
+      "label": "Horaires et accès",
+      "title": "Horaires et accès",
+      "description": "Les horaires d’ouverture jour par jour, les fermetures exceptionnelles, l’adresse et les moyens d’accès à l’établissement.",
+      "nav": true,
+      "sections": ["horaires", "acces"]
+    },
+    {
+      "route": "/contact",
+      "label": "Contact",
+      "title": "Contacter l’établissement",
+      "description": "Téléphone, e-mail, adresse et formulaire de demande : choisissez le moyen le plus simple pour joindre l’établissement.",
+      "nav": true,
+      "sections": ["coordonnees", "demande"]
+    }
+  ],
+  "patterns": ["navigation-editorial", "hero-split", "section-block", "card-grid", "faq-accordion"],
+  "dependencies": [],
+  "maturity": {
+    "status": "tested",
+    "justification": "Génération et pnpm check (e2e dont axe WCAG 2.2 AA sur chaque page, navigation, 404, métadonnées, horaires et coordonnées) exécutés hors de l’usine ; patterns du lot 7 encore experimental et informations pratiques à compléter par projet : pas stable."
+  }
+}

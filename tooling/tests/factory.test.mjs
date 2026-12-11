@@ -267,6 +267,24 @@ test("le next.config.ts du preset blog reprend celui du gabarit", async () => {
     .replace(/export default nextConfig;\n$/, "");
   assert.ok(blog.startsWith(expected), "presets/blog/next.config.ts a divergé de templates/base-next/next.config.ts");
 });
+test("le content/site.ts du preset service-local reprend celui du gabarit et reste bloqué par release:check", async () => {
+  const base = (await readFile(path.join(factoryRoot, "templates/base-next/content/site.ts"), "utf8")).replace(/\r\n/g, "\n");
+  const local = (await readFile(path.join(factoryRoot, "presets/service-local/content/site.ts"), "utf8")).replace(/\r\n/g, "\n");
+  assert.ok(local.startsWith(base), "presets/service-local/content/site.ts a divergé de templates/base-next/content/site.ts");
+  assert.match(local, /export const BUSINESS/);
+  assert.match(local, /À compléter/);
+  const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
+  const destination = path.join(temporaryRoot, "boulangerie");
+  try {
+    await createProject({ slug: "boulangerie", name: "Boulangerie", preset: "service-local", target: destination, initializeGit: false });
+    const site = await readFile(path.join(destination, "content/site.ts"), "utf8");
+    assert.match(site, /name: "Boulangerie"/);
+    assert.match(site, /hours: \[/);
+    await access(path.join(destination, "app/components/opening-hours.tsx"));
+  } finally {
+    await rm(temporaryRoot, { recursive: true, force: true });
+  }
+});
 test("minimal reste un gabarit nu : ni dossier, ni pages, ni patterns", async () => {
   const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
   const destination = path.join(temporaryRoot, "nu");

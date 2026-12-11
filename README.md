@@ -85,6 +85,7 @@ GitHub CLI doit être connecté une fois avec `gh auth login`. Aucun dépôt pub
 | `portfolio` | indépendant, studio, créatif | 4 pages (accueil, projets, à propos, contact), thème editorial et socle légal |
 | `studio` | agence, architecture, design, collectif | 5 pages (accueil, expertises, projets, méthode, contact), thème atelier et socle légal |
 | `blog` | blog, magazine, éditorial | accueil, articles et à propos, articles MDX, flux RSS et sitemap, thème editorial (experimental : dépendances MDX à valider) |
+| `service-local` | commerce, artisan, cabinet de proximité | 4 pages (accueil, services, horaires et accès, contact), tableau d’horaires et coordonnées, thème terracotta |
 
 Manifeste `preset.json`, thème par défaut et patterns installés : `docs/PRESETS.md`.
 

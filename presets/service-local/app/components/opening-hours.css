@@ -1,0 +1,37 @@
+.opening-hours {
+  width: 100%;
+  max-width: 36rem;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+}
+.opening-hours caption {
+  margin-bottom: 0.75rem;
+  text-align: left;
+  font-weight: 700;
+}
+.opening-hours th,
+.opening-hours td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.opening-hours thead th {
+  color: var(--muted);
+  font-size: 0.875rem;
+}/* Mise en page horaires + coordonnées de l'accueil : deux colonnes au-delà de 48rem. */
+.local-columns {
+  display: grid;
+  gap: 2rem;
+}
+.local-columns a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (min-width: 48rem) {
+  .local-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,21 @@
+.contact-details {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+.contact-details dt {
+  font-weight: 700;
+}
+.contact-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.contact-details address {
+  font-style: normal;
+}
+.contact-details a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

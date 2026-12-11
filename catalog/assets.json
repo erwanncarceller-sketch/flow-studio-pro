@@ -45,6 +45,13 @@
       "description": "Blog éditorial de 3 pages et articles MDX (accueil, articles, à propos), flux RSS, sitemap et thème editorial ; ajoute 4 paquets MDX épinglés, à valider."
     },
     {
+      "id": "preset-service-local",
+      "type": "preset",
+      "path": "presets/service-local",
+      "status": "tested",
+      "description": "Site de commerce ou service de proximité de 4 pages (accueil, services, horaires et accès, contact) en thème terracotta, avec tableau d’horaires, coordonnées et formulaire."
+    },
+    {
       "id": "visual-showroom",
       "type": "pattern",
       "path": "showroom",
