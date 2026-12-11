@@ -1,0 +1,35 @@
+.pat-state {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  max-width: 36rem;
+  margin: 2rem auto;
+  padding: 2rem;
+  border: 1px dashed var(--border, #d9d5cc);
+  border-radius: var(--radius-lg, 1.25rem);
+  background: var(--surface, #ffffff);
+  animation: pat-state-in 0.4s ease both;
+}
+.pat-state--error {
+  border-style: solid;
+  border-color: var(--primary, #215c4c);
+}
+.pat-state h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.pat-state p {
+  margin: 0;
+  color: var(--muted, #66645f);
+}
+@keyframes pat-state-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pat-state {
+    animation: none;
+  }
+}

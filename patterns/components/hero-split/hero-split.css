@@ -1,0 +1,52 @@
+.pat-hero {
+  display: grid;
+  gap: 2rem 4rem;
+  align-items: center;
+  padding: clamp(2rem, 8vw, 6rem) clamp(1rem, 4vw, 3rem);
+}
+@media (min-width: 56rem) {
+  .pat-hero:has(.pat-hero__image) {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+.pat-hero__eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--muted, #66645f);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pat-hero h1 {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: 1.05;
+}
+.pat-hero__lead {
+  max-width: 38rem;
+  color: var(--muted, #66645f);
+  font-size: 1.15rem;
+}
+.pat-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.pat-hero__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg, 1.25rem);
+  animation: pat-hero-in 0.6s ease both;
+}
+@keyframes pat-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pat-hero__image {
+    animation: none;
+  }
+}

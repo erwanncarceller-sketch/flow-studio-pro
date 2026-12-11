@@ -1,0 +1,41 @@
+.pat-testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pat-testimonial {
+  height: 100%;
+  margin: 0;
+  padding: 1.5rem;
+  border-left: 4px solid var(--primary, #215c4c);
+  background: var(--surface, #ffffff);
+  border-radius: 0 var(--radius-lg, 1.25rem) var(--radius-lg, 1.25rem) 0;
+  animation: pat-testimonial-in 0.5s ease both;
+}
+.pat-testimonial blockquote {
+  margin: 0 0 1rem;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.15rem;
+}
+.pat-testimonial figcaption {
+  display: flex;
+  flex-direction: column;
+}
+.pat-testimonial figcaption span {
+  color: var(--muted, #66645f);
+  font-size: 0.9rem;
+}
+@keyframes pat-testimonial-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pat-testimonial {
+    animation: none;
+  }
+}

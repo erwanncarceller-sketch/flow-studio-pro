@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { checkPatternEvidence } from "./lib/evidence.mjs";
+import { checkPatternInstall } from "./lib/pattern-install.mjs";
 import { factoryRoot } from "./lib/factory-core.mjs";
 
 const allowedTypes = new Set(["template", "preset", "pattern", "integration", "skill", "archive"]);
@@ -41,7 +42,7 @@ async function main() {
     }
   }
 
-  const patternCategories = new Set(["navigation", "button", "motion", "gallery"]);
+  const patternCategories = new Set(["navigation", "button", "motion", "gallery", "hero", "section", "card", "faq", "pricing", "testimonial", "footer", "state"]);
   const patternIds = new Set();
   if (patternsCatalog.schemaVersion !== 1 || !Array.isArray(patternsCatalog.patterns)) {
     errors.push("structure du catalogue de patterns invalide");
@@ -58,6 +59,7 @@ async function main() {
       if (typeof pattern.selector !== "string" || pattern.selector.length < 3) errors.push(`sélecteur absent pour ${pattern.id}`);
       if (!Array.isArray(pattern.dependencies)) errors.push(`dépendances invalides pour ${pattern.id}`);
       if (typeof pattern.reducedMotion !== "string" || pattern.reducedMotion.length < 10) errors.push(`fallback mouvement absent pour ${pattern.id}`);
+      if (pattern.install !== undefined) errors.push(...(await checkPatternInstall(pattern, patternsCatalog.patterns, factoryRoot)));
     }
   }
 

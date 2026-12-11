@@ -12,18 +12,20 @@ test("le showroom expose les catégories et tous les patterns", async () => {
   for (const anchor of ["navigation", "buttons", "motion", "galleries", "catalog"]) {
     assert.match(html, new RegExp(`id="${anchor}"`));
   }
-  for (const pattern of catalog.patterns) {
+  // Les patterns structurels installables (lot 7) rejoignent le showroom au lot 9.
+  const legacy = catalog.patterns.filter((pattern) => ["navigation", "button", "motion", "gallery"].includes(pattern.category));
+  for (const pattern of legacy) {
     assert.match(html, new RegExp(`data-pattern="${pattern.id}"`));
   }
-  assert.equal(catalog.patterns.length, 34);
+  assert.equal(legacy.length, 34);
   const minimums = { navigation: 9, button: 7, motion: 10, gallery: 8 };
   for (const [category, minimum] of Object.entries(minimums)) {
     assert.ok(catalog.patterns.filter((pattern) => pattern.category === category).length >= minimum);
   }
   assert.equal(catalog.patterns.find((pattern) => pattern.id === "immersive-architecture-gallery")?.status, "tested");
-  assert.equal(catalog.patterns.some((pattern) => pattern.status === "experimental"), false);
+  assert.equal(legacy.some((pattern) => pattern.status === "experimental"), false);
   const htmlPatternIds = [...html.matchAll(/data-pattern="([a-z0-9-]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(htmlPatternIds.sort(), catalog.patterns.map((pattern) => pattern.id).sort());
+  assert.deepEqual(htmlPatternIds.sort(), legacy.map((pattern) => pattern.id).sort());
   assert.doesNotMatch(html, /Voar|Legrain|Remy|Rémy/i);
 });
 
@@ -66,7 +68,7 @@ test("chaque sélecteur du catalogue existe dans les fichiers de patterns et le 
   const html = await readFile(path.join(factoryRoot, "showroom/index.html"), "utf8");
   const sources = (await Promise.all(["patterns/pattern-library.css", "patterns/pattern-library.js"]
     .map((file) => readFile(path.join(factoryRoot, file), "utf8")))).join("\n");
-  for (const pattern of catalog.patterns) {
+  for (const pattern of catalog.patterns.filter((item) => ["navigation", "button", "motion", "gallery"].includes(item.category))) {
     const token = pattern.selector.replace(/^\./, "").replace(/^\[(.+)\]$/, "$1");
     assert.ok(sources.includes(token), `${pattern.id} : ${pattern.selector} absent de patterns/`);
     assert.ok(html.includes(token), `${pattern.id} : ${pattern.selector} absent du showroom`);

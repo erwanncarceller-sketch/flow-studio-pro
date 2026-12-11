@@ -1,0 +1,47 @@
+.pat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pat-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border, #d9d5cc);
+  border-radius: var(--radius-lg, 1.25rem);
+  background: var(--surface, #ffffff);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.pat-card:hover,
+.pat-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow, 0 1.25rem 4rem rgb(23 23 23 / 0.08));
+}
+.pat-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+.pat-card p {
+  color: var(--muted, #66645f);
+}
+.pat-card__link {
+  font-weight: 600;
+}
+.pat-cards .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pat-card {
+    transition: none;
+  }
+  .pat-card:hover,
+  .pat-card:focus-within {
+    transform: none;
+  }
+}

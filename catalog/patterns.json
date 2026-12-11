@@ -10,7 +10,11 @@
       "showroomAnchor": "navigation",
       "selector": ".fsp-nav-editorial",
       "dependencies": [],
-      "reducedMotion": "Aucun mouvement indispensable."
+      "reducedMotion": "Aucun mouvement indispensable.",
+      "install": {
+        "source": "patterns/components/navigation-editorial",
+        "requires": []
+      }
     },
     {
       "id": "navigation-liquid-glass",
@@ -109,7 +113,11 @@
       "showroomAnchor": "buttons",
       "selector": ".fsp-button",
       "dependencies": [],
-      "reducedMotion": "Les translations et balayages sont supprimés."
+      "reducedMotion": "Les translations et balayages sont supprimés.",
+      "install": {
+        "source": "patterns/components/buttons-core",
+        "requires": []
+      }
     },
     {
       "id": "button-magnetic",
@@ -306,7 +314,9 @@
       "description": "Salle WebGL avec couloir, cadres éclairés, déplacement clavier, lumière au pointeur et œuvres remplaçables localement.",
       "showroomAnchor": "galleries",
       "selector": ".fsp-museum",
-      "dependencies": ["three"],
+      "dependencies": [
+        "three"
+      ],
       "reducedMotion": "La salle conserve un point de vue fixe sans déplacement de caméra."
     },
     {
@@ -374,6 +384,212 @@
       "selector": ".fsp-before-after",
       "dependencies": [],
       "reducedMotion": "La position du comparateur change sans transition."
+    },
+    {
+      "id": "hero-split",
+      "category": "hero",
+      "status": "experimental",
+      "title": "Héros texte et visuel",
+      "description": "Titre, accroche et deux actions à côté d'un visuel facultatif, empilés sur mobile.",
+      "showroomAnchor": "catalog",
+      "selector": ".pat-hero",
+      "dependencies": [],
+      "reducedMotion": "L'entrée en fondu du visuel est supprimée.",
+      "evidence": [
+        {
+          "kind": "automated-test",
+          "ref": "tooling/tests/patterns.test.mjs"
+        },
+        {
+          "kind": "reduced-motion",
+          "ref": "patterns/components/hero-split/hero-split.css"
+        }
+      ],
+      "install": {
+        "source": "patterns/components/hero-split",
+        "requires": [
+          "buttons-core"
+        ]
+      }
+    },
+    {
+      "id": "section-block",
+      "category": "section",
+      "status": "experimental",
+      "title": "Bloc de section",
+      "description": "Section titrée avec surtitre et introduction, reliée à son titre par aria-labelledby.",
+      "showroomAnchor": "catalog",
+      "selector": ".pat-section",
+      "dependencies": [],
+      "reducedMotion": "Le défilement vers les ancres n'est plus animé.",
+      "evidence": [
+        {
+          "kind": "automated-test",
+          "ref": "tooling/tests/patterns.test.mjs"
+        },
+        {
+          "kind": "reduced-motion",
+          "ref": "patterns/components/section-block/section-block.css"
+        }
+      ],
+      "install": {
+        "source": "patterns/components/section-block",
+        "requires": []
+      }
+    },
+    {
+      "id": "card-grid",
+      "category": "card",
+      "status": "experimental",
+      "title": "Grille de cartes",
+      "description": "Liste de cartes titre, texte et lien, en colonnes adaptatives sans JavaScript.",
+      "showroomAnchor": "catalog",
+      "selector": ".pat-cards",
+      "dependencies": [],
+      "reducedMotion": "Le soulèvement au survol est supprimé.",
+      "evidence": [
+        {
+          "kind": "automated-test",
+          "ref": "tooling/tests/patterns.test.mjs"
+        },
+        {
+          "kind": "reduced-motion",
+          "ref": "patterns/components/card-grid/card-grid.css"
+        }
+      ],
+      "install": {
+        "source": "patterns/components/card-grid",
+        "requires": []
+      }
+    },
+    {
+      "id": "faq-accordion",
+      "category": "faq",
+      "status": "experimental",
+      "title": "FAQ en accordéon",
+      "description": "Questions et réponses en details/summary natifs, utilisables au clavier sans JavaScript.",
+      "showroomAnchor": "catalog",
+      "selector": ".pat-faq",
+      "dependencies": [],
+      "reducedMotion": "La rotation du signe d'ouverture est supprimée.",
+      "evidence": [
+        {
+          "kind": "automated-test",
+          "ref": "tooling/tests/patterns.test.mjs"
+        },
+        {
+          "kind": "reduced-motion",
+          "ref": "patterns/components/faq-accordion/faq-accordion.css"
+        }
+      ],
+      "install": {
+        "source": "patterns/components/faq-accordion",
+        "requires": []
+      }
+    },
+    {
+      "id": "pricing-tiers",
+      "category": "pricing",
+      "status": "experimental",
+      "title": "Grille de tarifs",
+      "description": "Offres comparables avec prix, liste d'inclusions et appel à l'action, une offre pouvant être mise en avant.",
+      "showroomAnchor": "catalog",
+      "selector": ".pat-pricing",
+      "dependencies": [],
+      "reducedMotion": "La transition d'ombre est supprimée.",
+      "evidence": [
+        {
+          "kind": "automated-test",
+          "ref": "tooling/tests/patterns.test.mjs"
+        },
+        {
+          "kind": "reduced-motion",
+          "ref": "patterns/components/pricing-tiers/pricing-tiers.css"
+        }
+      ],
+      "install": {
+        "source": "patterns/components/pricing-tiers",
+        "requires": [
+          "buttons-core"
+        ]
+      }
+    },
+    {
+      "id": "testimonials-grid",
+      "category": "testimonial",
+      "status": "experimental",
+      "title": "Grille de témoignages",
+      "description": "Citations avec auteur et rôle, en figure et blockquote sémantiques.",
+      "showroomAnchor": "catalog",
+      "selector": ".pat-testimonials",
+      "dependencies": [],
+      "reducedMotion": "L'entrée en fondu des citations est supprimée.",
+      "evidence": [
+        {
+          "kind": "automated-test",
+          "ref": "tooling/tests/patterns.test.mjs"
+        },
+        {
+          "kind": "reduced-motion",
+          "ref": "patterns/components/testimonials-grid/testimonials-grid.css"
+        }
+      ],
+      "install": {
+        "source": "patterns/components/testimonials-grid",
+        "requires": []
+      }
+    },
+    {
+      "id": "footer-columns",
+      "category": "footer",
+      "status": "experimental",
+      "title": "Pied de page en colonnes",
+      "description": "Marque, colonnes de liens nommées par navigation et ligne légale.",
+      "showroomAnchor": "catalog",
+      "selector": ".pat-footer",
+      "dependencies": [],
+      "reducedMotion": "La transition de couleur des liens est supprimée.",
+      "evidence": [
+        {
+          "kind": "automated-test",
+          "ref": "tooling/tests/patterns.test.mjs"
+        },
+        {
+          "kind": "reduced-motion",
+          "ref": "patterns/components/footer-columns/footer-columns.css"
+        }
+      ],
+      "install": {
+        "source": "patterns/components/footer-columns",
+        "requires": []
+      }
+    },
+    {
+      "id": "state-panel",
+      "category": "state",
+      "status": "experimental",
+      "title": "États vide et erreur",
+      "description": "Panneau d'état vide (status) ou d'erreur (alert) avec message et action de reprise.",
+      "showroomAnchor": "catalog",
+      "selector": ".pat-state",
+      "dependencies": [],
+      "reducedMotion": "L'entrée en fondu du panneau est supprimée.",
+      "evidence": [
+        {
+          "kind": "automated-test",
+          "ref": "tooling/tests/patterns.test.mjs"
+        },
+        {
+          "kind": "reduced-motion",
+          "ref": "patterns/components/state-panel/state-panel.css"
+        }
+      ],
+      "install": {
+        "source": "patterns/components/state-panel",
+        "requires": [
+          "buttons-core"
+        ]
+      }
     }
   ]
 }

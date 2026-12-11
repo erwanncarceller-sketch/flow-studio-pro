@@ -1,0 +1,39 @@
+.pat-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--border, #d9d5cc);
+}
+.pat-nav__brand {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pat-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pat-nav__link {
+  padding-block: 0.5rem;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
+  transition: background-size 0.25s ease;
+}
+.pat-nav__link:hover,
+.pat-nav__link:focus-visible,
+.pat-nav__link[aria-current="page"] {
+  background-size: 100% 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pat-nav__link {
+    transition: none;
+  }
+}

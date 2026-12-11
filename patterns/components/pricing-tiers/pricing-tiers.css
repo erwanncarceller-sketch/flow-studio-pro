@@ -1,0 +1,48 @@
+.pat-pricing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pat-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border: 1px solid var(--border, #d9d5cc);
+  border-radius: var(--radius-lg, 1.25rem);
+  background: var(--surface, #ffffff);
+  transition: box-shadow 0.25s ease;
+}
+.pat-tier--highlight {
+  border: 2px solid var(--primary, #215c4c);
+  box-shadow: var(--shadow, 0 1.25rem 4rem rgb(23 23 23 / 0.08));
+}
+.pat-tier:hover {
+  box-shadow: var(--shadow, 0 1.25rem 4rem rgb(23 23 23 / 0.08));
+}
+.pat-tier__price {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+.pat-tier__price span {
+  color: var(--muted, #66645f);
+  font-family: var(--font-sans, Arial, sans-serif);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.pat-tier__features {
+  flex: 1;
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pat-tier {
+    transition: none;
+  }
+}

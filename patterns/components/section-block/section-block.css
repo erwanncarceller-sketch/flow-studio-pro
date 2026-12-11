@@ -1,0 +1,36 @@
+.pat-section {
+  padding: calc(clamp(2.5rem, 7vw, 5rem) * var(--density, 1)) clamp(1rem, 4vw, 3rem);
+  scroll-margin-top: 1rem;
+}
+.pat-section--surface {
+  background: var(--surface, #ffffff);
+}
+.pat-section__header {
+  max-width: 42rem;
+  margin-bottom: 2rem;
+}
+.pat-section__eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--muted, #66645f);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pat-section h2 {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1.15;
+}
+.pat-section__intro {
+  color: var(--muted, #66645f);
+  font-size: 1.1rem;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

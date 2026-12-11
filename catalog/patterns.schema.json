@@ -13,7 +13,7 @@
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-          "category": { "enum": ["navigation", "button", "motion", "gallery"] },
+          "category": { "enum": ["navigation", "button", "motion", "gallery", "hero", "section", "card", "faq", "pricing", "testimonial", "footer", "state"] },
           "status": { "enum": ["experimental", "tested", "stable", "quarantined"] },
           "title": { "type": "string", "minLength": 5 },
           "description": { "type": "string", "minLength": 20 },
@@ -21,6 +21,16 @@
           "selector": { "type": "string", "minLength": 3 },
           "dependencies": { "type": "array", "items": { "type": "string" } },
           "reducedMotion": { "type": "string", "minLength": 10 },
+          "install": {
+            "description": "Composant TSX et CSS installable par pattern:add. source est un dossier sous patterns/components ; requires liste les patterns installés avec lui.",
+            "type": "object",
+            "required": ["source", "requires"],
+            "additionalProperties": false,
+            "properties": {
+              "source": { "type": "string", "pattern": "^patterns/components/[a-z0-9]+(?:-[a-z0-9]+)*$" },
+              "requires": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" } }
+            }
+          },
           "evidence": {
             "description": "Preuves du statut, exigées pour tested et stable (voir docs/QUALITY.md). Chaque entrée porte soit ref (fichier du dépôt), soit notApplicable (raison).",
             "type": "array",

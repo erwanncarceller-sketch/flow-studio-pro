@@ -13,6 +13,7 @@
     "showroom": "node tooling/showroom.mjs",
     "pattern:list": "node tooling/patterns.mjs list",
     "pattern:inspect": "node tooling/patterns.mjs inspect",
+    "pattern:add": "node tooling/patterns.mjs add",
     "learning:capture": "node tooling/learning.mjs capture",
     "learning:list": "node tooling/learning.mjs list",
     "learning:report": "node tooling/learning.mjs report",

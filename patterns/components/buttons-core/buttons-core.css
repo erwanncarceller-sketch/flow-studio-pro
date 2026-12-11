@@ -1,0 +1,46 @@
+.pat-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.4rem;
+  border: 2px solid var(--primary, #215c4c);
+  border-radius: var(--radius-sm, 0.5rem);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.pat-button--primary {
+  background: var(--primary, #215c4c);
+  color: var(--primary-contrast, #ffffff);
+}
+.pat-button--secondary {
+  background: transparent;
+  color: var(--primary, #215c4c);
+}
+.pat-button--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.pat-button:hover {
+  transform: translateY(-2px);
+}
+.pat-button:disabled,
+.pat-button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pat-button {
+    transition: none;
+  }
+  .pat-button:hover {
+    transform: none;
+  }
+}
