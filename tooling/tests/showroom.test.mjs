@@ -22,8 +22,8 @@ test("le showroom expose les catégories et tous les patterns", async () => {
   for (const [category, minimum] of Object.entries(minimums)) {
     assert.ok(catalog.patterns.filter((pattern) => pattern.category === category).length >= minimum);
   }
-  assert.equal(catalog.patterns.find((pattern) => pattern.id === "immersive-architecture-gallery")?.status, "tested");
-  assert.equal(legacy.some((pattern) => pattern.status === "experimental"), false);
+  assert.equal(catalog.patterns.find((pattern) => pattern.id === "immersive-architecture-gallery")?.status, "experimental");
+  assert.equal(legacy.every((pattern) => pattern.status === "experimental"), true);
   const htmlPatternIds = [...html.matchAll(/data-pattern="([a-z0-9-]+)"/g)].map((match) => match[1]);
   assert.deepEqual(htmlPatternIds.sort(), legacy.map((pattern) => pattern.id).sort());
   assert.doesNotMatch(html, /Voar|Legrain|Remy|Rémy/i);
