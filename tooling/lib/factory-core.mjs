@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyInstall, planInstall } from "./pattern-install.mjs";
+import { loadPresetManifest, manifestFileName } from "./preset-manifest.mjs";
 import { runCommand } from "./run-command.mjs";
 import { applyThemeToBranding, applyThemeToCss, loadTheme } from "./themes.mjs";
 
@@ -105,9 +107,12 @@ async function renderFiles({ preset, tokens }) {
   for (const file of await listFiles(baseTemplate)) sources.set(file, path.join(baseTemplate, file));
 
   if (preset !== "minimal") {
+    // Fichiers communs aux presets multi-pages (en-tête, sitemap, métadonnées, tests de pages), puis surcouche du preset.
+    const shared = path.join(factoryRoot, "templates/preset-pages");
+    for (const file of await listFiles(shared)) sources.set(file, path.join(shared, file));
     const overlay = path.join(factoryRoot, "presets", preset);
     if (!(await pathExists(overlay))) throw new Error(`Overlay manquant : ${preset}`);
-    for (const file of await listFiles(overlay)) sources.set(file, path.join(overlay, file));
+    for (const file of await listFiles(overlay)) if (file !== manifestFileName) sources.set(file, path.join(overlay, file));
   }
 
   const rendered = new Map();
@@ -136,7 +141,9 @@ export async function createProject({ slug, name, preset, target, initializeGit,
   }
 
   const themes = await listThemes();
-  const selectedTheme = theme ?? brief?.theme ?? "default";
+  const presetManifest = selectedPreset === "minimal" ? undefined : await loadPresetManifest(factoryRoot, selectedPreset);
+  // Sans option ni brief, le thème par défaut du preset s’applique ; un brief porte toujours son propre thème.
+  const selectedTheme = theme ?? brief?.theme ?? presetManifest?.theme ?? "default";
   if (!themes.includes(selectedTheme)) {
     throw new Error(`Thème inconnu : ${selectedTheme}. Valeurs : ${themes.join(", ")}.`);
   }
@@ -166,7 +173,8 @@ export async function createProject({ slug, name, preset, target, initializeGit,
     __PRESET__: selectedPreset,
     __SITE_DESCRIPTION__: brief?.description ?? defaultContentTokens.__SITE_DESCRIPTION__,
     __SITE_EMAIL__: brief?.email ?? defaultContentTokens.__SITE_EMAIL__,
-    __SITE_LOCALE__: brief?.locale ?? defaultContentTokens.__SITE_LOCALE__
+    __SITE_LOCALE__: brief?.locale ?? defaultContentTokens.__SITE_LOCALE__,
+    __PAGES_JSON__: JSON.stringify(presetManifest?.pages.map(({ route, label, title, description, nav }) => ({ route, label, title, description, nav })) ?? [], null, 2)
   };
 
   const files = await renderFiles({ preset: selectedPreset, tokens });
@@ -194,6 +202,7 @@ export async function createProject({ slug, name, preset, target, initializeGit,
     destination,
     dryRun,
     files: [...files.keys()].sort(),
+    patterns: presetManifest?.patterns ?? [],
     gitInitialized: dryRun ? false : shouldInitializeGit,
     name: projectName,
     preset: selectedPreset,
@@ -220,6 +229,12 @@ export async function createProject({ slug, name, preset, target, initializeGit,
       await writeFile(output, content, { flag: "wx" });
     }
 
+    if (presetManifest) {
+      const catalog = JSON.parse(await readFile(path.join(factoryRoot, "catalog/patterns.json"), "utf8"));
+      for (const id of presetManifest.patterns) {
+        await applyInstall(await planInstall({ root: factoryRoot, patterns: catalog.patterns, id, projectDir: destination }));
+      }
+    }
     if (shouldInitializeGit) {
       const git = runCommand("git", ["init", "-b", "main"], { cwd: destination });
       if (git.status !== 0) {

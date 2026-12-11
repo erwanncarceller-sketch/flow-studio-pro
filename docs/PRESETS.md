@@ -1,0 +1,46 @@
+# Presets
+
+Un preset est une surcouche appliquée au gabarit `templates/base-next`. `factory.config.json` liste les presets, `catalog/assets.json` donne leur maturité.
+
+## `minimal`
+
+Gabarit nu : aucun dossier `presets/minimal`, aucun manifeste, aucune page en plus de l’accueil et des pages légales, aucun pattern installé, thème `default`. Il sert de point de départ libre et de référence pour ce que les autres presets ajoutent.
+
+## Presets multi-pages
+
+`marketing`, `portfolio` et `studio` ont chacun un dossier `presets/<nom>/` :
+
+- `preset.json` : le manifeste (non copié dans le projet généré) ;
+- `app/**/page.tsx` : une page par route déclarée.
+
+À la création, l’usine ajoute les fichiers communs de `templates/preset-pages/` (en-tête de navigation, `app/sitemap.ts`, `content/pages.ts`, `tests/e2e/pages.spec.ts`), applique la surcouche du preset, installe les patterns listés (voir `patterns/README.md`, fichiers et `patterns.lock.json`) et applique le thème par défaut du preset.
+
+### Manifeste `preset.json`
+
+| Champ | Contrat |
+| --- | --- |
+| `schemaVersion` | `1` |
+| `id` | identique au nom du dossier |
+| `description` | au moins 20 caractères |
+| `theme` | identifiant d’un fichier de `themes/` |
+| `pages` | au moins 2 pages ; chacune a `route`, `label` (24 caractères max), `title` (5 à 60, unique), `description` (50 à 160), `nav` (présence dans la navigation) et `sections` (ancres `id="..."` présentes dans la page) |
+| `patterns` | patterns installables du catalogue, jamais en quarantaine |
+| `dependencies` | tableau vide : aucune dépendance npm n’est ajoutée sans décision explicite |
+| `maturity` | `status` égal à celui de `catalog/assets.json`, et `justification` d’au moins 40 caractères |
+
+`pnpm catalog:check` valide chaque manifeste : thème et patterns existants, un fichier `app/.../page.tsx` par route, aucun fichier de page non déclaré, `export const metadata = pageMetadata("<route>")` dans chaque page, sections présentes, maturité identique au catalogue.
+
+### Ce qui est généré depuis le manifeste
+
+`content/pages.ts` expose `PAGES` et `pageMetadata(route)` (titre, description, URL canonique, Open Graph). La navigation, le sitemap et les tests e2e lisent cette liste. Les tests e2e vérifient pour chaque page : un seul `h1`, titre et description, axe WCAG 2.2 AA, absence de défilement horizontal ; puis la navigation réelle entre pages (`aria-current`), l’unicité des titres et la page 404.
+
+### Thème par défaut
+
+Sans `--theme` ni brief, le thème du manifeste s’applique (`marketing` : ocean, `portfolio` : editorial, `studio` : atelier). `--theme` prime. Un brief porte toujours son propre thème (`default` s’il n’en précise pas).
+
+### Ajouter ou modifier un preset
+
+1. Créer ou modifier `presets/<nom>/preset.json` et les pages.
+2. Ajouter l’actif `preset-<nom>` à `catalog/assets.json`, l’ajouter à `factory.config.json` et à la boucle de la CI.
+3. Générer le preset hors de l’usine, puis lancer `pnpm install` et `pnpm check` dedans.
+4. Lancer `pnpm check` dans l’usine.

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "marketing",
+  "description": "Site vitrine pour TPE, artisan ou service : accueil, offres, présentation et contact.",
+  "theme": "ocean",
+  "pages": [
+    {
+      "route": "/",
+      "label": "Accueil",
+      "title": "Une offre claire pour vos clients",
+      "description": "Présentez votre promesse, trois bénéfices vérifiables et la prochaine étape pour vous contacter, en quelques secondes de lecture.",
+      "nav": false,
+      "sections": ["benefices"]
+    },
+    {
+      "route": "/offres",
+      "label": "Offres",
+      "title": "Offres et tarifs",
+      "description": "Comparez les formules proposées, leur contenu et leur tarif, puis retrouvez les réponses aux questions les plus fréquentes.",
+      "nav": true,
+      "sections": ["formules", "questions"]
+    },
+    {
+      "route": "/a-propos",
+      "label": "À propos",
+      "title": "À propos de l’entreprise",
+      "description": "Découvrez qui est derrière l’entreprise, sa manière de travailler et les engagements pris auprès de chaque client.",
+      "nav": true,
+      "sections": ["engagements"]
+    },
+    {
+      "route": "/contact",
+      "label": "Contact",
+      "title": "Contacter l’entreprise",
+      "description": "Décrivez votre besoin avec le formulaire de contact : l’entreprise vous répond avec une proposition claire et un délai.",
+      "nav": true,
+      "sections": []
+    }
+  ],
+  "patterns": ["navigation-editorial", "hero-split", "section-block", "card-grid", "pricing-tiers", "faq-accordion"],
+  "dependencies": [],
+  "maturity": {
+    "status": "tested",
+    "justification": "Génération et pnpm check (22 tests e2e dont axe WCAG 2.2 AA sur chaque page, navigation, 404, métadonnées) exécutés hors de l’usine ; patterns du lot 7 encore experimental et contenu à remplacer par projet, donc pas stable."
+  }
+}

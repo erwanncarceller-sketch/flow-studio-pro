@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "studio",
+  "description": "Site d’agence, d’architecture ou de collectif : accueil, expertises, projets, méthode et contact.",
+  "theme": "atelier",
+  "pages": [
+    {
+      "route": "/",
+      "label": "Accueil",
+      "title": "Une pratique précise, du concept à la réalisation",
+      "description": "Le point de vue du studio, ses disciplines réunies et le type de projet recherché, avec un accès direct aux réalisations.",
+      "nav": false,
+      "sections": ["apercu"]
+    },
+    {
+      "route": "/expertises",
+      "label": "Expertises",
+      "title": "Expertises du studio",
+      "description": "Les disciplines du studio, de la stratégie à la réalisation, et ce que chacune apporte concrètement à un projet.",
+      "nav": true,
+      "sections": ["disciplines"]
+    },
+    {
+      "route": "/projets",
+      "label": "Projets",
+      "title": "Projets du studio",
+      "description": "Une sélection de projets avec leur discipline, leur lieu et leur année, pour juger de la pratique du studio.",
+      "nav": true,
+      "sections": ["realisations"]
+    },
+    {
+      "route": "/methode",
+      "label": "Méthode",
+      "title": "Méthode de travail",
+      "description": "Observer, concevoir, éprouver, livrer : les étapes d’une collaboration avec le studio et les réponses aux questions courantes.",
+      "nav": true,
+      "sections": ["etapes", "questions"]
+    },
+    {
+      "route": "/contact",
+      "label": "Contact",
+      "title": "Parler d’une collaboration",
+      "description": "Décrivez votre projet avec le formulaire : le studio revient vers vous avec un premier échange et un calendrier.",
+      "nav": true,
+      "sections": []
+    }
+  ],
+  "patterns": ["navigation-editorial", "hero-split", "section-block", "card-grid", "faq-accordion"],
+  "dependencies": [],
+  "maturity": {
+    "status": "tested",
+    "justification": "Génération et pnpm check (e2e dont axe WCAG 2.2 AA sur chaque page, navigation, 404, métadonnées) exécutés hors de l’usine ; patterns du lot 7 encore experimental et textes à remplacer par projet : pas stable."
+  }
+}

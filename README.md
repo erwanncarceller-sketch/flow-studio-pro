@@ -81,9 +81,11 @@ GitHub CLI doit être connecté une fois avec `gh auth login`. Aucun dépôt pub
 | Preset | Usage | Contenu |
 |---|---|---|
 | `minimal` | page simple ou point de départ libre | structure Next.js, tokens, métadonnées, socle légal et contrôles |
-| `marketing` | TPE, artisan, service | hero, bénéfices, appel à l’action et socle légal |
-| `portfolio` | indépendant, studio, créatif | introduction, sélection de projets, contact et socle légal |
-| `studio` | agence, architecture, design, collectif | positionnement, expertises, projets, méthode, contact et socle légal |
+| `marketing` | TPE, artisan, service | 4 pages (accueil, offres, à propos, contact), thème ocean et socle légal |
+| `portfolio` | indépendant, studio, créatif | 4 pages (accueil, projets, à propos, contact), thème editorial et socle légal |
+| `studio` | agence, architecture, design, collectif | 5 pages (accueil, expertises, projets, méthode, contact), thème atelier et socle légal |
+
+Manifeste `preset.json`, thème par défaut et patterns installés : `docs/PRESETS.md`.
 
 Exemple avec emplacement explicite :
 

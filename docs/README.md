@@ -11,6 +11,7 @@ Point d’entrée des docs de l’usine. Les règles canoniques des agents reste
 | `QUALITY.md` | définition de la qualité et des niveaux de maturité |
 | `SECURITY.md` | confidentialité, secrets et sécurité |
 | `LEGAL.md` | socle légal et revue avant publication |
+| `PRESETS.md` | presets, manifeste `preset.json`, thème par défaut et gabarit `minimal` |
 | `GITHUB.md` | publication privée sur GitHub |
 | `PROJECT-TRACKING.md` | suivi des projets (`PROJECT.md`, GitHub Project) |
 | `LEARNING.md` | capture, validation et promotion des apprentissages |

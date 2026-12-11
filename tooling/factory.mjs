@@ -81,6 +81,7 @@ async function main() {
     console.log(`Simulation (aucun fichier écrit) : ${result.destination}`);
     console.log(`Preset : ${result.preset} · Thème : ${result.theme}`);
     for (const [key, value] of Object.entries(result.values)) console.log(`  ${key} : ${value}`);
+    if (result.patterns.length > 0) console.log(`Patterns installés à la création : ${result.patterns.join(", ")}`);
     console.log(`Fichiers (${result.files.length}) :`);
     for (const file of result.files) console.log(`  ${file}`);
     return;

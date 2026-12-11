@@ -61,7 +61,7 @@ test("génère le preset portfolio", async () => {
 
   try {
     await createProject({ slug: "studio-nord", name: "Studio Nord", preset: "portfolio", target: destination });
-    const page = await readFile(path.join(destination, "app/page.tsx"), "utf8");
+    const page = await readFile(path.join(destination, "app/projets/page.tsx"), "utf8");
     assert.match(page, /Projets sélectionnés/);
   } finally {
     await rm(temporaryRoot, { recursive: true, force: true });
@@ -76,9 +76,9 @@ test("génère le preset studio", async () => {
     await createProject({ slug: "atelier-collectif", name: "Atelier Collectif", preset: "studio", target: destination });
     const page = await readFile(path.join(destination, "app/page.tsx"), "utf8");
     assert.match(page, /Une pratique précise/);
-    assert.match(page, /id="expertises"/);
-    assert.match(page, /id="projets"/);
-    assert.match(page, /id="contact"/);
+    const expertises = await readFile(path.join(destination, "app/expertises/page.tsx"), "utf8");
+    assert.match(expertises, /id="disciplines"/);
+    await access(path.join(destination, "app/contact/page.tsx"));
     assert.doesNotMatch(page, /__PROJECT_/);
   } finally {
     await rm(temporaryRoot, { recursive: true, force: true });
@@ -179,6 +179,7 @@ test("catalogue, disque et configuration décrivent les mêmes presets", async (
   assert.ok(config.presets.includes(config.defaultPreset));
   assert.deepEqual(config.presets.filter((preset) => preset !== "minimal").sort(), presetDirectories);
   assert.deepEqual(presetAssets.map((asset) => asset.path).sort(), presetDirectories.map((name) => `presets/${name}`));
+  for (const name of presetDirectories) await access(path.join(factoryRoot, "presets", name, "preset.json"));
   for (const asset of assets) await access(path.join(factoryRoot, asset.path));
   const skills = (await readdir(path.join(factoryRoot, "skills"), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => `skills/${entry.name}`).sort();
   assert.deepEqual(assets.filter((asset) => asset.type === "skill").map((asset) => asset.path).sort(), skills);
@@ -206,4 +207,46 @@ test("protège les briefs privés et expose le workflow aux agents", async () =>
   assert.match(githubCursorCommand, /Ne crée jamais de dépôt public/);
   assert.match(projectIgnore, /\*\.private\.md/);
   assert.match(projectIgnore, /docs\/private\//);
+});
+test("chaque preset multi-pages se génère avec ses pages, son thème, ses patterns et sans manifeste copié", async () => {
+  const config = JSON.parse(await readFile(path.join(factoryRoot, "factory.config.json"), "utf8"));
+  for (const preset of config.presets.filter((name) => name !== "minimal")) {
+    const manifest = JSON.parse(await readFile(path.join(factoryRoot, "presets", preset, "preset.json"), "utf8"));
+    const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
+    const destination = path.join(temporaryRoot, `site-${preset}`);
+    try {
+      const result = await createProject({ slug: `site-${preset}`, preset, target: destination, initializeGit: false });
+      assert.equal(result.theme, manifest.theme);
+      assert.deepEqual(result.patterns, manifest.patterns);
+      await assert.rejects(access(path.join(destination, "preset.json")));
+      const pages = await readFile(path.join(destination, "content/pages.ts"), "utf8");
+      const sitemap = await readFile(path.join(destination, "app/sitemap.ts"), "utf8");
+      assert.match(sitemap, /PAGES/);
+      assert.doesNotMatch(pages, /__[A-Z_]+__/);
+      for (const page of manifest.pages) {
+        assert.ok(pages.includes(JSON.stringify(page.title)), `${preset} : titre ${page.route} absent de content/pages.ts`);
+        await access(path.join(destination, page.route === "/" ? "app/page.tsx" : `app${page.route}/page.tsx`));
+      }
+      for (const id of manifest.patterns) await access(path.join(destination, "app/components/patterns", `${id}.tsx`));
+      const lock = JSON.parse(await readFile(path.join(destination, "patterns.lock.json"), "utf8"));
+      for (const id of manifest.patterns) assert.ok(lock.patterns[id], `${preset} : ${id} absent de patterns.lock.json`);
+      await access(path.join(destination, "tests/e2e/pages.spec.ts"));
+    } finally {
+      await rm(temporaryRoot, { recursive: true, force: true });
+    }
+  }
+});
+test("minimal reste un gabarit nu : ni dossier, ni pages, ni patterns", async () => {
+  const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
+  const destination = path.join(temporaryRoot, "nu");
+  try {
+    await assert.rejects(access(path.join(factoryRoot, "presets/minimal")));
+    const result = await createProject({ slug: "nu", preset: "minimal", target: destination, initializeGit: false });
+    assert.equal(result.theme, "default");
+    assert.deepEqual(result.patterns, []);
+    await assert.rejects(access(path.join(destination, "content/pages.ts")));
+    await assert.rejects(access(path.join(destination, "patterns.lock.json")));
+  } finally {
+    await rm(temporaryRoot, { recursive: true, force: true });
+  }
 });

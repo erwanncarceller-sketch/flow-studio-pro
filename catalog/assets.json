@@ -10,25 +10,32 @@
       "description": "Socle Next.js minimal, sécurisé par défaut, avec pages légales obligatoires et sans intégration optionnelle."
     },
     {
+      "id": "preset-pages",
+      "type": "template",
+      "path": "templates/preset-pages",
+      "status": "experimental",
+      "description": "Fichiers communs des presets multi-pages : en-tête, sitemap, métadonnées par page et tests e2e générés depuis preset.json."
+    },
+    {
       "id": "preset-marketing",
       "type": "preset",
       "path": "presets/marketing",
       "status": "tested",
-      "description": "Page marketing sobre avec hero, bénéfices et appel à l’action."
+      "description": "Site vitrine de 4 pages (accueil, offres, à propos, contact) en thème ocean, avec les patterns hero, cartes, tarifs et FAQ."
     },
     {
       "id": "preset-portfolio",
       "type": "preset",
       "path": "presets/portfolio",
       "status": "tested",
-      "description": "Page portfolio avec sélection de projets et prise de contact."
+      "description": "Portfolio de 4 pages (accueil, projets, à propos, contact) en thème editorial, avec les patterns hero et cartes."
     },
     {
       "id": "preset-studio",
       "type": "preset",
       "path": "presets/studio",
       "status": "tested",
-      "description": "Structure complète pour agence ou studio avec expertises, projets, méthode et contact."
+      "description": "Site d’agence ou de studio de 5 pages (accueil, expertises, projets, méthode, contact) en thème atelier, avec les patterns hero, cartes et FAQ."
     },
     {
       "id": "visual-showroom",

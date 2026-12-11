@@ -5,7 +5,8 @@ import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { checkPatternEvidence } from "./lib/evidence.mjs";
 import { checkPatternInstall } from "./lib/pattern-install.mjs";
-import { factoryRoot } from "./lib/factory-core.mjs";
+import { factoryRoot, listThemes, loadConfig } from "./lib/factory-core.mjs";
+import { checkPresetManifest, loadPresetManifest } from "./lib/preset-manifest.mjs";
 
 const allowedTypes = new Set(["template", "preset", "pattern", "integration", "skill", "archive"]);
 const allowedStatuses = new Set(["experimental", "tested", "stable", "quarantined"]);
@@ -63,7 +64,24 @@ async function main() {
     }
   }
 
-  const debtPath = path.join(factoryRoot, "catalog/patterns-without-evidence.json");
+  const config = await loadConfig();
+  const themeIds = await listThemes();
+  for (const preset of config.presets) {
+    if (preset === "minimal") {
+      if (existsSync(path.join(factoryRoot, "presets/minimal"))) errors.push("preset minimal : gabarit nu, sans dossier presets/minimal");
+      continue;
+    }
+    let manifest;
+    try {
+      manifest = await loadPresetManifest(factoryRoot, preset);
+    } catch {
+      errors.push(`preset ${preset} : presets/${preset}/preset.json absent ou illisible`);
+      continue;
+    }
+    const asset = catalog.assets.find((item) => item.id === `preset-${preset}`);
+    if (!asset) errors.push(`preset ${preset} : actif preset-${preset} absent du catalogue`);
+    errors.push(...(await checkPresetManifest({ root: factoryRoot, id: preset, manifest, themes: themeIds, patterns: patternsCatalog.patterns ?? [], assetStatus: asset?.status })));
+  }  const debtPath = path.join(factoryRoot, "catalog/patterns-without-evidence.json");
   const debtCatalog = JSON.parse(await readFile(debtPath, "utf8"));
   if (debtCatalog.schemaVersion !== 1 || !Array.isArray(debtCatalog.ids) || debtCatalog.ids.some((id) => typeof id !== "string")) {
     errors.push("structure de la liste « sans preuve connue » invalide");

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "portfolio",
+  "description": "Portfolio pour indépendant, créatif ou petit studio : accueil, projets, présentation et contact.",
+  "theme": "editorial",
+  "pages": [
+    {
+      "route": "/",
+      "label": "Accueil",
+      "title": "Un travail singulier, expliqué avec précision",
+      "description": "Découvrez le point de vue, la spécialité et une sélection de projets, puis la manière de collaborer ensemble.",
+      "nav": false,
+      "sections": ["selection"]
+    },
+    {
+      "route": "/projets",
+      "label": "Projets",
+      "title": "Projets sélectionnés",
+      "description": "Une sélection de projets avec leur contexte, le rôle tenu et le résultat obtenu pour chaque commanditaire.",
+      "nav": true,
+      "sections": ["realisations"]
+    },
+    {
+      "route": "/a-propos",
+      "label": "À propos",
+      "title": "À propos du parcours",
+      "description": "Le parcours, les méthodes de travail et les types de collaboration recherchés, présentés sans jargon.",
+      "nav": true,
+      "sections": ["pratique"]
+    },
+    {
+      "route": "/contact",
+      "label": "Contact",
+      "title": "Écrire pour une collaboration",
+      "description": "Une adresse directe pour parler d’un projet, d’une commande ou d’une collaboration, avec réponse sous quelques jours.",
+      "nav": true,
+      "sections": []
+    }
+  ],
+  "patterns": ["navigation-editorial", "hero-split", "section-block", "card-grid"],
+  "dependencies": [],
+  "maturity": {
+    "status": "tested",
+    "justification": "Génération et pnpm check (e2e dont axe WCAG 2.2 AA sur chaque page, navigation, 404, métadonnées) exécutés hors de l’usine ; patterns du lot 7 encore experimental, projets fictifs sans visuel : pas stable."
+  }
+}
