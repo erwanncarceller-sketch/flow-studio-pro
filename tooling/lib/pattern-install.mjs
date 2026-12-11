@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, realpath, stat, writeFile } from "node:fs/promises";
+import { lstat, mkdir, readFile, readdir, realpath, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 // Installation d'un pattern TSX + CSS dans un projet généré, avec manifeste patterns.lock.json.
@@ -70,7 +70,27 @@ export async function checkPatternInstall(pattern, patterns, root) {
   return errors;
 }
 
+// Refuse toute destination qui sort du projet : realpath du plus proche ancêtre existant,
+// et refus d'un lien symbolique comme fichier cible.
+async function assertSafeDestination(realProject, destination) {
+  let existing = destination;
+  for (;;) {
+    try {
+      const info = await lstat(existing);
+      if (existing === destination && info.isSymbolicLink()) throw new Error(`Lien symbolique refusé : ${path.relative(realProject, destination)}`);
+      break;
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      const parent = path.dirname(existing);
+      if (parent === existing) break;
+      existing = parent;
+    }
+  }
+  if (!isInside(realProject, await realpath(existing))) throw new Error(`Destination hors du projet (lien symbolique) : ${path.relative(realProject, destination)}`);
+}
+
 async function readLock(projectDir) {
+  await assertSafeDestination(projectDir, path.join(projectDir, lockFileName));
   const raw = await readIfExists(path.join(projectDir, lockFileName));
   if (raw === null) return { schemaVersion: 1, patterns: {} };
   let lock;
@@ -127,6 +147,7 @@ export async function planInstall({ root, patterns, id, projectDir, force = fals
     for (const name of names) {
       const content = await readFile(path.join(sourceDir, name));
       const relative = `${installDirectory}/${name}`;
+      await assertSafeDestination(real, path.join(real, relative));
       const current = await readIfExists(path.join(real, relative));
       const recorded = lock.patterns[patternId]?.files?.[relative];
       const nextHash = sha256(content);
@@ -149,6 +170,7 @@ export async function applyInstall(plan) {
   for (const file of plan.files) {
     if (file.action === "unchanged") continue;
     const destination = path.join(plan.projectDir, file.path);
+    await assertSafeDestination(plan.projectDir, destination);
     await mkdir(path.dirname(destination), { recursive: true });
     await writeFile(destination, file.content);
   }
@@ -159,5 +181,6 @@ export async function applyInstall(plan) {
     lock.patterns[patternId] = { files };
   }
   const sorted = Object.fromEntries(Object.keys(lock.patterns).sort().map((key) => [key, lock.patterns[key]]));
+  await assertSafeDestination(plan.projectDir, path.join(plan.projectDir, lockFileName));
   await writeFile(path.join(plan.projectDir, lockFileName), `${JSON.stringify({ schemaVersion: 1, patterns: sorted }, null, 2)}\n`);
 }

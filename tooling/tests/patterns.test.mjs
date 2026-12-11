@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -131,5 +131,41 @@ test("la commande pattern:add gère --dry-run, conflit et --force", async () => 
     assert.equal(run(["add", "card-grid", "--project", project, "--nope"]).status, 1);
   } finally {
     await rm(project, { recursive: true, force: true });
+  }
+});
+
+test("un ancêtre lié hors du projet est refusé sans rien écrire", async () => {
+  const project = await makeProject();
+  const outside = await mkdtemp(path.join(os.tmpdir(), "fsp-outside-"));
+  try {
+    await symlink(outside, path.join(project, "app", "components"), "junction");
+    await assert.rejects(planInstall({ root: factoryRoot, patterns, id: "card-grid", projectDir: project }), /hors du projet/);
+    const result = run(["add", "card-grid", "--project", project, "--force"]);
+    assert.equal(result.status, 1);
+    assert.deepEqual(await readdir(outside), []);
+  } finally {
+    await rm(project, { recursive: true, force: true });
+    await rm(outside, { recursive: true, force: true });
+  }
+});
+
+test("un fichier cible ou un manifeste lié est refusé, même avec --force", async () => {
+  const project = await makeProject();
+  const outside = await mkdtemp(path.join(os.tmpdir(), "fsp-outside-"));
+  try {
+    await mkdir(path.join(project, installDirectory), { recursive: true });
+    const secret = path.join(outside, "cible.txt");
+    await writeFile(secret, "externe\n");
+    // Sans privilège Windows, un lien de fichier échoue : une jonction au même chemin teste le même refus.
+    const link = async (target) => symlink(secret, target, "file").catch(() => symlink(outside, target, "junction"));
+    await link(fileFor(project, "card-grid.css"));
+    await link(path.join(project, lockFileName));
+    await assert.rejects(planInstall({ root: factoryRoot, patterns, id: "card-grid", projectDir: project, force: true }), /Lien symbolique refusé/);
+    await rm(path.join(project, lockFileName));
+    await assert.rejects(planInstall({ root: factoryRoot, patterns, id: "card-grid", projectDir: project, force: true }), /Lien symbolique refusé/);
+    assert.equal(await readFile(secret, "utf8"), "externe\n");
+  } finally {
+    await rm(project, { recursive: true, force: true });
+    await rm(outside, { recursive: true, force: true });
   }
 });
