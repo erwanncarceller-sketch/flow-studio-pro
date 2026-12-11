@@ -5,7 +5,12 @@ export const manifestFileName = "preset.json";
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const routePattern = /^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*)?$/;
 const statuses = new Set(["experimental", "tested", "stable"]);
-const allowedKeys = ["schemaVersion", "id", "description", "theme", "pages", "patterns", "dependencies", "maturity"];
+const allowedKeys = ["schemaVersion", "id", "description", "theme", "pages", "dynamicRoutes", "patterns", "dependencies", "maturity"];
+const dynamicRoutePattern = /^(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)+\/\[[a-z][a-zA-Z0-9]*\]$/;
+const dependencyKeys = ["name", "version", "license"];
+const exactVersionPattern = /^\d+\.\d+\.\d+$/;
+// Licences permissives acceptées sans décision supplémentaire ; toute autre licence se valide par l'utilisateur.
+export const allowedDependencyLicenses = new Set(["MIT", "ISC", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause"]);
 const pageKeys = ["route", "label", "title", "description", "nav", "sections"];
 export const routeFile = (route) => (route === "/" ? "app/page.tsx" : `app${route}/page.tsx`);
 export async function loadPresetManifest(root, preset) {
@@ -38,9 +43,27 @@ export async function checkPresetManifest({ root, id, manifest, themes, patterns
   if (manifest.id !== id) fail(`id « ${manifest.id} » différent du dossier`);
   if (typeof manifest.description !== "string" || manifest.description.length < 20) fail("description insuffisante");
   if (!themes.includes(manifest.theme)) fail(`thème inconnu : ${manifest.theme}`);
-  if (!Array.isArray(manifest.dependencies) || manifest.dependencies.length > 0) {
-    fail("dependencies doit être un tableau vide (aucune dépendance npm ajoutée au gabarit sans décision explicite)");
+  if (!Array.isArray(manifest.dependencies)) fail("dependencies doit être un tableau (vide si le preset n’ajoute aucun paquet)");
+  else {
+    const names = new Set();
+    for (const dependency of manifest.dependencies) {
+      if (!dependency || typeof dependency !== "object") {
+        fail("dépendance invalide");
+        continue;
+      }
+      for (const key of Object.keys(dependency)) if (!dependencyKeys.includes(key)) fail(`champ de dépendance inconnu ${key}`);
+      if (typeof dependency.name !== "string" || !/^(?:@[a-z0-9-]+\/)?[a-z0-9][a-z0-9._-]*$/.test(dependency.name)) fail(`nom de dépendance invalide : ${dependency.name}`);
+      else if (names.has(dependency.name)) fail(`dépendance dupliquée : ${dependency.name}`);
+      else names.add(dependency.name);
+      if (typeof dependency.version !== "string" || !exactVersionPattern.test(dependency.version)) fail(`version exacte attendue pour ${dependency.name} (pas de ^ ni ~)`);
+      if (!allowedDependencyLicenses.has(dependency.license)) fail(`licence non vérifiée pour ${dependency.name} : ${dependency.license}`);
+    }
+    if (manifest.dependencies.length > 0 && !(await exists(path.join(root, "presets", id, "pnpm-lock.yaml")))) {
+      fail("presets/" + id + "/pnpm-lock.yaml absent : un preset avec dépendances livre son fichier de verrouillage");
+    }
   }
+  const dynamicRoutes = manifest.dynamicRoutes ?? [];
+  if (!Array.isArray(dynamicRoutes)) fail("dynamicRoutes doit être un tableau");
   const byId = new Map(patterns.map((pattern) => [pattern.id, pattern]));
   if (!Array.isArray(manifest.patterns)) fail("patterns doit être un tableau");
   else {
@@ -98,9 +121,20 @@ export async function checkPresetManifest({ root, id, manifest, themes, patterns
     }
   }
   if (!routes.has("/")) fail("la page / est obligatoire");
+  const dynamic = new Set();
+  for (const route of Array.isArray(dynamicRoutes) ? dynamicRoutes : []) {
+    if (typeof route !== "string" || !dynamicRoutePattern.test(route)) {
+      fail(`route dynamique invalide : ${route}`);
+      continue;
+    }
+    dynamic.add(route);
+    const file = path.join(overlay, ...routeFile(route).split("/"));
+    if (!(await exists(file))) fail(`fichier absent pour ${route} : presets/${id}/${routeFile(route)}`);
+    else if (!(await readFile(file, "utf8")).includes("generateMetadata")) fail(`${routeFile(route)} doit exporter generateMetadata (métadonnées par page)`);
+  }
   for (const file of await pageFiles(path.join(overlay, "app"))) {
     const route = file === "page.tsx" ? "/" : `/${file.slice(0, -"/page.tsx".length)}`;
-    if (!routes.has(route)) fail(`page non déclarée dans le manifeste : ${route}`);
+    if (!routes.has(route) && !dynamic.has(route)) fail(`page non déclarée dans le manifeste : ${route}`);
   }
   return errors;
 }

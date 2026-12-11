@@ -178,6 +178,13 @@ export async function createProject({ slug, name, preset, target, initializeGit,
   };
 
   const files = await renderFiles({ preset: selectedPreset, tokens });
+  if (presetManifest?.dependencies.length) {
+    // Versions exactes issues du manifeste ; le preset livre le pnpm-lock.yaml qui les verrouille.
+    const packageJson = JSON.parse(files.get("package.json").toString("utf8"));
+    for (const { name: dependency, version } of presetManifest.dependencies) packageJson.dependencies[dependency] = version;
+    packageJson.dependencies = Object.fromEntries(Object.entries(packageJson.dependencies).sort(([a], [b]) => a.localeCompare(b)));
+    files.set("package.json", Buffer.from(`${JSON.stringify(packageJson, null, 2)}\n`, "utf8"));
+  }
   const themeDefinition = await loadTheme(selectedTheme);
   const branding = applyThemeToBranding(JSON.parse(files.get("branding.json").toString("utf8")), themeDefinition);
   files.set("branding.json", Buffer.from(`${JSON.stringify(branding, null, 2)}\n`, "utf8"));

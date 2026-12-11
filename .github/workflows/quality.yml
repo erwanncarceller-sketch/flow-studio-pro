@@ -33,7 +33,7 @@ jobs:
       - name: Vérifier les presets générés
         run: |
           target_root="$(mktemp -d)"
-          for preset in minimal marketing portfolio studio; do
+          for preset in minimal marketing portfolio studio blog; do
             target="$target_root/$preset"
             pnpm site:create "ci-$preset" --name "CI $preset" --preset "$preset" --target "$target" --no-git
             pnpm --dir "$target" install --frozen-lockfile

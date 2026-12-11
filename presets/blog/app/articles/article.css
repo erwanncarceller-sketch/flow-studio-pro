@@ -1,0 +1,38 @@
+.article-body {
+  max-width: 42rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+.article-body h2 {
+  margin-top: 2.5rem;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+.article-body h3 {
+  margin-top: 2rem;
+  font-size: 1.35rem;
+}
+.article-body a {
+  color: var(--primary);
+  /* Le preflight Tailwind retire le soulignement : un lien dans un paragraphe doit rester distinct sans la couleur. */
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.article-body blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--primary);
+  color: var(--muted);
+}
+.article-body ul,
+.article-body ol {
+  padding-left: 1.5rem;
+}
+.article-body code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 0.95em;
+}
+.article-meta {
+  color: var(--muted);
+}

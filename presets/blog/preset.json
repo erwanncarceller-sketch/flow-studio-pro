@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "blog",
+  "description": "Blog ou site éditorial : accueil, liste d’articles, articles en MDX, flux RSS, sitemap et page à propos.",
+  "theme": "editorial",
+  "pages": [
+    {
+      "route": "/",
+      "label": "Accueil",
+      "title": "Un blog qui prend le temps de dire les choses",
+      "description": "Les derniers articles du blog, le point de vue de la rédaction et un accès direct au flux RSS pour suivre les publications.",
+      "nav": false,
+      "sections": ["derniers"]
+    },
+    {
+      "route": "/articles",
+      "label": "Articles",
+      "title": "Tous les articles",
+      "description": "La liste complète des articles publiés, du plus récent au plus ancien, avec leur date et un résumé de chaque texte.",
+      "nav": true,
+      "sections": ["liste"]
+    },
+    {
+      "route": "/a-propos",
+      "label": "À propos",
+      "title": "À propos du blog",
+      "description": "Qui écrit ici, pourquoi et comment suivre les publications, avec le lien vers le flux RSS et le moyen de réagir.",
+      "nav": true,
+      "sections": ["redaction", "suivre"]
+    }
+  ],
+  "dynamicRoutes": ["/articles/[slug]"],
+  "patterns": ["navigation-editorial", "section-block", "card-grid"],
+  "dependencies": [
+    { "name": "@mdx-js/loader", "version": "3.1.1", "license": "MIT" },
+    { "name": "@mdx-js/react", "version": "3.1.1", "license": "MIT" },
+    { "name": "@next/mdx", "version": "16.5.1", "license": "MIT" },
+    { "name": "@types/mdx", "version": "2.0.14", "license": "MIT" }
+  ],
+  "maturity": {
+    "status": "experimental",
+    "justification": "Génération et pnpm check exécutés hors de l’usine, mais le preset ajoute des dépendances MDX (choix technologique à valider) et un lockfile propre, et ses articles sont des exemples : pas tested."
+  }
+}

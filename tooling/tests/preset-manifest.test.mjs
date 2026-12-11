@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -28,7 +28,27 @@ test("refuse un thème, un pattern et une dépendance invalides", async () => {
   });
   assert.ok(errors.some((error) => /thème inconnu/.test(error)));
   assert.ok(errors.some((error) => /pattern non installable : pattern-fantome/.test(error)));
-  assert.ok(errors.some((error) => /dependencies/.test(error)));
+  assert.ok(errors.some((error) => /dépendance invalide/.test(error)));
+});
+test("une dépendance doit être épinglée, sous licence vérifiée et verrouillée par un lockfile", async () => {
+  const errors = await withPreset((manifest) => {
+    manifest.dependencies = [
+      { name: "left-pad", version: "^1.3.0", license: "MIT" },
+      { name: "paquet-gpl", version: "1.0.0", license: "GPL-3.0" }
+    ];
+  });
+  assert.ok(errors.some((error) => /version exacte attendue pour left-pad/.test(error)));
+  assert.ok(errors.some((error) => /licence non vérifiée pour paquet-gpl/.test(error)));
+  assert.ok(errors.some((error) => /pnpm-lock\.yaml absent/.test(error)));
+});
+test("une route dynamique doit avoir sa page avec generateMetadata", async () => {
+  const errors = await withPreset(async (manifest, root) => {
+    manifest.dynamicRoutes = ["/projets/[slug]", "/mauvaise"];
+    await mkdir(path.join(root, "presets/studio/app/projets/[slug]"), { recursive: true });
+    await writeFile(path.join(root, "presets/studio/app/projets/[slug]/page.tsx"), "export default function Page() { return null; }\n");
+  });
+  assert.ok(errors.some((error) => /route dynamique invalide : \/mauvaise/.test(error)));
+  assert.ok(errors.some((error) => /\[slug\]\/page\.tsx doit exporter generateMetadata/.test(error)));
 });
 test("refuse une page sans fichier, un fichier non déclaré et une maturité incohérente", async () => {
   const errors = await withPreset(async (manifest, root) => {

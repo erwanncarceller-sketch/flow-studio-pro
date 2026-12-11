@@ -8,7 +8,7 @@ Gabarit nu : aucun dossier `presets/minimal`, aucun manifeste, aucune page en pl
 
 ## Presets multi-pages
 
-`marketing`, `portfolio` et `studio` ont chacun un dossier `presets/<nom>/` :
+`marketing`, `portfolio`, `studio` et `blog` ont chacun un dossier `presets/<nom>/` :
 
 - `preset.json` : le manifeste (non copié dans le projet généré) ;
 - `app/**/page.tsx` : une page par route déclarée.
@@ -25,7 +25,8 @@ Gabarit nu : aucun dossier `presets/minimal`, aucun manifeste, aucune page en pl
 | `theme` | identifiant d’un fichier de `themes/` |
 | `pages` | au moins 2 pages ; chacune a `route`, `label` (24 caractères max), `title` (5 à 60, unique), `description` (50 à 160), `nav` (présence dans la navigation) et `sections` (ancres `id="..."` présentes dans la page) |
 | `patterns` | patterns installables du catalogue, jamais en quarantaine |
-| `dependencies` | tableau vide : aucune dépendance npm n’est ajoutée sans décision explicite |
+| `dynamicRoutes` | facultatif : routes à segment dynamique (`/articles/[slug]`), chacune avec un `page.tsx` qui exporte `generateMetadata` |
+| `dependencies` | paquets npm ajoutés au `package.json` généré : `name`, `version` exacte (sans `^` ni `~`) et `license` parmi MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause. Un preset avec dépendances livre son `pnpm-lock.yaml`. Tableau vide sinon. |
 | `maturity` | `status` égal à celui de `catalog/assets.json`, et `justification` d’au moins 40 caractères |
 
 `pnpm catalog:check` valide chaque manifeste : thème et patterns existants, un fichier `app/.../page.tsx` par route, aucun fichier de page non déclaré, `export const metadata = pageMetadata("<route>")` dans chaque page, sections présentes, maturité identique au catalogue.
@@ -36,7 +37,13 @@ Gabarit nu : aucun dossier `presets/minimal`, aucun manifeste, aucune page en pl
 
 ### Thème par défaut
 
-Sans `--theme` ni brief, le thème du manifeste s’applique (`marketing` : ocean, `portfolio` : editorial, `studio` : atelier). `--theme` prime. Un brief porte toujours son propre thème (`default` s’il n’en précise pas).
+Sans `--theme` ni brief, le thème du manifeste s’applique (`marketing` : ocean, `portfolio` : editorial, `studio` : atelier, `blog` : editorial). `--theme` prime. Un brief porte toujours son propre thème (`default` s’il n’en précise pas).
+
+### `blog`
+
+Pages du manifeste : accueil (derniers articles), `/articles` (liste) et `/a-propos`. Les articles sont des fichiers `content/posts/<slug>.mdx` compilés par `@next/mdx` (sans plugin remark ou rehype) et déclarés dans `content/posts.ts` (titre, description, date). Ce registre alimente la route `/articles/[slug]` (pages statiques, slug inconnu en 404, métadonnées et Open Graph `article` par article), le flux RSS 2.0 `/feed.xml` (généré sans dépendance, valeurs échappées) et `app/sitemap.ts`. Le preset remplace `next.config.ts` pour activer MDX en gardant les en-têtes de sécurité du gabarit, et ajoute `tests/e2e/articles.spec.ts` (axe, métadonnées, navigation vers chaque article, 404, flux RSS). Dépendances épinglées : `@next/mdx` 16.5.1, `@mdx-js/loader` 3.1.1, `@mdx-js/react` 3.1.1, `@types/mdx` 2.0.14 (licence MIT, vérifiée sur le registre npm).
+
+Quand `templates/base-next/next.config.ts` ou `package.json` change, reporter le changement dans `presets/blog/next.config.ts` et régénérer `presets/blog/pnpm-lock.yaml` (générer le preset, `pnpm install`, recopier le lockfile).
 
 ### Ajouter ou modifier un preset
 

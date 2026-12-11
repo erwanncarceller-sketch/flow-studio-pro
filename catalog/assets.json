@@ -38,6 +38,13 @@
       "description": "Site d’agence ou de studio de 5 pages (accueil, expertises, projets, méthode, contact) en thème atelier, avec les patterns hero, cartes et FAQ."
     },
     {
+      "id": "preset-blog",
+      "type": "preset",
+      "path": "presets/blog",
+      "status": "experimental",
+      "description": "Blog éditorial de 3 pages et articles MDX (accueil, articles, à propos), flux RSS, sitemap et thème editorial ; ajoute 4 paquets MDX épinglés, à valider."
+    },
+    {
       "id": "visual-showroom",
       "type": "pattern",
       "path": "showroom",

@@ -236,6 +236,37 @@ test("chaque preset multi-pages se génère avec ses pages, son thème, ses patt
     }
   }
 });
+test("le preset blog ajoute ses dépendances épinglées, son lockfile, MDX, RSS et sitemap", async () => {
+  const manifest = JSON.parse(await readFile(path.join(factoryRoot, "presets/blog/preset.json"), "utf8"));
+  const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
+  const destination = path.join(temporaryRoot, "carnet");
+  try {
+    await createProject({ slug: "carnet", preset: "blog", target: destination, initializeGit: false });
+    const packageJson = JSON.parse(await readFile(path.join(destination, "package.json"), "utf8"));
+    const lock = (await readFile(path.join(destination, "pnpm-lock.yaml"), "utf8")).replace(/\r\n/g, "\n");
+    assert.ok(manifest.dependencies.length > 0);
+    for (const { name, version } of manifest.dependencies) {
+      assert.equal(packageJson.dependencies[name], version);
+      assert.ok(lock.includes(`'${name}':\n        specifier: ${version}\n`), `${name}@${version} absent du lockfile`);
+    }
+    assert.equal(packageJson.dependencies.next, JSON.parse(await readFile(path.join(factoryRoot, "templates/base-next/package.json"), "utf8")).dependencies.next);
+    assert.match(await readFile(path.join(destination, "next.config.ts"), "utf8"), /Content-Security-Policy[\s\S]*withMDX\(nextConfig\)/);
+    await access(path.join(destination, "mdx-components.tsx"));
+    await access(path.join(destination, "app/articles/[slug]/page.tsx"));
+    await access(path.join(destination, "app/feed.xml/route.ts"));
+    assert.match(await readFile(path.join(destination, "app/sitemap.ts"), "utf8"), /POSTS/);
+  } finally {
+    await rm(temporaryRoot, { recursive: true, force: true });
+  }
+});
+test("le next.config.ts du preset blog reprend celui du gabarit", async () => {
+  const base = (await readFile(path.join(factoryRoot, "templates/base-next/next.config.ts"), "utf8")).replace(/\r\n/g, "\n");
+  const blog = (await readFile(path.join(factoryRoot, "presets/blog/next.config.ts"), "utf8")).replace(/\r\n/g, "\n");
+  const expected = base
+    .replace('import type { NextConfig } from "next";', 'import createMDX from "@next/mdx";\nimport type { NextConfig } from "next";')
+    .replace(/export default nextConfig;\n$/, "");
+  assert.ok(blog.startsWith(expected), "presets/blog/next.config.ts a divergé de templates/base-next/next.config.ts");
+});
 test("minimal reste un gabarit nu : ni dossier, ni pages, ni patterns", async () => {
   const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
   const destination = path.join(temporaryRoot, "nu");
