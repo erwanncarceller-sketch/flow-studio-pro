@@ -103,7 +103,8 @@ La commande refuse un nom invalide et n’écrase jamais un dossier existant.
 ```bash
 pnpm run doctor      # vérifie l’environnement local
 pnpm site:list       # affiche les presets
-pnpm showroom        # sert la bibliothèque visuelle sur http://localhost:4111
+pnpm showroom        # sert la bibliothèque visuelle sur http://127.0.0.1:4111 (--port ou FLOW_SHOWROOM_PORT)
+  pnpm showroom:build  # régénère la page depuis le catalogue (sites complets, preuves, commandes pattern:add)
 pnpm pattern:list    # liste les comportements réutilisables
 pnpm pattern:inspect button-magnetic # affiche le contrat d’un pattern
 pnpm learning:capture # enregistre une leçon générique dans _private/learning-inbox/
@@ -144,7 +145,7 @@ Les workflows peuvent déposer automatiquement un apprentissage générique dans
 
 ## Bibliothèque visuelle
 
-Lancer `pnpm showroom`, puis ouvrir <http://127.0.0.1:4111>. La page regroupe les navigations, boutons, mouvements et galeries avec filtres par catégorie et statut. `catalog/patterns.json` est la source unique : `pnpm pattern:list` affiche le nombre de patterns et leur statut à jour. `pnpm pattern:inspect <id>` rend le contrat de réutilisation directement exploitable. Un actif `quarantined` peut être montré ou étudié, mais ne doit jamais être copié automatiquement dans un site de production.
+Lancer `pnpm showroom`, puis ouvrir <http://127.0.0.1:4111>. La page regroupe les navigations, boutons, mouvements et galeries avec filtres par catégorie et statut. `catalog/patterns.json` est la source unique : `pnpm pattern:list` affiche le nombre de patterns et leur statut à jour. `pnpm pattern:inspect <id>` rend le contrat de réutilisation directement exploitable. La section "Sites complets" (preset × thème, aperçu mobile 360 px et bureau) et le catalogue (preuves, commande `pattern:add` à copier) sont générés dans `showroom/index.html` par `pnpm showroom:build` ; un test échoue si la page est périmée. Le port se règle avec `--port` ou `FLOW_SHOWROOM_PORT`. Un actif `quarantined` peut être montré ou étudié, mais ne doit jamais être copié automatiquement dans un site de production.
 
 ## Compatibilité entretenue
 

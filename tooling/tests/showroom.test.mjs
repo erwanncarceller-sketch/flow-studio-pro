@@ -108,3 +108,64 @@ test("un pattern expose un contrat consultable sans injection automatique", () =
   assert.match(result.stdout, /Mouvement réduit/);
   assert.match(result.stdout, /Réutilisation/);
 });
+
+test("la page est générée depuis le catalogue et contient chaque pattern, preuves et commande", async () => {
+  const { loadShowroomData, applyGenerated, addCommand, escapeHtml } = await import("../showroom.mjs");
+  const html = (await readFile(path.join(factoryRoot, "showroom/index.html"), "utf8")).replace(/\r\n/g, "\n");
+  const data = await loadShowroomData();
+  assert.equal(html, applyGenerated(html, data), "showroom/index.html périmé : node tooling/showroom.mjs build");
+  const ids = [...html.matchAll(/data-catalog-pattern="([a-z0-9-]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(ids.sort(), data.catalog.patterns.map((pattern) => pattern.id).sort());
+  for (const pattern of data.catalog.patterns.filter((item) => item.install)) {
+    assert.ok(html.includes(escapeHtml(addCommand(pattern.id))), `${pattern.id} : commande pattern:add absente`);
+  }
+  for (const pattern of data.catalog.patterns.filter((item) => item.evidence?.length)) {
+    for (const item of pattern.evidence.filter((entry) => entry.ref)) assert.ok(html.includes(item.ref), `${pattern.id} : preuve ${item.ref} absente`);
+  }
+  assert.ok(html.includes(`<strong data-pattern-count>${data.catalog.patterns.length}</strong>`));
+});
+test("le test de cohérence détecte un pattern du catalogue absent de la page", async () => {
+  const { loadShowroomData, applyGenerated } = await import("../showroom.mjs");
+  const html = (await readFile(path.join(factoryRoot, "showroom/index.html"), "utf8")).replace(/\r\n/g, "\n");
+  const data = await loadShowroomData();
+  const extra = { ...data.catalog.patterns[0], id: "pattern-fantome" };
+  const changed = applyGenerated(html, { ...data, catalog: { patterns: [...data.catalog.patterns, extra] } });
+  assert.notEqual(changed, html);
+  assert.ok(changed.includes('data-catalog-pattern="pattern-fantome"'));
+  assert.equal(html.includes('data-catalog-pattern="pattern-fantome"'), false);
+});
+test("la vue sites complets couvre chaque preset et chaque thème", async () => {
+  const { loadShowroomData } = await import("../showroom.mjs");
+  const html = await readFile(path.join(factoryRoot, "showroom/index.html"), "utf8");
+  const { presets, themes } = await loadShowroomData();
+  assert.equal(presets.length, 7);
+  for (const preset of presets) {
+    assert.ok(html.includes(`data-site-preset="${preset.id}"`), `${preset.id} absent`);
+    for (const theme of themes) {
+      const block = html.slice(html.indexOf(`data-site-preset="${preset.id}"`));
+      assert.ok(block.includes(`data-site-theme="${theme.id}"`));
+    }
+  }
+  assert.match(html, /data-site-viewport="mobile"/);
+  assert.match(html, /data-site-viewport="desktop"/);
+  const css = await readFile(path.join(factoryRoot, "showroom/showroom.css"), "utf8");
+  assert.match(css, /\.site-preview \{ width: 360px; max-width: 100%/);
+});
+test("les valeurs du catalogue sont échappées dans la page générée", async () => {
+  const { loadShowroomData, renderGenerated } = await import("../showroom.mjs");
+  const data = await loadShowroomData();
+  const hostile = '<img src=x onerror=alert(1)>"\'&';
+  const pattern = { ...data.catalog.patterns[0], id: "hostile", title: hostile, description: hostile, showroomAnchor: hostile, evidence: [{ kind: "keyboard", ref: hostile }] };
+  const out = renderGenerated({ ...data, catalog: { patterns: [pattern] }, presets: [{ ...data.presets[0], description: hostile }] });
+  assert.equal(out.includes("<img"), false);
+  assert.ok(out.includes("&lt;img src=x onerror=alert(1)&gt;&quot;&#39;&amp;"));
+});
+test("le port est configurable et le serveur reste sur 127.0.0.1", async () => {
+  const { resolvePort } = await import("../showroom.mjs");
+  assert.equal(resolvePort([], {}), 4111);
+  assert.equal(resolvePort([], { FLOW_SHOWROOM_PORT: "4300" }), 4300);
+  assert.equal(resolvePort(["--port", "4400"], { FLOW_SHOWROOM_PORT: "4300" }), 4400);
+  assert.throws(() => resolvePort(["--port", "0"]));
+  assert.throws(() => resolvePort([], { FLOW_SHOWROOM_PORT: "abc" }));
+  assert.match(await readFile(path.join(factoryRoot, "tooling/showroom.mjs"), "utf8"), /listen\(port, "127\.0\.0\.1"/);
+});

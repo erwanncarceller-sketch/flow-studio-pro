@@ -481,3 +481,32 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .universe-card--glass.is-menu-open .glass-orb--one { transform: translate(-4rem, 1.4rem) scale(.88); }
 .universe-card--mono.is-menu-open .mono-grid { transform: scale(1.08); opacity: .72; }
 .universe-card--terminal.is-menu-open .terminal-stars { transform: translateY(-1.5rem); opacity: .65; }
+
+/* Sites complets : aperçus schématiques preset × thème, mobile 360 px ou bureau. */
+.site-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 1.5rem; }
+.site-card { display: grid; gap: 1rem; min-width: 0; padding: 1.25rem; border: 1px solid var(--line); background: var(--paper); }
+.site-card header { display: flex; justify-content: space-between; gap: 1rem; }
+.site-card h3, .site-card p { margin: 0; }
+.site-card header p, .site-meta { color: var(--muted); font-size: 0.9rem; }
+.site-controls { display: grid; gap: 0.5rem; }
+.site-frame { overflow-x: auto; border: 1px solid var(--line); background: var(--page); padding: 0.75rem; }
+.site-preview { width: 360px; max-width: 100%; margin-inline: auto; overflow: hidden; border: 1px solid var(--p-border); border-radius: var(--p-radius); background: var(--p-bg); color: var(--p-text); }
+.site-card[data-viewport="desktop"] .site-preview { width: 960px; max-width: none; }
+.site-preview[hidden] { display: none; }
+.site-preview__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 1rem; background: var(--p-surface); border-bottom: 1px solid var(--p-border); }
+.site-preview__bar nav { display: flex; flex-wrap: wrap; gap: 0.75rem; color: var(--p-muted); font-size: 0.8rem; }
+.site-preview__body { display: grid; gap: 0.6rem; justify-items: start; padding: 1.5rem 1rem; }
+.site-preview__body h4 { margin: 0; font-size: 1.4rem; line-height: 1.1; }
+.site-preview__body p { margin: 0; color: var(--p-muted); font-size: 0.9rem; }
+.site-preview__cta { padding: 0.5rem 1rem; border-radius: 999px; background: var(--p-primary); color: var(--p-on-primary); font-size: 0.85rem; }
+.site-preview__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding: 0 1rem 1rem; }
+.site-preview__cards i { height: 3rem; border: 1px solid var(--p-border); border-radius: calc(var(--p-radius) / 2); background: var(--p-surface); }
+/* Catalogue généré : preuves et commande d'installation. */
+.catalog-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem 1rem; }
+.catalog-entry > .catalog-evidence, .catalog-entry > .catalog-command, .catalog-entry > p { grid-column: 1 / -1; }
+.catalog-entry p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.evidence-list { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; overflow-wrap: anywhere; }
+.evidence-empty { font-size: 0.85rem; }
+.command-box { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.command-box[hidden] { display: none; }
+.command-box code { overflow-wrap: anywhere; }

@@ -11,6 +11,7 @@
     "site:create": "node tooling/factory.mjs create",
     "site:list": "node tooling/factory.mjs list",
     "showroom": "node tooling/showroom.mjs",
+    "showroom:build": "node tooling/showroom.mjs build",
     "pattern:list": "node tooling/patterns.mjs list",
     "pattern:inspect": "node tooling/patterns.mjs inspect",
     "pattern:add": "node tooling/patterns.mjs add",

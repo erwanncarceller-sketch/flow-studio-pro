@@ -1,9 +1,3 @@
-const CATEGORY_LABELS = {
-  navigation: "Navigation",
-  button: "Boutons",
-  motion: "Animations",
-  gallery: "Galeries",
-};
 
 const STATUS_LABELS = {
   stable: "Stable",
@@ -12,19 +6,7 @@ const STATUS_LABELS = {
   quarantined: "Quarantaine",
 };
 
-function element(tag, { className, text, attributes = {} } = {}, children = []) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = String(text);
-  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, String(value));
-  node.append(...children);
-  return node;
-}
 
-function statusBadge(status) {
-  const label = STATUS_LABELS[status] ?? status;
-  return element("span", { className: `status ${status}`, text: label });
-}
 
 function applyPatternMeta(patterns) {
   const byId = new Map(patterns.map((pattern) => [pattern.id, pattern]));
@@ -50,19 +32,6 @@ function updateInventory(patterns) {
   if (countNode) countNode.textContent = String(patterns.length);
   if (stableNode) stableNode.textContent = String(stableCount);
   if (testedNode) testedNode.textContent = String(testedCount);
-}
-
-function renderCatalog(patterns) {
-  const catalog = document.querySelector("[data-pattern-catalog]");
-  if (!catalog) return;
-  // Construction DOM avec textContent : aucune valeur du catalogue n’est interprétée comme HTML.
-  catalog.replaceChildren(...patterns.map((pattern) => element("article", { className: "catalog-row" }, [
-    element("div", {}, [
-      element("strong", {}, [element("a", { text: pattern.title, attributes: { href: `#${pattern.showroomAnchor}` } })]),
-      element("small", { text: `${CATEGORY_LABELS[pattern.category] ?? pattern.category} · ${pattern.id}` }),
-    ]),
-    statusBadge(pattern.status),
-  ])));
 }
 
 function getActiveFilters(root) {
@@ -180,7 +149,6 @@ async function loadCatalog() {
     const data = await response.json();
     applyPatternMeta(data.patterns);
     updateInventory(data.patterns);
-    renderCatalog(data.patterns);
     initFilters();
     return data.patterns;
   } catch {
@@ -202,13 +170,63 @@ async function loadCatalog() {
       };
     });
     updateInventory(patterns);
-    renderCatalog(patterns);
     initFilters();
     return patterns;
   }
 }
 
+function initSitePreviews() {
+  for (const card of document.querySelectorAll("[data-site-preset]")) {
+    const mark = (selector, key, value) => {
+      for (const button of card.querySelectorAll(selector)) {
+        const active = button.dataset[key] === value;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      }
+    };
+    card.addEventListener("click", (event) => {
+      const theme = event.target.closest("[data-site-theme]");
+      const viewport = event.target.closest("[data-site-viewport]");
+      if (theme) {
+        mark("[data-site-theme]", "siteTheme", theme.dataset.siteTheme);
+        for (const preview of card.querySelectorAll("[data-preview-theme]")) preview.hidden = preview.dataset.previewTheme !== theme.dataset.siteTheme;
+      }
+      if (viewport) {
+        mark("[data-site-viewport]", "siteViewport", viewport.dataset.siteViewport);
+        card.dataset.viewport = viewport.dataset.siteViewport;
+      }
+    });
+  }
+}
+// La commande est écrite dans la page à la génération : le script ne fait que l’afficher et la copier.
+function initCommands() {
+  for (const button of document.querySelectorAll("[data-show-command]")) {
+    const box = document.getElementById("command-" + button.dataset.showCommand);
+    if (!box) continue;
+    button.addEventListener("click", () => {
+      box.hidden = !box.hidden;
+      button.setAttribute("aria-expanded", String(!box.hidden));
+    });
+    const copy = box.querySelector("[data-copy-command]");
+    const status = box.querySelector("[data-copy-status]");
+    const text = box.querySelector("[data-command-text]");
+    copy?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text.textContent);
+        status.textContent = "Copié.";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        window.getSelection()?.removeAllRanges();
+        window.getSelection()?.addRange(range);
+        status.textContent = "Sélectionné : copiez avec Ctrl+C.";
+      }
+    });
+  }
+}
 window.FlowStudioPatterns?.init(document);
+initSitePreviews();
+initCommands();
 initUniverseMenus();
 initLiquidSurfaces();
 loadCatalog();
