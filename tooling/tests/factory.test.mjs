@@ -267,12 +267,14 @@ test("le next.config.ts du preset blog reprend celui du gabarit", async () => {
     .replace(/export default nextConfig;\n$/, "");
   assert.ok(blog.startsWith(expected), "presets/blog/next.config.ts a divergé de templates/base-next/next.config.ts");
 });
-test("le content/site.ts du preset service-local reprend celui du gabarit et reste bloqué par release:check", async () => {
+test("le content/site.ts des presets service-local et landing reprend celui du gabarit et reste bloqué par release:check", async () => {
   const base = (await readFile(path.join(factoryRoot, "templates/base-next/content/site.ts"), "utf8")).replace(/\r\n/g, "\n");
-  const local = (await readFile(path.join(factoryRoot, "presets/service-local/content/site.ts"), "utf8")).replace(/\r\n/g, "\n");
-  assert.ok(local.startsWith(base), "presets/service-local/content/site.ts a divergé de templates/base-next/content/site.ts");
-  assert.match(local, /export const BUSINESS/);
-  assert.match(local, /À compléter/);
+  for (const [preset, exported] of [["service-local", "BUSINESS"], ["landing", "LAUNCH"]]) {
+    const local = (await readFile(path.join(factoryRoot, "presets", preset, "content/site.ts"), "utf8")).replace(/\r\n/g, "\n");
+    assert.ok(local.startsWith(base), `presets/${preset}/content/site.ts a divergé de templates/base-next/content/site.ts`);
+    assert.match(local, new RegExp(`export const ${exported}`));
+    assert.match(local, /À compléter/);
+  }
   const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
   const destination = path.join(temporaryRoot, "boulangerie");
   try {

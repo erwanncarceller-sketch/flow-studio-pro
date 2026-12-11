@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "landing",
+  "description": "Landing de lancement d’un produit ou service : page d’annonce, tarifs de lancement et inscription à la liste d’attente.",
+  "theme": "contraste",
+  "pages": [
+    {
+      "route": "/",
+      "label": "Accueil",
+      "title": "Bientôt disponible : le lancement",
+      "description": "Le problème résolu, les fonctionnalités clés, les premiers retours et la date de lancement, avec l’inscription à la liste d’attente.",
+      "nav": false,
+      "sections": ["probleme", "fonctionnalites", "temoignages", "questions"]
+    },
+    {
+      "route": "/tarifs",
+      "label": "Tarifs",
+      "title": "Tarifs de lancement",
+      "description": "Les formules prévues au lancement, leur contenu et l’avantage réservé aux personnes inscrites sur la liste d’attente.",
+      "nav": true,
+      "sections": ["formules"]
+    },
+    {
+      "route": "/inscription",
+      "label": "S’inscrire",
+      "title": "Rejoindre la liste d’attente",
+      "description": "Laissez votre adresse e-mail pour être prévenu du lancement et profiter de l’offre réservée aux premiers inscrits.",
+      "nav": true,
+      "sections": ["liste-attente"]
+    }
+  ],
+  "patterns": ["navigation-editorial", "hero-split", "section-block", "card-grid", "testimonials-grid", "pricing-tiers", "faq-accordion"],
+  "dependencies": [],
+  "maturity": {
+    "status": "tested",
+    "justification": "Génération et pnpm check (e2e dont axe WCAG 2.2 AA sur chaque page, navigation, 404, métadonnées, validation du formulaire d’inscription) exécutés hors de l’usine ; patterns du lot 7 experimental, inscription par messagerie sans service d’envoi : pas stable."
+  }
+}

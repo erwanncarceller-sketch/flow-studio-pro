@@ -8,7 +8,7 @@ Gabarit nu : aucun dossier `presets/minimal`, aucun manifeste, aucune page en pl
 
 ## Presets multi-pages
 
-`marketing`, `portfolio`, `studio`, `blog` et `service-local` ont chacun un dossier `presets/<nom>/` :
+`marketing`, `portfolio`, `studio`, `blog`, `service-local` et `landing` ont chacun un dossier `presets/<nom>/` :
 
 - `preset.json` : le manifeste (non copié dans le projet généré) ;
 - `app/**/page.tsx` : une page par route déclarée.
@@ -37,7 +37,7 @@ Gabarit nu : aucun dossier `presets/minimal`, aucun manifeste, aucune page en pl
 
 ### Thème par défaut
 
-Sans `--theme` ni brief, le thème du manifeste s’applique (`marketing` : ocean, `portfolio` : editorial, `studio` : atelier, `blog` : editorial, `service-local` : terracotta). `--theme` prime. Un brief porte toujours son propre thème (`default` s’il n’en précise pas).
+Sans `--theme` ni brief, le thème du manifeste s’applique (`marketing` : ocean, `portfolio` : editorial, `studio` : atelier, `blog` : editorial, `service-local` : terracotta, `landing` : contraste). `--theme` prime. Un brief porte toujours son propre thème (`default` s’il n’en précise pas).
 
 ### `blog`
 
@@ -49,7 +49,11 @@ Quand `templates/base-next/next.config.ts` ou `package.json` change, reporter le
 
 Pages : accueil (prestations phares, horaires et coordonnées), `/services` (prestations, zone desservie, FAQ), `/horaires` (tableau des horaires, fermetures exceptionnelles, adresse et accès) et `/contact` (coordonnées et formulaire). Les informations pratiques (`BUSINESS` : téléphone, adresse, accès, zone, horaires par jour au format `HH:MM`) vivent dans `content/site.ts`, que le preset remplace par le fichier du gabarit suivi de `BUSINESS` : `pnpm release:check` bloque donc la publication tant qu’une valeur « À compléter » subsiste. Le lien `tel:` n’est rendu qu’une fois `BUSINESS.phone.tel` renseigné. Composants locaux : `opening-hours` (tableau avec en-têtes de ligne et `<time>`) et `contact-details` (liste de définitions, `<address>`, liens `tel:` et `mailto:`). Test e2e ajouté : `tests/e2e/service-local.spec.ts`. Aucune dépendance ajoutée.
 
-Quand `templates/base-next/content/site.ts` change, reporter le changement en tête de `presets/service-local/content/site.ts` (un test d’usine échoue sinon).
+Quand `templates/base-next/content/site.ts` change, reporter le changement en tête de `presets/service-local/content/site.ts` et de `presets/landing/content/site.ts` (un test d’usine échoue sinon).
+
+### `landing`
+
+Landing de lancement : accueil (promesse, problème, fonctionnalités, premiers retours, FAQ), `/tarifs` (formules de lancement, prix « À compléter ») et `/inscription` (liste d’attente). La date et l’avantage de lancement (`LAUNCH`) vivent dans `content/site.ts`, bloqués par `pnpm release:check` tant qu’ils valent « À compléter ». Le formulaire `waitlist-form` (composant client local) valide l’adresse et l’accord, place le focus et `aria-invalid` sur le champ fautif, annonce l’erreur (`role="alert"`) puis ouvre la messagerie du visiteur avec l’inscription préremplie, comme le formulaire du gabarit : aucun service d’e-mailing n’est branché. Les témoignages sont des emplacements à remplacer par des retours réels, publiés avec l’accord de leurs auteurs. Test e2e ajouté : `tests/e2e/landing.spec.ts`. Aucune dépendance ajoutée.
 
 ### Ajouter ou modifier un preset
 

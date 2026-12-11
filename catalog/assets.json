@@ -52,6 +52,13 @@
       "description": "Site de commerce ou service de proximité de 4 pages (accueil, services, horaires et accès, contact) en thème terracotta, avec tableau d’horaires, coordonnées et formulaire."
     },
     {
+      "id": "preset-landing",
+      "type": "preset",
+      "path": "presets/landing",
+      "status": "tested",
+      "description": "Landing de lancement de 3 pages (accueil, tarifs, inscription) en thème contraste, avec témoignages, tarifs, FAQ et formulaire de liste d’attente par messagerie."
+    },
+    {
       "id": "visual-showroom",
       "type": "pattern",
       "path": "showroom",
