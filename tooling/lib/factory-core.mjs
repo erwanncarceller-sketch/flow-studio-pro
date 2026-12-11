@@ -93,7 +93,7 @@ async function fingerprint(directory) {
 function applyTokens(relativePath, content, tokens) {
   if (!textExtensions.has(path.extname(relativePath))) return content;
   let text = content.toString("utf8");
-  for (const [token, value] of Object.entries(tokens)) text = text.replaceAll(token, value);
+  for (const [token, value] of Object.entries(tokens)) text = text.replaceAll(token, () => value);
   return Buffer.from(text, "utf8");
 }
 

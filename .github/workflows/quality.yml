@@ -22,6 +22,12 @@ jobs:
       - run: pnpm --dir templates/base-next install --frozen-lockfile
       - run: pnpm template:audit
       - run: pnpm --dir templates/base-next check
+      - name: Vérifier un site généré depuis un brief
+        run: |
+          target="$(mktemp -d)/brief-site"
+          pnpm site:create --brief docs/brief.example.json --target "$target" --no-git
+          pnpm --dir "$target" install --frozen-lockfile
+          pnpm --dir "$target" check
       - name: Vérifier les presets générés
         run: |
           target_root="$(mktemp -d)"

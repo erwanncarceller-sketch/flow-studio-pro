@@ -1,5 +1,7 @@
 # Workflow brief → site
 
+## 0. Brief structuré (préféré)
+Traduire le brief en JSON conforme à `brief.schema.json` (exemple : `docs/brief.example.json`), hors de l’usine et sans donnée privée. Vérifier sans écrire avec `pnpm site:create --brief <brief.json> --dry-run`, puis créer avec `pnpm site:create --brief <brief.json>`. Les options explicites (`--name`, `--preset`, `--theme`) priment sur le brief. Un brief invalide est refusé avec le nom de chaque champ fautif. Sans brief structuré, utiliser `pnpm site:create <slug> --name "<nom>" --preset <preset>`.
 ## 1. Extraire le brief
 
 Construire mentalement cette fiche avant de modifier des fichiers :

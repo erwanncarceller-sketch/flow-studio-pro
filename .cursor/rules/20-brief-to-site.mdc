@@ -5,4 +5,5 @@ alwaysApply: false
 
 Applique `skills/create-site-from-brief/SKILL.md` et son workflow `skills/create-site-from-brief/references/workflow.md`.
 
+Pour créer le projet, préfère `pnpm site:create --brief <brief.json> --dry-run` puis `pnpm site:create --brief <brief.json>` (contrat : `brief.schema.json`).
 Avance sur la base d’hypothèses prudentes lorsqu’une information non bloquante manque. Exécute la création, l’installation et les contrôles localement. Ne copie pas le brief brut dans le maître, n’utilise pas les actifs en quarantaine et ne déploie rien sans accord explicite.

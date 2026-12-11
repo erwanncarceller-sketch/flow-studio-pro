@@ -50,7 +50,7 @@ pnpm site:create --brief docs/brief.example.json --dry-run   # affiche fichiers 
 pnpm site:create --brief docs/brief.example.json             # crée le projet
 ```
 
-Le slug est déduit du nom si le brief ne le fournit pas. Les options explicites (`--name`, `--preset`, `--theme`, `--target`) priment sur le brief. Les valeurs absentes restent marquées « À compléter » ou `contact@example.com`, ce que `pnpm release:check` bloque avant publication. Types de site acceptés : `page-simple` (preset `minimal`), `vitrine` (`marketing`), `portfolio` et `agence` (`studio`). Le fichier `.factory.json` du projet enregistre la version de l’usine, l’empreinte du gabarit et l’empreinte de chaque fichier généré.
+Le slug est déduit du nom si le brief ne le fournit pas. Les options explicites (`--name`, `--preset`, `--theme`, `--target`) priment sur le brief. Les valeurs absentes restent marquées « À compléter » ou `contact@example.com`, ce que `pnpm release:check` bloque avant publication. Limites actuelles : `theme` n’accepte que `default` et n’est lu par aucun fichier du gabarit (le dossier `themes/` n’existe pas encore) ; `pages` produit seulement une liste à cocher dans `PROJECT.md`, sans route générée ; la langue est limitée à `fr`. Types de site acceptés : `page-simple` (preset `minimal`), `vitrine` (`marketing`), `portfolio` et `agence` (`studio`). Le fichier `.factory.json` du projet enregistre la version de l’usine, l’empreinte du gabarit et l’empreinte de chaque fichier généré.
 
 ## Créer directement depuis un brief rédigé
 

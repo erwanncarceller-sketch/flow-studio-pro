@@ -48,6 +48,21 @@ test("la CLI rejette un brief illisible avec un message clair", async () => {
   }
 });
 
+test("les valeurs du brief contenant $& ou $$ sont écrites telles quelles", async () => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), "flow-brief-"));
+  try {
+    const description = "Tarif 5$$ pour $& et plus, sur rendez-vous uniquement.";
+    const brief = validateBrief({ schemaVersion: 1, name: "Studio $& Test", siteType: "vitrine", content: { description } });
+    const destination = path.join(directory, "site");
+    await createProject({ brief, target: destination, initializeGit: false });
+    const site = await readFile(path.join(destination, "content/site.ts"), "utf8");
+    assert.ok(site.includes(description));
+    assert.ok(site.includes("Studio $& Test"));
+    assert.ok(!site.includes("__SITE_DESCRIPTION__"));
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
 test("--dry-run liste fichiers et valeurs sans rien écrire", async () => {
   const directory = await mkdtemp(path.join(os.tmpdir(), "flow-brief-"));
   try {

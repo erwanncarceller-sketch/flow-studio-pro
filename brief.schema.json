@@ -13,8 +13,9 @@
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "description": "Déduit du nom si absent." },
     "siteType": { "enum": ["page-simple", "vitrine", "portfolio", "agence"], "description": "page-simple → minimal, vitrine → marketing, portfolio → portfolio, agence → studio." },
     "language": { "enum": ["fr"], "default": "fr" },
-    "theme": { "type": "string", "default": "default", "description": "Identifiant d’un thème disponible (voir themes/)." },
+    "theme": { "type": "string", "default": "default", "description": "Identifiant d’un thème disponible. Limite actuelle : seul « default » existe et aucun fichier du gabarit ne lit encore cette valeur." },
     "pages": {
+      "description": "Limite actuelle : les pages deviennent une liste à cocher dans PROJECT.md ; aucune route n’est générée.",
       "type": "array",
       "maxItems": 20,
       "items": {
@@ -23,7 +24,7 @@
         "required": ["slug", "title"],
         "properties": {
           "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-          "title": { "type": "string", "minLength": 2, "maxLength": 80 }
+          "title": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[^\"\\\\<>{}`]*$" }
         }
       }
     },
@@ -31,7 +32,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "description": { "type": "string", "minLength": 20, "maxLength": 300 }
+        "description": { "type": "string", "minLength": 20, "maxLength": 300, "pattern": "^[^\"\\\\<>{}`]*$" }
       }
     },
     "contact": {

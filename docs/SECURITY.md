@@ -32,6 +32,7 @@ Les règles de détection ont une source unique : `templates/base-next/scripts/s
 
 - `pnpm security:check` (usine) ajoute la règle `personal-path` : aucun chemin `/Users/<nom>/` ou `C:\Users\<nom>\` dans la partie versionnée.
 - `pnpm github:guard --project <chemin>` analyse le contenu des fichiers suivis par Git. Le mode par défaut `--mode private` bloque sur les secrets ; `--mode public` bloque aussi sur les marqueurs provisoires (« À compléter », `contact@example.com`…) de `content/site.ts` et `content/legal.ts`, comme `pnpm release:check` dans le projet.
+- Limites : seuls les fichiers suivis de l’arbre de travail sont lus. Les fichiers de plus de 1 Mo ou binaires sont ignorés, et un secret présent dans un commit antérieur n’est pas détecté alors que `publish` envoie l’historique. Vérifier l’historique (`git log -p`) avant toute publication.
 - `check` et `publish` appliquent les mêmes contrôles que `guard` en mode privé.
 
 Le `.env.example` du gabarit n’a pas été relu lors de l’ajout de ces règles (accès refusé par la configuration locale de l’agent). Il reste à relire par l’utilisateur pour confirmer qu’il ne contient que des placeholders.
