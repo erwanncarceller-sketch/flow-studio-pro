@@ -8,7 +8,7 @@ Gabarit nu : aucun dossier `presets/minimal`, aucun manifeste, aucune page en pl
 
 ## Presets multi-pages
 
-`marketing`, `portfolio`, `studio`, `blog`, `service-local` et `landing` ont chacun un dossier `presets/<nom>/` :
+`marketing`, `portfolio`, `studio`, `blog`, `service-local`, `landing` et `boutique` ont chacun un dossier `presets/<nom>/` :
 
 - `preset.json` : le manifeste (non copié dans le projet généré) ;
 - `app/**/page.tsx` : une page par route déclarée.
@@ -37,7 +37,7 @@ Gabarit nu : aucun dossier `presets/minimal`, aucun manifeste, aucune page en pl
 
 ### Thème par défaut
 
-Sans `--theme` ni brief, le thème du manifeste s’applique (`marketing` : ocean, `portfolio` : editorial, `studio` : atelier, `blog` : editorial, `service-local` : terracotta, `landing` : contraste). `--theme` prime. Un brief porte toujours son propre thème (`default` s’il n’en précise pas).
+Sans `--theme` ni brief, le thème du manifeste s’applique (`marketing` : ocean, `portfolio` : editorial, `studio` : atelier, `blog` : editorial, `service-local` : terracotta, `landing` : contraste, `boutique` : ocean). `--theme` prime. Un brief porte toujours son propre thème (`default` s’il n’en précise pas).
 
 ### `blog`
 
@@ -54,6 +54,13 @@ Quand `templates/base-next/content/site.ts` change, reporter le changement en t�
 ### `landing`
 
 Landing de lancement : accueil (promesse, problème, fonctionnalités, premiers retours, FAQ), `/tarifs` (formules de lancement, prix « À compléter ») et `/inscription` (liste d’attente). La date et l’avantage de lancement (`LAUNCH`) vivent dans `content/site.ts`, bloqués par `pnpm release:check` tant qu’ils valent « À compléter ». Le formulaire `waitlist-form` (composant client local) valide l’adresse et l’accord, place le focus et `aria-invalid` sur le champ fautif, annonce l’erreur (`role="alert"`) puis ouvre la messagerie du visiteur avec l’inscription préremplie, comme le formulaire du gabarit : aucun service d’e-mailing n’est branché. Les témoignages sont des emplacements à remplacer par des retours réels, publiés avec l’accord de leurs auteurs. Test e2e ajouté : `tests/e2e/landing.spec.ts`. Aucune dépendance ajoutée.
+
+### `boutique`
+Boutique en ligne de démonstration : accueil (sélection, catégories, questions sur livraison, retours et paiement), `/boutique` (catalogue avec filtres par catégorie, tri par prix et recherche par l’adresse `?q=`), `/boutique/[slug]` (une fiche statique par produit, slug inconnu en 404, métadonnées et Open Graph par produit) et `/panier`. Le catalogue vit dans `content/products.ts` (slug, nom, catégorie, prix en centimes, caractéristiques, contenu du colis, couleur de l’illustration, photo facultative servie depuis `public/`) ; la fiche, le catalogue, la recherche et `app/sitemap.ts` en découlent. Les réglages (`SHOP` : seuil de livraison offerte, forfait, quantité maximale, message de validation, conditions de retour) vivent dans `content/site.ts`, que le preset remplace par le fichier du gabarit suivi de `SHOP` : `catalogNotice` et `returnsPolicy` valent « À compléter », donc `pnpm release:check` bloque la publication tant que le catalogue de démonstration n’est pas remplacé.
+
+Composants locaux : en-tête (remplace celui des presets, même navigation `PAGES`, avec recherche et panier), recherche (`content/search.ts`, insensible à la casse et aux accents, tous les mots requis ; suggestions en combobox ARIA 1.2 au clavier et à la souris), panier (`cart-store.ts` : stockage local du navigateur, slugs et quantités uniquement, toute valeur relue est revalidée) et illustration SVG neutre aux couleurs du produit tant qu’aucune photo n’est fournie. `content/legal.ts` reprend celui du gabarit, seule la phrase sur les traceurs mentionne le panier local (un test d’usine vérifie l’écart). Aucun paiement, stock ni service tiers n’est branché : la validation du panier affiche `SHOP.checkoutNotice`. Brancher un paiement demande une décision explicite (prestataire, CSP, politique de confidentialité, conditions générales de vente). Test e2e ajouté : `tests/e2e/boutique.spec.ts` (catalogue, filtres, tri, recherche, chaque fiche avec axe, 404, ouverture en haut de page, panier, livraison, stockage corrompu, aucune requête hors origine). Aucune dépendance ajoutée.
+
+Quand `templates/base-next/content/site.ts` ou `content/legal.ts` change, reporter le changement dans `presets/boutique/content/` (un test d’usine échoue sinon).
 
 ### Ajouter ou modifier un preset
 

@@ -26,7 +26,9 @@ export const metadata: Metadata = {
 };
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="fr">
+    // data-scroll-behavior : depuis Next 16, sans cet attribut, le défilement doux de globals.css reste actif pendant
+    // une navigation ; le retour en haut de la nouvelle page est alors annulé et elle s'ouvre décalée.
+    <html lang="fr" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#contenu">Aller au contenu principal</a>
         {children}

@@ -13,6 +13,19 @@ test("doctor signale Node.js et la structure de l’usine", () => {
   assert.match(result.stdout, /GitHub CLI/);
 });
 
+test("doctor avertit quand pnpm n'est joignable que par corepack", () => {
+  const isolatedPath = path.dirname(process.execPath);
+  const env = { ...process.env, PATH: isolatedPath, Path: isolatedPath };
+  const result = spawnSync(process.execPath, [doctor], { cwd: factoryRoot, encoding: "utf8", env });
+  // Ce PATH ne contient que le dossier de Node : pnpm y est absent, ou présent seulement par corepack.
+  if (/OK — pnpm \([^)]*via corepack\)/.test(result.stdout)) {
+    assert.match(result.stdout, /AVERTISSEMENT — pnpm dans le PATH \(absent\) → pnpm n’est pas dans le PATH/);
+    assert.match(result.stdout, /corepack enable/);
+  } else {
+    assert.doesNotMatch(result.stdout, /pnpm dans le PATH/);
+  }
+});
+
 test("doctor échoue avec un indice de correction si Git est absent", () => {
   const isolatedPath = path.dirname(process.execPath);
   const env = { ...process.env, PATH: isolatedPath, Path: isolatedPath };

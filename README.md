@@ -50,7 +50,7 @@ pnpm site:create --brief docs/brief.example.json --dry-run   # affiche fichiers 
 pnpm site:create --brief docs/brief.example.json             # crée le projet
 ```
 
-Le slug est déduit du nom si le brief ne le fournit pas. Les options explicites (`--name`, `--preset`, `--theme`, `--target`) priment sur le brief. Les valeurs absentes restent marquées « À compléter » ou `contact@example.com`, ce que `pnpm release:check` bloque avant publication. Le thème (`--theme` ou champ `theme`, voir `themes/README.md`) est appliqué à `branding.json` et aux tokens de `app/globals.css`. Limites actuelles : `pages` produit seulement une liste à cocher dans `PROJECT.md`, sans route générée ; la langue est limitée à `fr`. Types de site acceptés : `page-simple` (preset `minimal`), `vitrine` (`marketing`), `portfolio` et `agence` (`studio`). Le fichier `.factory.json` du projet enregistre la version de l’usine, l’empreinte du gabarit et l’empreinte de chaque fichier généré.
+Le slug est déduit du nom si le brief ne le fournit pas. Les options explicites (`--name`, `--preset`, `--theme`, `--target`) priment sur le brief. Les valeurs absentes restent marquées « À compléter » ou `contact@example.com`, ce que `pnpm release:check` bloque avant publication. Le thème (`--theme` ou champ `theme`, voir `themes/README.md`) est appliqué à `branding.json` et aux tokens de `app/globals.css`. Limites actuelles : `pages` produit seulement une liste à cocher dans `PROJECT.md`, sans route générée ; la langue est limitée à `fr`. Types de site acceptés, un par preset : `page-simple` (preset `minimal`), `vitrine` (`marketing`), `portfolio`, `agence` (`studio`), `blog`, `commerce-local` (`service-local`), `lancement` (`landing`) et `boutique`. Le fichier `.factory.json` du projet enregistre la version de l’usine, l’empreinte du gabarit et l’empreinte de chaque fichier généré.
 
 ## Créer directement depuis un brief rédigé
 
@@ -87,6 +87,7 @@ GitHub CLI doit être connecté une fois avec `gh auth login`. Aucun dépôt pub
 | `blog` | blog, magazine, éditorial | accueil, articles et à propos, articles MDX, flux RSS et sitemap, thème editorial (experimental : dépendances MDX à valider) |
 | `service-local` | commerce, artisan, cabinet de proximité | 4 pages (accueil, services, horaires et accès, contact), tableau d’horaires et coordonnées, thème terracotta |
 | `landing` | lancement de produit ou de service | 3 pages (accueil, tarifs, inscription), liste d’attente par messagerie, thème contraste |
+| `boutique` | boutique en ligne de démonstration | accueil, catalogue avec recherche et filtres, fiches produit, panier local avec livraison calculée, thème ocean (experimental : aucun paiement branché) |
 
 Manifeste `preset.json`, thème par défaut et patterns installés : `docs/PRESETS.md`.
 

@@ -54,6 +54,7 @@ test("socle SEO et accessibilité présent", async () => {
   const form = await readFile("app/components/project-inquiry-form.tsx", "utf8");
   const robots = await readFile("app/robots.ts", "utf8");
   assert.match(layout, /skip-link/);
+  assert.match(layout, /data-scroll-behavior="smooth"/);
   assert.match(form, /aria-describedby/);
   assert.match(robots, /NEXT_PUBLIC_SITE_INDEXABLE/);
   for (const file of ["app/sitemap.ts", "app/not-found.tsx", "app/icon.svg", "app/opengraph-image.tsx", "public/ASSETS.md"]) {

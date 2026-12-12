@@ -267,9 +267,32 @@ test("le next.config.ts du preset blog reprend celui du gabarit", async () => {
     .replace(/export default nextConfig;\n$/, "");
   assert.ok(blog.startsWith(expected), "presets/blog/next.config.ts a divergé de templates/base-next/next.config.ts");
 });
-test("le content/site.ts des presets service-local et landing reprend celui du gabarit et reste bloqué par release:check", async () => {
+test("le preset boutique génère catalogue, fiches, panier et recherche, et garde le socle légal du gabarit", async () => {
+  // content/legal.ts du preset : identique au gabarit, sauf la phrase sur les traceurs, qui mentionne le panier local.
+  const baseLegal = (await readFile(path.join(factoryRoot, "templates/base-next/content/legal.ts"), "utf8")).replace(/\r\n/g, "\n");
+  const shopLegal = (await readFile(path.join(factoryRoot, "presets/boutique/content/legal.ts"), "utf8")).replace(/\r\n/g, "\n");
+  const withoutStatement = (text) => text.replace(/statement: "[^"]*"/, 'statement: ""');
+  assert.equal(withoutStatement(shopLegal), withoutStatement(baseLegal), "presets/boutique/content/legal.ts a divergé de templates/base-next/content/legal.ts");
+  assert.match(shopLegal, /stockage local/);
+  const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "flow-factory-"));
+  const destination = path.join(temporaryRoot, "echoppe");
+  try {
+    await createProject({ slug: "echoppe", name: "Échoppe", preset: "boutique", target: destination, initializeGit: false });
+    for (const file of ["app/boutique/page.tsx", "app/boutique/[slug]/page.tsx", "app/panier/page.tsx", "content/products.ts", "content/search.ts", "app/components/shop/site-search.tsx", "tests/e2e/boutique.spec.ts"]) {
+      await access(path.join(destination, file));
+    }
+    assert.match(await readFile(path.join(destination, "app/sitemap.ts"), "utf8"), /PRODUCTS/);
+    assert.match(await readFile(path.join(destination, "app/components/cart/cart-store.ts"), "utf8"), /CART_KEY = "echoppe:panier:v1"/);
+    assert.match(await readFile(path.join(destination, "app/components/site-header.tsx"), "utf8"), /Navigation principale/);
+    const packageJson = JSON.parse(await readFile(path.join(destination, "package.json"), "utf8"));
+    assert.deepEqual(Object.keys(packageJson.dependencies).sort(), ["next", "react", "react-dom"], "la boutique n’ajoute aucune dépendance");
+  } finally {
+    await rm(temporaryRoot, { recursive: true, force: true });
+  }
+});
+test("le content/site.ts des presets service-local, landing et boutique reprend celui du gabarit et reste bloqué par release:check", async () => {
   const base = (await readFile(path.join(factoryRoot, "templates/base-next/content/site.ts"), "utf8")).replace(/\r\n/g, "\n");
-  for (const [preset, exported] of [["service-local", "BUSINESS"], ["landing", "LAUNCH"]]) {
+  for (const [preset, exported] of [["service-local", "BUSINESS"], ["landing", "LAUNCH"], ["boutique", "SHOP"]]) {
     const local = (await readFile(path.join(factoryRoot, "presets", preset, "content/site.ts"), "utf8")).replace(/\r\n/g, "\n");
     assert.ok(local.startsWith(base), `presets/${preset}/content/site.ts a divergé de templates/base-next/content/site.ts`);
     assert.match(local, new RegExp(`export const ${exported}`));

@@ -20,9 +20,17 @@ test("le schéma publié et le validateur décrivent le même contrat", async ()
   assert.equal(brief.preset, "marketing");
 });
 
+test("chaque preset de l’usine est accessible depuis un brief", async () => {
+  const config = JSON.parse(await readFile(path.join(factoryRoot, "factory.config.json"), "utf8"));
+  assert.deepEqual([...new Set(Object.values(siteTypePresets))].sort(), [...config.presets].sort());
+  const shop = validateBrief({ schemaVersion: 1, name: "Échoppe", siteType: "boutique" });
+  assert.equal(shop.preset, "boutique");
+  assert.equal(validateBrief({ schemaVersion: 1, name: "Carnet", siteType: "blog" }).preset, "blog");
+});
+
 test("un brief invalide nomme chaque champ fautif", () => {
   assert.throws(
-    () => validateBrief({ schemaVersion: 1, name: "X", siteType: "boutique", contact: { email: "pas-un-email" }, couleur: "rouge" }),
+    () => validateBrief({ schemaVersion: 1, name: "X", siteType: "forum", contact: { email: "pas-un-email" }, couleur: "rouge" }),
     (error) => {
       assert.match(error.message, /brief\.name : longueur/);
       assert.match(error.message, /brief\.siteType : valeurs possibles/);

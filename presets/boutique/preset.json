@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "boutique",
+  "description": "Boutique en ligne de démonstration : catalogue filtrable avec recherche, fiches produit, panier local et livraison calculée, sans paiement branché.",
+  "theme": "ocean",
+  "pages": [
+    {
+      "route": "/",
+      "label": "Accueil",
+      "title": "Boutique en ligne",
+      "description": "La sélection du moment, les catégories de la boutique et les réponses aux questions sur la livraison, les retours et le paiement.",
+      "nav": false,
+      "sections": ["selection", "categories", "questions"]
+    },
+    {
+      "route": "/boutique",
+      "label": "Boutique",
+      "title": "Tous les produits",
+      "description": "Tout le catalogue de la boutique, avec la recherche, les filtres par catégorie et le tri par prix pour trouver le bon produit.",
+      "nav": true,
+      "sections": ["catalogue"]
+    },
+    {
+      "route": "/panier",
+      "label": "Panier",
+      "title": "Votre panier",
+      "description": "Relisez les articles du panier, ajustez les quantités et consultez la livraison et le total avant de valider la commande.",
+      "nav": false,
+      "sections": ["panier"]
+    }
+  ],
+  "dynamicRoutes": ["/boutique/[slug]"],
+  "patterns": ["hero-split", "section-block", "faq-accordion"],
+  "dependencies": [],
+  "maturity": {
+    "status": "experimental",
+    "justification": "Catalogue, recherche, fiches et panier local testés en e2e (axe WCAG 2.2 AA, clavier, panier, 404) ; aucun paiement ni stock réel branché, catalogue de démonstration à remplacer : pas stable."
+  }
+}

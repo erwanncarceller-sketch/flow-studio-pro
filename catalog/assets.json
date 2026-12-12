@@ -59,6 +59,13 @@
       "description": "Landing de lancement de 3 pages (accueil, tarifs, inscription) en thème contraste, avec témoignages, tarifs, FAQ et formulaire de liste d’attente par messagerie."
     },
     {
+      "id": "preset-boutique",
+      "type": "preset",
+      "path": "presets/boutique",
+      "status": "experimental",
+      "description": "Boutique de démonstration (accueil, catalogue avec recherche et filtres, fiches produit, panier local) en thème ocean, sans paiement branché."
+    },
+    {
       "id": "visual-showroom",
       "type": "pattern",
       "path": "showroom",

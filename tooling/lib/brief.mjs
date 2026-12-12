@@ -2,11 +2,16 @@
 // Le contrat lisible par les éditeurs est brief.schema.json ; ce module en est l’implémentation.
 import { readFile } from "node:fs/promises";
 
+// Un type de site par preset : chaque preset de factory.config.json est accessible depuis un brief.
 export const siteTypePresets = {
   "page-simple": "minimal",
   vitrine: "marketing",
   portfolio: "portfolio",
-  agence: "studio"
+  agence: "studio",
+  blog: "blog",
+  "commerce-local": "service-local",
+  lancement: "landing",
+  boutique: "boutique"
 };
 
 export const supportedLanguages = { fr: "fr_FR" };

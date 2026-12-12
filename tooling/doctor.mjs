@@ -4,13 +4,20 @@ import path from "node:path";
 import { factoryRoot, loadConfig } from "./lib/factory-core.mjs";
 import { commandVersion } from "./lib/run-command.mjs";
 
+// Retourne { version, onPath } : onPath est faux quand pnpm n'est joignable qu'à travers « corepack pnpm ».
+// Dans ce cas, « corepack pnpm check » échoue dans un projet généré, car ses scripts rappellent « pnpm » directement.
 function pnpmVersion() {
   const direct = commandVersion("pnpm");
-  if (direct) return direct;
+  if (direct) return { version: direct, onPath: true };
   const env = { ...process.env, COREPACK_ENABLE_DOWNLOAD_PROMPT: "0" };
   const viaCorepack = commandVersion("corepack", ["pnpm", "--version"], { env });
-  return viaCorepack ? `${viaCorepack} via corepack` : null;
+  return viaCorepack ? { version: `${viaCorepack} via corepack`, onPath: false } : null;
 }
+
+const pnpmShimHint =
+  process.platform === "win32"
+    ? "pnpm n’est pas dans le PATH : les scripts des sites générés (pnpm check) échoueront. Exécuter corepack enable (terminal administrateur), ou corepack enable --install-directory \"$env:LOCALAPPDATA\\corepack-shims\" pnpm puis ajouter ce dossier au PATH"
+    : "pnpm n’est pas dans le PATH : les scripts des sites générés (pnpm check) échoueront. Exécuter corepack enable, ou corepack enable --install-directory ~/.local/bin pnpm";
 
 async function main() {
   const config = await loadConfig();
@@ -21,7 +28,8 @@ async function main() {
   // [libellé, ok, détail, indice de correction, bloquant]
   const checks = [
     ["Node.js", nodeMajor >= config.minimumNodeMajor, process.versions.node, `installer Node.js ${config.minimumNodeMajor} ou plus récent (voir .nvmrc, par exemple fnm use ${config.minimumNodeMajor})`, true],
-    ["pnpm", Boolean(pnpm), pnpm ?? "absent", "exécuter corepack enable, ou utiliser corepack pnpm <script>", true],
+    ["pnpm", Boolean(pnpm), pnpm?.version ?? "absent", "exécuter corepack enable, ou utiliser corepack pnpm <script>", true],
+    ...(pnpm && !pnpm.onPath ? [["pnpm dans le PATH", false, "absent", pnpmShimHint, false]] : []),
     ["Git", Boolean(git), git ?? "absent", "installer Git depuis https://git-scm.com", true],
     ["GitHub CLI", Boolean(gh), gh ?? "absent", "installer gh (https://cli.github.com) puis gh auth login ; requis seulement pour publier", false]
   ];

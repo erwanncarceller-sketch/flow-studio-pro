@@ -11,7 +11,7 @@
     "schemaVersion": { "const": 1 },
     "name": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[^\"\\\\<>{}`]*$" },
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "description": "Déduit du nom si absent." },
-    "siteType": { "enum": ["page-simple", "vitrine", "portfolio", "agence"], "description": "page-simple → minimal, vitrine → marketing, portfolio → portfolio, agence → studio." },
+    "siteType": { "enum": ["page-simple", "vitrine", "portfolio", "agence", "blog", "commerce-local", "lancement", "boutique"], "description": "page-simple → minimal, vitrine → marketing, portfolio → portfolio, agence → studio, blog → blog, commerce-local → service-local, lancement → landing, boutique → boutique." },
     "language": { "enum": ["fr"], "default": "fr" },
     "theme": { "type": "string", "default": "default", "description": "Identifiant d’un thème du dossier themes/ (default, editorial, ocean, terracotta, atelier, contraste). Appliqué à branding.json et aux tokens de app/globals.css." },
     "pages": {

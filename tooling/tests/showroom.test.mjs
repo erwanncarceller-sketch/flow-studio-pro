@@ -138,7 +138,8 @@ test("la vue sites complets couvre chaque preset et chaque thème", async () => 
   const { loadShowroomData } = await import("../showroom.mjs");
   const html = await readFile(path.join(factoryRoot, "showroom/index.html"), "utf8");
   const { presets, themes } = await loadShowroomData();
-  assert.equal(presets.length, 7);
+  const config = JSON.parse(await readFile(path.join(factoryRoot, "factory.config.json"), "utf8"));
+  assert.equal(presets.length, config.presets.length);
   for (const preset of presets) {
     assert.ok(html.includes(`data-site-preset="${preset.id}"`), `${preset.id} absent`);
     for (const theme of themes) {
